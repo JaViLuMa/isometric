@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "schematicCollections": ["angular-eslint"]
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "isometric-angular": {
+      "projectType": "library",
+      "root": "projects/isometric-angular",
+      "sourceRoot": "projects/isometric-angular/src",
+      "prefix": "isometric",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/isometric-angular/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/isometric-angular/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/isometric-angular/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/isometric-angular/**/*.ts",
+              "projects/isometric-angular/**/*.html"
+            ],
+            "eslintConfig": "projects/isometric-angular/eslint.config.js"
+          }
+        }
+      }
+    }
+  }
+}
