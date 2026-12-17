@@ -5,7 +5,7 @@
     "type": "git",
     "url": "git+https://github.com/JaViLuMa/isometric-angular.git"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Isometric styling library made in Angular with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
   "homepage": "https://github.com/JaViLuMa/isometric-angular#readme",
   "keywords": [
