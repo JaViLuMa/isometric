@@ -3,7 +3,8 @@
   "vcs": {
     "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": true
+    "useIgnoreFile": true,
+    "root": "../.."
   },
   "files": {
     "ignoreUnknown": true,
@@ -34,7 +35,6 @@
       "performance": {
         "preset": "recommended",
         "noAwaitInLoops": "error",
-        "noImgElement": "error",
         "useTopLevelRegex": "error"
       },
       "security": {
@@ -72,7 +72,6 @@
         "useArrayLiterals": "error",
         "noDescendingSpecificity": "error",
         "noEnum": "error",
-        "noHeadElement": "error",
         "noNestedTernary": "error",
         "noSubstr": "error",
         "useAtIndex": "error",
@@ -136,15 +135,8 @@
               }
             ]
           }
-        },
-        "useSortedAttributes": "on"
+        }
       }
-    }
-  },
-  "css": {
-    "parser": {
-      "cssModules": true,
-      "tailwindDirectives": true
     }
   },
   "javascript": {
