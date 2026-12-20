@@ -11,7 +11,8 @@
     "react-dom": "^19.2.1"
   },
   "dependencies": {
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "isometric-core": "workspace:*"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.13",
@@ -22,8 +23,6 @@
     "@vitejs/plugin-react": "^5.1.2",
     "@vitest/browser-playwright": "^4.0.16",
     "bumpp": "^10.3.2",
-    "rollup-plugin-scss": "^4.0.1",
-    "sass": "^1.97.3",
     "tsdown": "^0.18.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",

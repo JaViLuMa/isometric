@@ -1,4 +1,3 @@
-import scss from "rollup-plugin-scss";
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
@@ -7,6 +6,7 @@ export default defineConfig({
   dts: true,
   minify: true,
   external: ["react", "react-dom"],
+  copy: "./node_modules/isometric-core/dist/isometric.css",
   entry: {
     isometric: "./src/components/isometric/components/Isometric.tsx",
     "isometric-plane":
@@ -16,11 +16,4 @@ export default defineConfig({
     "isometric-grid":
       "./src/components/isometric-grid/components/IsometricGrid.tsx",
   },
-  plugins: [
-    scss({
-      include: ["src/styles/isometric.css"],
-      fileName: "isometric.css",
-      outputStyle: "compressed",
-    }),
-  ],
 });

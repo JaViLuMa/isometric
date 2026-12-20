@@ -1,6 +1,7 @@
 /// <reference types="node" />
 
 import { readFile, writeFile } from "node:fs/promises";
+import { compileString } from "sass";
 import { defineConfig } from "tsdown";
 
 const STYLES = ["container", "cube", "grid", "plane", "utilities"];
@@ -18,7 +19,9 @@ export default defineConfig({
         STYLES.map((name) => readFile(`./src/styles/${name}.css`, "utf8")),
       );
 
-      await writeFile("./dist/isometric.css", files.join("\n"));
+      const { css } = compileString(files.join("\n"), { style: "compressed" });
+
+      await writeFile("./dist/isometric.css", css);
     },
   },
 });

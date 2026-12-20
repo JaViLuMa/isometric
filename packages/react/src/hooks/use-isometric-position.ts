@@ -1,21 +1,7 @@
+import { getPositionVariables } from "isometric-core";
 import { useMemo } from "react";
-import { getCorrectValue } from "../utils/get-correct-value";
-import type { Position } from "../types/position";
-
-const TOP_VARIABLE = `--isometric-position-top`;
-const LEFT_VARIABLE = `--isometric-position-left`;
-const ELEVATION_VARIABLE = `--isometric-position-elevation`;
+import type { Position } from "isometric-core";
 
 export function useIsometricPosition(position?: Position) {
-  return useMemo(() => {
-    if (!position) {
-      return undefined;
-    }
-
-    return {
-      [TOP_VARIABLE]: getCorrectValue(position.top),
-      [LEFT_VARIABLE]: getCorrectValue(position.left),
-      [ELEVATION_VARIABLE]: getCorrectValue(position.elevation),
-    };
-  }, [position]);
+  return useMemo(() => getPositionVariables(position), [position]);
 }

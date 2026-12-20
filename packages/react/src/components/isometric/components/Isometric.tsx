@@ -5,7 +5,6 @@ import type {
   PolymorphicRef,
 } from "../../../types/polymorphic";
 import type { IsometricProps } from "../types/isometric.types";
-import "../../../styles/isometric.css";
 
 const IsometricImplementation = (
   props: IsometricProps,

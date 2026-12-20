@@ -19,9 +19,11 @@
   background-size: var(--isometric-grid-size, 1rem)
     var(--isometric-grid-size, 1rem);
   width: calc(
-    var(--isometric-grid-size, 1rem) * var(--isometric-grid-width, 1)
+    var(--isometric-grid-size, 1rem) *
+    var(--isometric-grid-width, 1)
   );
   height: calc(
-    var(--isometric-grid-size, 1rem) * var(--isometric-grid-height, 1)
+    var(--isometric-grid-size, 1rem) *
+    var(--isometric-grid-height, 1)
   );
 }

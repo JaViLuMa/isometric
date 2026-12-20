@@ -5,12 +5,12 @@ import "./style.css";
 
 const appElement = document.querySelector("#app");
 
-if (!appElement) {
-  <div />;
-} else {
+if (appElement) {
   createRoot(appElement).render(
     <StrictMode>
       <App />
     </StrictMode>,
   );
+} else {
+  <div />;
 }

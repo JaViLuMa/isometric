@@ -66,13 +66,13 @@
   transform: translateX(
       calc(
         var(--isometric-shadow-distance-with-unit, 1rem) *
-          var(--isometric-shadow-spacing-x, 0)
+        var(--isometric-shadow-spacing-x, 0)
       )
     )
     translateY(
       calc(
         var(--isometric-shadow-distance-with-unit, 1rem) *
-          var(--isometric-shadow-spacing-y, 0)
+        var(--isometric-shadow-spacing-y, 0)
       )
     )
     translateZ(calc(-1 * var(--isometric-shadow-distance-with-unit, 1rem)));
@@ -105,13 +105,13 @@
     transform: translateX(
         calc(
           var(--isometric-shadow-animation-from-with-unit, 0rem) *
-            var(--isometric-shadow-spacing-x, 0)
+          var(--isometric-shadow-spacing-x, 0)
         )
       )
       translateY(
         calc(
           var(--isometric-shadow-animation-from-with-unit, 0rem) *
-            var(--isometric-shadow-spacing-y, 0)
+          var(--isometric-shadow-spacing-y, 0)
         )
       )
       translateZ(
@@ -141,13 +141,13 @@
     transform: translateX(
         calc(
           var(--isometric-shadow-animation-to-with-unit, 0rem) *
-            var(--isometric-shadow-spacing-x, 0)
+          var(--isometric-shadow-spacing-x, 0)
         )
       )
       translateY(
         calc(
           var(--isometric-shadow-animation-to-with-unit, 0rem) *
-            var(--isometric-shadow-spacing-y, 0)
+          var(--isometric-shadow-spacing-y, 0)
         )
       )
       translateZ(
