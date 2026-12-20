@@ -1,6 +1,6 @@
 {
   "name": "isometric-react",
-  "version": "2.0.13",
+  "version": "2.1.0",
   "author": "Matej Ružić da Silva Pereira <matej.ruzic011@gmail.com>",
   "repository": {
     "type": "git",
@@ -72,7 +72,6 @@
     "play": "vite",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "release": "bumpp && pnpm publish",
     "prepublishOnly": "pnpm run build"
   },
   "type": "module"
