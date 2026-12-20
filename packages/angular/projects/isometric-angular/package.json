@@ -20,8 +20,8 @@
     "@angular/core": "^21.2.0"
   },
   "dependencies": {
-    "tslib": "^2.3.0",
-    "csstype": "^3.0.0"
+    "isometric-core": "workspace:*",
+    "tslib": "^2.3.0"
   },
   "sideEffects": false
 }
