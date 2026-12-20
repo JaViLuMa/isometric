@@ -4,5 +4,6 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "allowedNonPeerDependencies": ["isometric-core"]
+  "allowedNonPeerDependencies": ["isometric-core"],
+  "assets": ["CHANGELOG.md"]
 }
