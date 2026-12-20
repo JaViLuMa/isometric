@@ -227,9 +227,6 @@ importers:
       angular-eslint:
         specifier: 21.4.0
         version: 21.4.0(@angular/cli@21.2.33(@types/node@25.9.13)(chokidar@5.0.0))(chokidar@5.0.0)(eslint@10.17.0(jiti@2.7.0))(typescript-eslint@8.59.2(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(typescript@5.9.3)
-      csstype:
-        specifier: ^3.2.3
-        version: 3.2.4
       eslint:
         specifier: ^10.3.0
         version: 10.17.0(jiti@2.7.0)
