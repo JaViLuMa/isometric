@@ -1,6 +1,6 @@
 import { computed, Directive, input } from "@angular/core";
-import { cubeSideClasses } from "../constants/cube-side-classes";
-import type { CubeSides } from "../types/cube-sides.types";
+import { CUBE_SIDE_CLASSES } from "isometric-core";
+import type { CubeSides } from "isometric-core";
 
 @Directive({
   selector: "[isometricCubeSide]",
@@ -13,5 +13,5 @@ export class IsometricCubeSide {
     alias: "isometricCubeSide",
   });
 
-  protected readonly sideClass = computed(() => cubeSideClasses[this.side()]);
+  protected readonly sideClass = computed(() => CUBE_SIDE_CLASSES[this.side()]);
 }
