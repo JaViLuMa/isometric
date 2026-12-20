@@ -1,6 +1,6 @@
 import { getShadowVariables } from "isometric-core";
 import { useMemo } from "react";
-import type { Shadow } from "../types/shadow";
+import type { Shadow } from "isometric-core";
 
 export function useIsometricShadow(shadow?: Shadow) {
   return useMemo(() => getShadowVariables(shadow), [shadow]);
