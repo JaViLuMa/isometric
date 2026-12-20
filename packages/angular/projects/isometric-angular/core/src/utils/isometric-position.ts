@@ -1,11 +1,6 @@
 import { computed, type Signal } from "@angular/core";
-import { getCorrectValue } from "./get-correct-value";
-import type { Position } from "../types/position.types";
-import type { CSSVariables } from "../types/common.types";
-
-const TOP_VARIABLE = `--isometric-position-top`;
-const LEFT_VARIABLE = `--isometric-position-left`;
-const ELEVATION_VARIABLE = `--isometric-position-elevation`;
+import { getPositionVariables } from "isometric-core";
+import type { CSSVariables, Position } from "isometric-core";
 
 export function isometricPosition(
   position: Signal<Position | undefined>,
@@ -17,10 +12,6 @@ export function isometricPosition(
       return undefined;
     }
 
-    return {
-      [TOP_VARIABLE]: getCorrectValue(positionValue.top),
-      [LEFT_VARIABLE]: getCorrectValue(positionValue.left),
-      [ELEVATION_VARIABLE]: getCorrectValue(positionValue.elevation),
-    };
+    return getPositionVariables(positionValue);
   });
 }

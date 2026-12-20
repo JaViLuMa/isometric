@@ -1,5 +1,5 @@
 // internal utils
-export { getCorrectValue as ɵgetCorrectValue } from "./utils/get-correct-value";
+export { getCorrectValue as ɵgetCorrectValue } from "isometric-core";
 export { isometricBorder as ɵisometricBorder } from "./utils/isometric-border";
 export { isometricEdge as ɵisometricEdge } from "./utils/isometric-edge";
 export { isometricPosition as ɵisometricPosition } from "./utils/isometric-position";
