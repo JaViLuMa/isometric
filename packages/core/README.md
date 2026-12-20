@@ -4,7 +4,7 @@ The framework-free part of `isometric-react` and `isometric-angular`: the styles
 
 Apps normally don't install it directly, since both framework packages depend on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
 
-`isometric-core` isn't on npm yet. Inside this repo the framework packages link to it with `workspace:*`.
+If you do need it directly: `pnpm add isometric-core`.
 
 ## How it works
 
