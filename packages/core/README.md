@@ -1,0 +1,99 @@
+# isometric-core
+
+The framework-free part of `isometric-react` and `isometric-angular`: the stylesheets, the TypeScript types for every option, and small functions that turn those options into CSS custom properties.
+
+Apps normally don't install it directly, since both framework packages depend on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
+
+`isometric-core` isn't on npm yet. Inside this repo the framework packages link to it with `workspace:*`.
+
+## How it works
+
+Each shape is an element with a class such as `isometric-plane`. Optional features are extra classes on the same element (`isometric-position`, `isometric-shadow` and so on). The CSS reads its numbers from custom properties on that element, and the `get*Variables` functions build those properties from plain objects:
+
+```ts
+import { getPositionVariables, getSizeVariables } from "isometric-core";
+
+getSizeVariables({ width: 10, height: 6 }, "plane");
+// { "--isometric-plane-width": "10rem", "--isometric-plane-height": "6rem" }
+
+getPositionVariables({ top: 2, left: "40px" });
+// {
+//   "--isometric-position-top": "2rem",
+//   "--isometric-position-left": "40px",
+//   "--isometric-position-elevation": "0rem",
+// }
+```
+
+Numbers get a default unit. Strings are used as written. Put the result in the element's inline style and add the matching class:
+
+```html
+<div
+  class="isometric-plane isometric-position"
+  style="--isometric-plane-width: 10rem; --isometric-plane-height: 6rem; --isometric-position-top: 2rem; --isometric-position-left: 40px"
+></div>
+```
+
+## Styles
+
+```ts
+import "isometric-core/isometric.css";
+```
+
+`isometric.css` is every stylesheet in one minified file. The separate files are exported too:
+
+| File | Classes |
+| --- | --- |
+| `isometric-core/styles/container.css` | `isometric-container`, `isometric` |
+| `isometric-core/styles/plane.css` | `isometric-plane` |
+| `isometric-core/styles/cube.css` | `isometric-cube` and the six side classes |
+| `isometric-core/styles/grid.css` | `isometric-grid` |
+| `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
+
+The React package ships a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
+
+A scene is an `isometric-container` element with an `isometric` element inside it, and the shapes go inside that. The `isometric` element is centered with absolute positioning, so give the container a size and `position: relative`.
+
+## Variable helpers
+
+| Function | Variables it sets | Units for numbers |
+| --- | --- | --- |
+| `getSizeVariables(size, element)` | `--isometric-{element}-width`, `--isometric-{element}-height` | rem |
+| `getPositionVariables(position)` | `--isometric-position-top`, `-left`, `-elevation` | rem |
+| `getBorderVariables(border, suffix?)` | `--isometric-border-size`, `-style`, `-color` | px |
+| `getEdgeVariables(edge)` | `--isometric-edge-depth`, `--isometric-edge-color` | px |
+| `getShadowVariables(shadow)` | `--isometric-shadow-distance` and the shadow spacing variables | rem |
+| `getShadowAnimationVariables(shadowAnimation)` | the shadow variables plus `--isometric-shadow-animation-*` | rem for distances, s for timing |
+| `getRotationVariables(rotation)` | `--isometric-rotation-from`, `-to`, `-delay`, `-duration` | deg for angles, s for timing |
+
+`getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"` or `"plane"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
+
+The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off.
+
+Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube.
+
+Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
+
+`getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It turns `undefined`, `0` and `""` into `0` plus the unit.
+
+A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width` and `--isometric-grid-height`.
+
+`CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`.
+
+## Types
+
+The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier` and `CubeSides`.
+
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). `IsometricElements` and `CSSVariables` are also exported.
+
+## Development
+
+Run these in `packages/core`:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Builds `dist` with tsdown and compiles the stylesheets into `dist/isometric.css` |
+| `pnpm dev` | The same build in watch mode |
+| `pnpm test` | Runs the tests with Vitest |
+| `pnpm typecheck` | Runs `tsc --noEmit` |
+
+Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches.
