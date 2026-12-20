@@ -29,7 +29,7 @@
   transform: translateY(
       calc(
         var(--isometric-cube-height, 0rem) -
-          (var(--isometric-cube-depth, 0rem) / 2)
+        (var(--isometric-cube-depth, 0rem) / 2)
       )
     )
     translateZ(calc(var(--isometric-cube-depth, 0rem) / 2)) rotateX(-90deg);
@@ -41,13 +41,14 @@
   transform: translateX(
       calc(
         var(--isometric-cube-width, 0rem) -
-          (var(--isometric-cube-height, 0rem) / 2)
+        (var(--isometric-cube-height, 0rem) / 2)
       )
     )
     translateY(
       calc(
-        var(--isometric-cube-height, 0rem) / 2 -
-          (var(--isometric-cube-depth, 0rem) / 2)
+        var(--isometric-cube-height, 0rem) /
+        2 -
+        (var(--isometric-cube-depth, 0rem) / 2)
       )
     )
     translateZ(calc(var(--isometric-cube-depth, 0rem) / 2)) rotateX(-90deg)
@@ -73,8 +74,9 @@
   transform: translateX(calc(-1 * var(--isometric-cube-height, 0rem) / 2))
     translateY(
       calc(
-        var(--isometric-cube-height, 0rem) / 2 -
-          (var(--isometric-cube-depth, 0rem) / 2)
+        var(--isometric-cube-height, 0rem) /
+        2 -
+        (var(--isometric-cube-depth, 0rem) / 2)
       )
     )
     translateZ(calc(var(--isometric-cube-depth, 0rem) / 2)) rotateX(-90deg)
