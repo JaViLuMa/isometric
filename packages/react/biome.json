@@ -1,5 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.13/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.13/schema.json",
+  "root": false,
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -19,12 +20,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
-        "recommended": true
+        "preset": "recommended"
       },
       "correctness": {
-        "recommended": true,
+        "preset": "recommended",
         "noNestedComponentDefinitions": "error",
         "noReactPropAssignments": "error",
         "useHookAtTopLevel": "error",
@@ -46,20 +47,19 @@
             "attributes": ["classList"],
             "functions": ["clsx", "cva", "tw", "tw.*"]
           }
-        },
-        "noShadow": "error"
+        }
       },
       "performance": {
-        "recommended": true,
+        "preset": "recommended",
         "noAwaitInLoops": "error",
         "noImgElement": "error",
         "useTopLevelRegex": "error"
       },
       "security": {
-        "recommended": true
+        "preset": "recommended"
       },
       "style": {
-        "recommended": true,
+        "preset": "recommended",
         "noNonNullAssertion": "error",
         "noDoneCallback": "error",
         "noNegationElse": "error",
@@ -119,7 +119,8 @@
         "useWhile": "error"
       },
       "suspicious": {
-        "recommended": true,
+        "preset": "recommended",
+        "noShadow": "error",
         "noUnknownAtRules": "off",
         "noConsole": "error",
         "noUnassignedVariables": "error",
