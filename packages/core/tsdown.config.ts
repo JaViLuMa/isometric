@@ -10,6 +10,7 @@ export default defineConfig({
   platform: "neutral",
   format: "esm",
   dts: true,
+  minify: true,
   copy: "./src/styles",
   hooks: {
     "build:done": async () => {
