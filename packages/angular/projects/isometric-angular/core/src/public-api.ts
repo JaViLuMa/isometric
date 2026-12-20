@@ -9,19 +9,21 @@ export { isometricShadowAnimation as ɵisometricShadowAnimation } from "./utils/
 export { isometricSize as ɵisometricSize } from "./utils/isometric-size";
 
 // public types
-export type { Border } from "./types/border.types";
-export type { Edge } from "./types/edge.types";
-export type { Position } from "./types/position.types";
-export type { Rotation } from "./types/rotation.types";
-export type { Shadow } from "./types/shadow.types";
-export type { ShadowAnimation } from "./types/shadow-animation.types";
 export type {
+  Border,
+  Edge,
+  Position,
+  Rotation,
+  Shadow,
+  ShadowAnimation,
   SizeAsObject,
   SizeProps,
   SizeMultiplier,
-} from "./types/size.types";
+} from "isometric-core";
 export type { ClassValue } from "./types/common.types";
 
 // internal types
-export type { CSSVariables as ɵCSSVariables } from "./types/common.types";
-export type { IsometricElements as ɵIsometricElements } from "./types/isometric-elements";
+export type {
+  CSSVariables as ɵCSSVariables,
+  IsometricElements as ɵIsometricElements,
+} from "isometric-core";
