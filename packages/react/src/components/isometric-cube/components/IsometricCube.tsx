@@ -17,7 +17,6 @@ import type {
   IsometricCubeSideBaseProps,
   IsometricCubeSideProps,
 } from "../types/isometric-cube.types";
-import "../../../styles/isometric.css";
 
 const IsometricCubeImplementation = (
   props: IsometricCubeProps,

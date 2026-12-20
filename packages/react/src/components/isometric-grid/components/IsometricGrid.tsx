@@ -13,7 +13,6 @@ import type {
   IsometricGridBaseProps,
   IsometricGridProps,
 } from "../types/isometric-grid.types";
-import "../../../styles/isometric.css";
 
 const IsometricGridImplementation = (
   props: IsometricGridProps,

@@ -15,7 +15,6 @@ import type {
   IsometricPlaneBaseProps,
   IsometricPlaneProps,
 } from "../types/isometric-plane.types";
-import "../../../styles/isometric.css";
 
 const IsometricPlaneImplementation = (
   props: IsometricPlaneProps,
