@@ -51,7 +51,8 @@
   },
   "description": "Isometric styling library made in React with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "homepage": "https://github.com/JaViLuMa/isometric/tree/main/packages/react#readme",
   "bugs": {
