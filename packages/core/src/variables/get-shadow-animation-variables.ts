@@ -45,7 +45,7 @@ export function getShadowAnimationVariables(shadowAnimation?: ShadowAnimation) {
       "s",
     ),
     [SHADOW_ANIMATION_DURATION_VARIABLE]: getCorrectValue(
-      shadowAnimation?.duration,
+      shadowAnimation?.duration ?? 1,
       "s",
     ),
     [SHADOW_ANIMATION_OPTIONS_VARIABLE]: shadowAnimation?.options ?? "normal",

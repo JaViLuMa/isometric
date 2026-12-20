@@ -27,7 +27,7 @@
 
 .isometric-rotation {
   transform-origin: center;
-  transform: rotateZ(var(--isometric-rotate-from, 0deg));
+  transform: rotateZ(var(--isometric-rotation-from, 0deg));
   animation: isometric-rotation var(--isometric-rotation-duration, 1s) linear
     forwards infinite;
   animation-delay: var(--isometric-rotation-delay, 0s);
@@ -35,10 +35,10 @@
 
 @keyframes isometric-rotation {
   from {
-    transform: rotateZ(var(--rotation-from, 0deg));
+    transform: rotateZ(var(--isometric-rotation-from, 0deg));
   }
   to {
-    transform: rotateZ(var(--rotation-to, 360deg));
+    transform: rotateZ(var(--isometric-rotation-to, 360deg));
   }
 }
 

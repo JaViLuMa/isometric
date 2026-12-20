@@ -15,6 +15,6 @@ export function getRotationVariables(rotation?: Rotation) {
     [ROTATION_FROM_VARIABLE]: getCorrectValue(rotation.from, "deg"),
     [ROTATION_TO_VARIABLE]: getCorrectValue(rotation.to, "deg"),
     [ROTATION_DELAY_VARIABLE]: getCorrectValue(rotation.delay, "s"),
-    [ROTATION_DURATION_VARIABLE]: getCorrectValue(rotation.duration, "s"),
+    [ROTATION_DURATION_VARIABLE]: getCorrectValue(rotation.duration ?? 1, "s"),
   };
 }
