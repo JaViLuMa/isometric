@@ -1,0 +1,55 @@
+# isometric
+
+Isometric CSS components for React and Angular. Both libraries are TypeScript rewrites of Morgan Caron's [IsometricSass](https://github.com/MorganCaron/IsometricSass) that swap the Sass mixins for CSS variables. They share their styles, types and variable logic through `isometric-core`.
+
+## Packages
+
+| Package | Source | npm | Docs |
+| --- | --- | --- | --- |
+| `isometric-react` | [`packages/react`](packages/react) | [isometric-react](https://www.npmjs.com/package/isometric-react) | [isometric-react-docs.vercel.app](https://isometric-react-docs.vercel.app/) |
+| `isometric-angular` | [`packages/angular/projects/isometric-angular`](packages/angular/projects/isometric-angular) | [isometric-angular](https://www.npmjs.com/package/isometric-angular) | [isometric-angular-docs.vercel.app](https://isometric-angular-docs.vercel.app/) |
+| `isometric-core` | [`packages/core`](packages/core) | not published yet | [README](packages/core/README.md) |
+
+For an app, install the package for your framework. It brings `isometric-core` with it. You only need `isometric-core` on its own to write a wrapper for another framework or to use the plain CSS.
+
+## What's in each framework package
+
+Both packages have the same four pieces: a root container that applies the isometric projection, flat planes, cubes whose six sides you fill with your own content, and grids drawn with CSS gradients.
+
+Any shape can be positioned (top, left and elevation), cast a static or animated shadow, and rotate in a loop. Planes and cubes can have a border. Planes can also have an edge, a darker layer underneath that makes them look thick.
+
+## Repository layout
+
+```
+packages/
+  core/                          isometric-core: CSS, types and CSS variable helpers
+  react/                         isometric-react, plus a Vite playground
+  angular/                       Angular CLI workspace
+    projects/isometric-angular/  the isometric-angular library
+```
+
+## Development
+
+You need Node and pnpm. The `packageManager` field in `package.json` pins pnpm 12.29.0.
+
+```sh
+pnpm install
+pnpm build
+```
+
+`pnpm build` runs `build` in every package. pnpm orders the run by dependencies, so `isometric-core` is built before the React and Angular packages, which both read its `dist` folder.
+
+To work on one package, filter by its name:
+
+```sh
+pnpm --filter isometric-core test
+pnpm --filter isometric-react play
+```
+
+Each package README lists its scripts: [core](packages/core/README.md), [react](packages/react/README.md) and [angular](packages/angular/README.md).
+
+`core` and `react` are linted and formatted with Biome. The root `biome.json` skips `packages/angular`, which keeps its own ESLint and Prettier setup.
+
+## License
+
+MIT. See [LICENSE](LICENSE), which keeps the original IsometricSass copyright next to this project's.
