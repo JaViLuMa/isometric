@@ -5,7 +5,8 @@ import type {
 import type { ElementType } from "react";
 import type { PolymorphicProps } from "../../../types/polymorphic";
 
-export interface IsometricGridBaseProps extends IsometricOptionalsWithoutBorderAndEdge {
+export interface IsometricGridBaseProps
+  extends IsometricOptionalsWithoutBorderAndEdge {
   size: number | string;
   sizeMultiplier?: SizeMultiplier;
   color?: string;
