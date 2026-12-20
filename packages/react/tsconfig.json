@@ -11,8 +11,7 @@
     "types": [],
     "declaration": true,
     "emitDeclarationOnly": true,
-    "verbatimModuleSyntax": true,
-    "esModuleInterop": true
+    "verbatimModuleSyntax": true
   },
   "include": ["src", "declaration.d.ts"]
 }
