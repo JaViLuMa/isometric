@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  vite>sass:peer: ^1.70.0 || ^2.0.0
+
 importers:
 
   .:
@@ -4399,7 +4402,7 @@ packages:
       jiti: '>=1.21.0'
       less: ^4.0.0
       lightningcss: ^1.21.0
-      sass: ^1.70.0
+      sass: ^1.70.0 || ^2.0.0
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
