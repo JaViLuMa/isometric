@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { CUBE_SIDE_CLASSES, getCorrectValue } from "isometric-core";
 import { forwardRef, useMemo } from "react";
 import { useIsometricBorder } from "../../../hooks/use-isometric-border";
 import { useIsometricPosition } from "../../../hooks/use-isometric-position";
@@ -6,8 +7,6 @@ import { useIsometricRotation } from "../../../hooks/use-isometric-rotation";
 import { useIsometricShadow } from "../../../hooks/use-isometric-shadow";
 import { useIsometricShadowAnimation } from "../../../hooks/use-isometric-shadow-animation";
 import { useIsometricSize } from "../../../hooks/use-isometric-size";
-import { getCorrectValue } from "../../../utils/get-correct-value";
-import { cubeSideClasses } from "../constants/cube-side-classes";
 import type {
   PolymorphicComponent,
   PolymorphicRef,
@@ -101,7 +100,7 @@ const IsometricCubeSideImplementation = (
 
   return (
     <Component
-      className={clsx(cubeSideClasses[side], className)}
+      className={clsx(CUBE_SIDE_CLASSES[side], className)}
       ref={ref}
       {...rest}
     >

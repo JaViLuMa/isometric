@@ -1,10 +1,10 @@
 import clsx from "clsx";
+import { getCorrectValue } from "isometric-core";
 import { forwardRef, useMemo } from "react";
 import { useIsometricPosition } from "../../../hooks/use-isometric-position";
 import { useIsometricRotation } from "../../../hooks/use-isometric-rotation";
 import { useIsometricShadow } from "../../../hooks/use-isometric-shadow";
 import { useIsometricShadowAnimation } from "../../../hooks/use-isometric-shadow-animation";
-import { getCorrectValue } from "../../../utils/get-correct-value";
 import type {
   PolymorphicComponent,
   PolymorphicRef,

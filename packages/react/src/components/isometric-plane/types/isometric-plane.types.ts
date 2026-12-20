@@ -1,7 +1,6 @@
+import type { IsometricOptionals, SizeAsObject } from "isometric-core";
 import type { ElementType, ReactNode } from "react";
-import type { IsometricOptionals } from "../../../types/isometric-optionals";
 import type { PolymorphicProps } from "../../../types/polymorphic";
-import type { SizeAsObject } from "../../../types/size";
 
 export interface IsometricPlaneBaseProps extends IsometricOptionals {
   size: SizeAsObject;

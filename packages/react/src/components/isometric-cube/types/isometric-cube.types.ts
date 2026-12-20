@@ -1,15 +1,10 @@
+import type {
+  CubeSides,
+  IsometricOptionalsWithoutEdge,
+  SizeAsObject,
+} from "isometric-core";
 import type { ElementType } from "react";
-import type { IsometricOptionalsWithoutEdge } from "../../../types/isometric-optionals";
 import type { PolymorphicProps } from "../../../types/polymorphic";
-import type { SizeAsObject } from "../../../types/size";
-
-export type CubeSides =
-  | "top"
-  | "front-left"
-  | "front-right"
-  | "bottom"
-  | "back-left"
-  | "back-right";
 
 export interface IsometricCubeBaseProps extends IsometricOptionalsWithoutEdge {
   size: SizeAsObject;
