@@ -303,6 +303,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      isometric-core:
+        specifier: workspace:*
+        version: link:../core
       react:
         specifier: ^19.2.1
         version: 19.3.1
