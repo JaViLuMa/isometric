@@ -1,10 +1,11 @@
 {
   "name": "isometric-react",
   "version": "2.0.13",
-  "author": "Matej Ruzic da Silva Pereira <matej.ruzic011@gmail.com>",
+  "author": "Matej Ružić da Silva Pereira <matej.ruzic011@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JaViLuMa/isometric-react.git"
+    "url": "git+https://github.com/JaViLuMa/isometric.git",
+    "directory": "packages/react"
   },
   "peerDependencies": {
     "react": "^19.2.1",
@@ -22,7 +23,6 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.2",
     "@vitest/browser-playwright": "^4.0.16",
-    "bumpp": "^10.3.2",
     "tsdown": "^0.23.11",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",
@@ -49,14 +49,14 @@
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
-  "bugs": {
-    "url": "https://github.com/JaViLuMa/isometric-react/issues"
-  },
   "description": "Isometric styling library made in React with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
   "files": [
     "dist"
   ],
-  "homepage": "https://github.com/JaViLuMa/isometric-react#readme",
+  "homepage": "https://github.com/JaViLuMa/isometric/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/JaViLuMa/isometric/issues"
+  },
   "keywords": [
     "isometric",
     "react",
