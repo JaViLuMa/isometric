@@ -8,7 +8,7 @@ Isometric CSS components for React and Angular. Both libraries are TypeScript re
 | --- | --- | --- | --- |
 | `isometric-react` | [`packages/react`](packages/react) | [isometric-react](https://www.npmjs.com/package/isometric-react) | [isometric-react-docs.vercel.app](https://isometric-react-docs.vercel.app/) |
 | `isometric-angular` | [`packages/angular/projects/isometric-angular`](packages/angular/projects/isometric-angular) | [isometric-angular](https://www.npmjs.com/package/isometric-angular) | [isometric-angular-docs.vercel.app](https://isometric-angular-docs.vercel.app/) |
-| `isometric-core` | [`packages/core`](packages/core) | not published yet | [README](packages/core/README.md) |
+| `isometric-core` | [`packages/core`](packages/core) | [isometric-core](https://www.npmjs.com/package/isometric-core) | [README](packages/core/README.md) |
 
 For an app, install the package for your framework. It brings `isometric-core` with it. You only need `isometric-core` on its own to write a wrapper for another framework or to use the plain CSS.
 
