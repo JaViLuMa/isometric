@@ -5,7 +5,6 @@ export default defineConfig({
   format: "esm",
   dts: true,
   minify: true,
-  external: ["react", "react-dom"],
   copy: "./node_modules/isometric-core/dist/isometric.css",
   entry: {
     isometric: "./src/components/isometric/components/Isometric.tsx",

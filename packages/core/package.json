@@ -1,5 +1,23 @@
 {
   "name": "isometric-core",
+  "description": "Framework-agnostic styles, types and helpers shared by other isometric-framework packages. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
+  "author": "Matej Ružić da Silva Pereira <matej.ruzic011@gmail.com>",
+  "license": "MIT",
+  "keywords": [
+    "isometric",
+    "css",
+    "3d",
+    "styles"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaViLuMa/isometric.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/JaViLuMa/isometric/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/JaViLuMa/isometric/issues"
+  },
   "version": "1.0.0",
   "type": "module",
   "sideEffects": [
@@ -31,7 +49,7 @@
     "@tsconfig/strictest": "^2.0.8",
     "@types/node": "^25.0.3",
     "sass": "^2.2.0",
-    "tsdown": "^0.18.1",
+    "tsdown": "^0.23.11",
     "typescript": "^5.9.3",
     "vitest": "^4.0.16"
   }

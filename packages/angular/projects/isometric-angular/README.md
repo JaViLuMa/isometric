@@ -1,5 +1,87 @@
-# Isometric Angular (Angular version of [IsometricSass](https://github.com/MorganCaron/IsometricSass))
+# isometric-angular
 
-Full rewrite of IsometricSass using TypeScript, Angular and CSS variables.
+Angular components for building isometric scenes with CSS 3D transforms. It's a TypeScript rewrite of [IsometricSass](https://github.com/MorganCaron/IsometricSass) that uses CSS variables in place of Sass mixins.
 
-For full documentation go here: https://isometric-angular-docs.vercel.app/
+Documentation: https://isometric-angular-docs.vercel.app/
+
+## Install
+
+```sh
+npm install isometric-angular
+```
+
+`@angular/core` and `@angular/common` 21 are peer dependencies.
+
+## Usage
+
+The components are standalone and use attribute selectors, so you add them to your own elements. Their styles come with the components, and there is no stylesheet to import.
+
+```ts
+import { Component } from "@angular/core";
+import { Isometric } from "isometric-angular";
+import {
+  IsometricCube,
+  IsometricCubeSide,
+} from "isometric-angular/isometric-cube";
+import { IsometricPlane } from "isometric-angular/isometric-plane";
+
+@Component({
+  selector: "app-scene",
+  imports: [Isometric, IsometricPlane, IsometricCube, IsometricCubeSide],
+  template: `
+    <div isometric-root style="position: relative; width: 400px; height: 400px">
+      <div isometric-plane color="#d9d9d9" [size]="{ width: 12, height: 12 }"></div>
+      <div
+        isometric-cube
+        [depth]="3"
+        [position]="{ top: 4, left: 4 }"
+        [shadow]="{ distance: 1, spacingX: 0.5, spacingY: 0.5 }"
+        [size]="{ width: 3, height: 3 }"
+      >
+        <div isometricCubeSide="top" style="background: #f4b860">top</div>
+        <div isometricCubeSide="front-left" style="background: #c9893a">left</div>
+        <div isometricCubeSide="front-right" style="background: #a8702b">right</div>
+      </div>
+    </div>
+  `,
+})
+export class Scene {}
+```
+
+The `isometric-root` element is the container, and the component renders an inner element inside it that holds the projection. The inner element is centered with absolute positioning, so give the container a size and `position: relative`. To add classes to the inner element, use the `isometricClass` input.
+
+The root component also loads the shared utility styles (position, shadow, rotation, border and edge), so keep every shape inside an `isometric-root` element.
+
+## Components
+
+| Selector | Class | Import from | Required inputs |
+| --- | --- | --- | --- |
+| `isometric-root` | `Isometric` | `isometric-angular` | none |
+| `isometric-plane` | `IsometricPlane` | `isometric-angular/isometric-plane` | `size` |
+| `isometric-cube` | `IsometricCube` | `isometric-angular/isometric-cube` | `size`, `depth` |
+| `isometricCubeSide` | `IsometricCubeSide` | `isometric-angular/isometric-cube` | the side name, given as the attribute value |
+| `isometric-grid` | `IsometricGrid` | `isometric-angular/isometric-grid` | `size` |
+
+`isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
+
+`isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness as a percentage of a cell.
+
+The optional inputs:
+
+| Input | Shape | Plane | Cube | Grid |
+| --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no |
+| `edge` | `{ depth?, color? }` | yes | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes |
+
+Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings are used as written, so `"40px"` or `"2em"` work too.
+
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, and `CubeSides` from `isometric-angular/isometric-cube`.
+
+## Source
+
+The library is developed in the [isometric monorepo](https://github.com/JaViLuMa/isometric/tree/main/packages/angular) together with `isometric-react`, and both share their CSS through `isometric-core`.
