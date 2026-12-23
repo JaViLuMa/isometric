@@ -13,7 +13,7 @@ import {
   ɵisometricShadowAnimation as isometricShadowAnimation,
   ɵisometricRotation as isometricRotation,
   ɵgetCorrectValue as getCorrectValue,
-  type SizeAsObject,
+  type SizeProps,
   type Border,
   type Position,
   type Shadow,
@@ -39,7 +39,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IsometricCube {
-  readonly size = input.required<SizeAsObject>();
+  readonly size = input.required<SizeProps>();
   readonly depth = input.required<number | string>();
   readonly border = input<Border>();
   readonly position = input<Position>();
