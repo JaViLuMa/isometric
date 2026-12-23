@@ -8,10 +8,6 @@ export function isometricShadow(
   return computed(() => {
     const shadowValue = shadow();
 
-    if (!shadowValue) {
-      return undefined;
-    }
-
     return getShadowVariables(shadowValue);
   });
 }

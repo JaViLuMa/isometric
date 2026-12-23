@@ -8,10 +8,6 @@ export function isometricRotation(
   return computed(() => {
     const rotationValue = rotation();
 
-    if (!rotationValue) {
-      return undefined;
-    }
-
     return getRotationVariables(rotationValue);
   });
 }

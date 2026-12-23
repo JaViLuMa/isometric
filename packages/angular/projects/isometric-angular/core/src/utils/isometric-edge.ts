@@ -8,10 +8,6 @@ export function isometricEdge(
   return computed(() => {
     const edgeValue = edge();
 
-    if (!edgeValue) {
-      return undefined;
-    }
-
     return getEdgeVariables(edgeValue);
   });
 }
