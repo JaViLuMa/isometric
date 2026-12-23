@@ -8,6 +8,17 @@
 
 .isometric-cube > * {
   position: absolute;
+  box-sizing: border-box;
+}
+
+:is(
+  .isometric-cube-top,
+  .isometric-cube-front-left,
+  .isometric-cube-front-right,
+  .isometric-cube-bottom,
+  .isometric-cube-back-left,
+  .isometric-cube-back-right
+) {
   border-width: var(--isometric-border-size-cube, 0px);
   border-color: color-mix(
     in srgb,
@@ -15,7 +26,6 @@
     #000 20%
   );
   border-style: var(--isometric-border-style-cube, solid);
-  box-sizing: border-box;
 }
 
 .isometric-cube-top {

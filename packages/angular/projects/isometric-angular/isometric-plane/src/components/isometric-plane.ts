@@ -13,7 +13,7 @@ import {
   ɵisometricShadow as isometricShadow,
   ɵisometricShadowAnimation as isometricShadowAnimation,
   ɵisometricRotation as isometricRotation,
-  type SizeAsObject,
+  type SizeProps,
   type Border,
   type Edge,
   type Position,
@@ -42,7 +42,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IsometricPlane {
-  readonly size = input.required<SizeAsObject>();
+  readonly size = input.required<SizeProps>();
   readonly color = input("#000");
   readonly position = input<Position>();
   readonly border = input<Border>();

@@ -8,10 +8,6 @@ export function isometricShadowAnimation(
   return computed(() => {
     const shadowAnimationValue = shadowAnimation();
 
-    if (!shadowAnimationValue) {
-      return undefined;
-    }
-
     return getShadowAnimationVariables(shadowAnimationValue);
   });
 }

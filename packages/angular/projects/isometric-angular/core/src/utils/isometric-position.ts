@@ -8,10 +8,6 @@ export function isometricPosition(
   return computed(() => {
     const positionValue = position();
 
-    if (!positionValue) {
-      return undefined;
-    }
-
     return getPositionVariables(positionValue);
   });
 }
