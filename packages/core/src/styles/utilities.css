@@ -46,23 +46,11 @@
   position: absolute;
   content: "";
   display: block;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: calc(var(--isometric-shadow-distance-with-unit, 1rem) / 5);
   border-radius: inherit;
-  background: rgba(
-    0,
-    0,
-    0,
-    calc(0.2 / (1 + var(--isometric-shadow-distance, 0) / 10))
-  );
-  border-color: rgba(
-    0,
-    0,
-    0,
-    calc(0.2 / (1 + var(--isometric-shadow-distance, 0) / 10))
-  );
+  background: #000;
+  opacity: calc(0.2 / (1 + var(--isometric-shadow-distance, 0) / 10));
+
   transform: translateX(
       calc(
         var(--isometric-shadow-distance-with-unit, 1rem) *
@@ -76,12 +64,34 @@
       )
     )
     translateZ(calc(-1 * var(--isometric-shadow-distance-with-unit, 1rem)));
-  box-shadow: 0 0 calc(var(--isometric-shadow-distance-with-unit, 1rem) / 10)
-    rgba(0, 0, 0, 0.2);
-  filter: blur(calc(var(--isometric-shadow-distance-with-unit, 1rem) / 10));
+  box-shadow: 0 0 calc(var(--isometric-shadow-distance-with-unit, 1rem) / 5)
+    calc(var(--isometric-shadow-distance-with-unit, 1rem) / 5) #000;
 }
 
 .isometric-shadow-animation::after {
+  inset: calc(
+    max(
+      var(--isometric-shadow-animation-from-with-unit, 0rem),
+      var(--isometric-shadow-animation-to-with-unit, 0rem)
+    ) /
+    5
+  );
+  box-shadow: 0 0
+    calc(
+      max(
+        var(--isometric-shadow-animation-from-with-unit, 0rem),
+        var(--isometric-shadow-animation-to-with-unit, 0rem)
+      ) /
+      5
+    )
+    calc(
+      max(
+        var(--isometric-shadow-animation-from-with-unit, 0rem),
+        var(--isometric-shadow-animation-to-with-unit, 0rem)
+      ) /
+      5
+    )
+    #000;
   animation: isometric-shadow-animation
     var(--isometric-shadow-animation-duration, 1s) ease-in-out forwards
     var(--isometric-shadow-animation-options);
@@ -90,18 +100,7 @@
 
 @keyframes isometric-shadow-animation {
   from {
-    background: rgba(
-      0,
-      0,
-      0,
-      calc(0.2 / (1 + var(--isometric-shadow-animation-from, 0) / 10))
-    );
-    border-color: rgba(
-      0,
-      0,
-      0,
-      calc(0.2 / (1 + var(--isometric-shadow-animation-from, 0) / 10))
-    );
+    opacity: calc(0.2 / (1 + var(--isometric-shadow-animation-from, 0) / 10));
     transform: translateX(
         calc(
           var(--isometric-shadow-animation-from-with-unit, 0rem) *
@@ -117,27 +116,10 @@
       translateZ(
         calc(-1 * var(--isometric-shadow-animation-from-with-unit, 0rem))
       );
-    box-shadow: 0 0
-      calc(var(--isometric-shadow-animation-from-with-unit, 0rem) / 10)
-      rgba(0, 0, 0, 0.2);
-    filter: blur(
-      calc(var(--isometric-shadow-animation-from-with-unit, 0rem) / 10)
-    );
   }
 
   to {
-    background: rgba(
-      0,
-      0,
-      0,
-      calc(0.2 / (1 + var(--isometric-shadow-animation-to, 0) / 10))
-    );
-    border-color: rgba(
-      0,
-      0,
-      0,
-      calc(0.2 / (1 + var(--isometric-shadow-animation-to, 0) / 10))
-    );
+    opacity: calc(0.2 / (1 + var(--isometric-shadow-animation-to, 0) / 10));
     transform: translateX(
         calc(
           var(--isometric-shadow-animation-to-with-unit, 0rem) *
@@ -153,11 +135,5 @@
       translateZ(
         calc(-1 * var(--isometric-shadow-animation-to-with-unit, 0rem))
       );
-    box-shadow: 0 0
-      calc(var(--isometric-shadow-animation-to-with-unit, 0rem) / 10)
-      rgba(0, 0, 0, 0.2);
-    filter: blur(
-      calc(var(--isometric-shadow-animation-to-with-unit, 0rem) / 10)
-    );
   }
 }
