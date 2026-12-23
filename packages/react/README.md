@@ -10,7 +10,7 @@ Documentation: https://isometric-react-docs.vercel.app/
 npm install isometric-react
 ```
 
-`react` and `react-dom` 19 are peer dependencies.
+`react` and `react-dom` are peer dependencies. You need React 19, version 19.2.1 or newer.
 
 ## Usage
 
@@ -58,7 +58,9 @@ export function Scene() {
 | `IsometricCube`, `IsometricCube.Side` | `isometric-react/isometric-cube` | `size` and `depth` on the cube, `side` on each side |
 | `IsometricGrid` | `isometric-react/isometric-grid` | `size` |
 
-A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
+On planes and cubes, `size` is `{ width, height }`. A cube's `depth` is a single value.
+
+`side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
 
 `IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
@@ -74,11 +76,15 @@ The optional props:
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
 
-A cube's `border` is drawn on its sides, not on other elements inside the cube.
+A cube's `border` is drawn on its sides, not on other elements inside the cube. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and cube borders are drawn 20% darker than the color you give.
+
+`spacingX` and `spacingY` shift the shadow by a multiple of its distance, so a `distance` of 2 with a `spacingX` of 0.5 moves it 1rem.
+
+`rotation` repeats forever. `shadowAnimation` plays once unless you change that with `options`, a string added to the CSS `animation` shorthand, such as `"infinite alternate"`. Both take 1 second and start without a delay by default.
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes and grids, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 
@@ -90,6 +96,7 @@ Run these in `packages/react` after `pnpm install` at the repo root:
 | `pnpm dev` | The same build in watch mode |
 | `pnpm play` | Starts the Vite playground in `playground/` |
 | `pnpm typecheck` | Runs `tsc --noEmit` |
-| `pnpm release` | Bumps the version with bumpp and publishes to npm |
 
 The build copies the stylesheet out of `isometric-core/dist`, so build `isometric-core` first (`pnpm build` at the repo root does both in order). The playground imports the components from `dist`, so keep `pnpm dev` running while you use `pnpm play`.
+
+Releases use [Changesets](https://github.com/changesets/changesets) and run from the repo root. Add a changeset with `pnpm changeset`, apply the version bumps with `pnpm changeset version`, then `pnpm release` builds every package and publishes to npm.
