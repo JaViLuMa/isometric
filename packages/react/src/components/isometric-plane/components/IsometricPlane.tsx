@@ -31,6 +31,7 @@ const IsometricPlaneImplementation = (
     shadow,
     shadowAnimation,
     rotation,
+    style,
     ...rest
   } = props;
 
@@ -80,7 +81,7 @@ const IsometricPlaneImplementation = (
         className,
       )}
       ref={ref}
-      style={styles}
+      style={{ ...styles, ...style }}
       {...rest}
     />
   );

@@ -33,6 +33,7 @@ const IsometricCubeImplementation = (
     shadow,
     shadowAnimation,
     rotation,
+    style,
     ...rest
   } = props;
 
@@ -77,7 +78,7 @@ const IsometricCubeImplementation = (
         className,
       )}
       ref={ref}
-      style={styles}
+      style={{ ...styles, ...style }}
       {...rest}
     >
       {children}

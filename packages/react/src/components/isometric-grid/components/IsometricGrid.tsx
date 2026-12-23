@@ -29,6 +29,7 @@ const IsometricGridImplementation = (
     shadow,
     shadowAnimation,
     rotation,
+    style,
     ...rest
   } = props;
 
@@ -77,7 +78,7 @@ const IsometricGridImplementation = (
         className,
       )}
       ref={ref}
-      style={styles}
+      style={{ ...styles, ...style }}
       {...rest}
     />
   );
