@@ -39,7 +39,7 @@ export class IsometricGrid {
   readonly size = input.required<string | number>();
   readonly sizeMultiplier = input<SizeMultiplier>();
   readonly color = input("#000");
-  readonly lineweight = input<string | number>();
+  readonly lineweight = input<string | number>("1px");
   readonly position = input<Position>();
   readonly shadow = input<Shadow>();
   readonly shadowAnimation = input<ShadowAnimation>();
