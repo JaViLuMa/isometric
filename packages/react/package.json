@@ -7,6 +7,9 @@
     "url": "git+https://github.com/JaViLuMa/isometric.git",
     "directory": "packages/react"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "peerDependencies": {
     "react": "^19.2.1",
     "react-dom": "^19.2.1"
