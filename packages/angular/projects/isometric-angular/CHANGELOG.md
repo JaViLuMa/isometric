@@ -1,5 +1,12 @@
 # isometric-angular
 
+## 1.1.3
+
+### Patch Changes
+
+- Updated dependencies [1050454]
+  - isometric-core@1.2.0
+
 ## 1.1.2
 
 ### Patch Changes

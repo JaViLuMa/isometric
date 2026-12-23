@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.2.0
+
+### Minor Changes
+
+- 1050454: Add prefers-reduced-motion rules to animations
+
 ## 1.1.1
 
 ### Patch Changes
