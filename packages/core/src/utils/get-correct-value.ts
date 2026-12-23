@@ -10,5 +10,7 @@ export function getCorrectValue(
     return `${value}${unit}`;
   }
 
-  return value;
+  const isNumeric = value.trim() !== "" && Number.isFinite(Number(value));
+
+  return isNumeric ? `${Number(value)}${unit}` : value;
 }
