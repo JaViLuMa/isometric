@@ -45,6 +45,14 @@ const SET_BY_COMPONENTS = [
   "--isometric-plane-color",
 ];
 
+const ROTATION_ANIMATION = /animation: isometric-rotation\b/g;
+const ROTATION_WITHOUT_REDUCED_MOTION =
+  /^@media \(prefers-reduced-motion: no-preference\) {\s+\.isometric-rotation {\s+animation: isometric-rotation\b/m;
+
+const SHADOW_ANIMATION = /animation: isometric-shadow-animation\b/;
+const SHADOW_ANIMATION_WITH_REDUCED_MOTION =
+  /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;/m;
+
 describe("styles", () => {
   it("only use variables that are set", () => {
     const setVariables = new Set([
@@ -71,5 +79,20 @@ describe("styles", () => {
 
   it.each(Object.values(CUBE_SIDE_CLASSES))("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
+  });
+
+  it("only rotate without reduced motion", () => {
+    expect(styles.match(ROTATION_ANIMATION)).toHaveLength(1);
+    expect(styles).toMatch(ROTATION_WITHOUT_REDUCED_MOTION);
+  });
+
+  it("skip to the end of the shadow animation with reduced motion", () => {
+    const animationIndex = styles.search(SHADOW_ANIMATION);
+    const reducedMotionIndex = styles.search(
+      SHADOW_ANIMATION_WITH_REDUCED_MOTION,
+    );
+
+    expect(animationIndex).toBeGreaterThan(-1);
+    expect(reducedMotionIndex).toBeGreaterThan(animationIndex);
   });
 });
