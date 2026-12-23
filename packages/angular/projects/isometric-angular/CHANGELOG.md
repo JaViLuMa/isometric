@@ -1,5 +1,21 @@
 # isometric-angular
 
+## 1.1.1
+
+### Patch Changes
+
+- 9d7963d: Various fixes in Angular and core packages
+
+  - set default value for lineweight to be 1px
+  - fix cube sides borders by each having its own border rather than inheriting
+  - fix strings not having the unit
+  - remove unnecessary checks from utilities
+
+- Updated dependencies [324df27]
+- Updated dependencies [f517af1]
+- Updated dependencies [9d7963d]
+  - isometric-core@1.1.0
+
 ## 1.1.0
 
 ### Minor Changes
