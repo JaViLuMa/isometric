@@ -118,7 +118,7 @@
         calc(-1 * var(--isometric-shadow-animation-from-with-unit, 0rem))
       );
     box-shadow: 0 0
-      calc(var(--isometric-shadow-animation-from-with-unit, 0rem) * 10)
+      calc(var(--isometric-shadow-animation-from-with-unit, 0rem) / 10)
       rgba(0, 0, 0, 0.2);
     filter: blur(
       calc(var(--isometric-shadow-animation-from-with-unit, 0rem) / 10)
@@ -154,7 +154,7 @@
         calc(-1 * var(--isometric-shadow-animation-to-with-unit, 0rem))
       );
     box-shadow: 0 0
-      calc(var(--isometric-shadow-animation-to-with-unit, 0rem) * 10)
+      calc(var(--isometric-shadow-animation-to-with-unit, 0rem) / 10)
       rgba(0, 0, 0, 0.2);
     filter: blur(
       calc(var(--isometric-shadow-animation-to-with-unit, 0rem) / 10)
