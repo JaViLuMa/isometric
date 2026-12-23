@@ -1,0 +1,22 @@
+# isometric-core
+
+## 1.1.0
+
+### Minor Changes
+
+- f517af1: Change CSS behaviour for shadows
+- 9d7963d: Various fixes in Angular and core packages
+
+  - set default value for lineweight to be 1px
+  - fix cube sides borders by each having its own border rather than inheriting
+  - fix strings not having the unit
+  - remove unnecessary checks from utilities
+
+### Patch Changes
+
+- 324df27: Various fixes for React package
+
+  - fix `style` prop from `rest` overriding isometric styles
+  - add new default value for `lineweight` in both React and core packages (0% -> 1px)
+  - make sure `0` as a number doesn't get treated as a false value in IsometricCube.Side component
+  - add `sideEffects: ["**/*.css"]` in React's `package.json` file to not bundle unused components

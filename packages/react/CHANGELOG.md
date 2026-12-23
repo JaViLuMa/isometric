@@ -1,5 +1,23 @@
 # isometric-react
 
+## 2.2.0
+
+### Minor Changes
+
+- 324df27: Various fixes for React package
+
+  - fix `style` prop from `rest` overriding isometric styles
+  - add new default value for `lineweight` in both React and core packages (0% -> 1px)
+  - make sure `0` as a number doesn't get treated as a false value in IsometricCube.Side component
+  - add `sideEffects: ["**/*.css"]` in React's `package.json` file to not bundle unused components
+
+### Patch Changes
+
+- Updated dependencies [324df27]
+- Updated dependencies [f517af1]
+- Updated dependencies [9d7963d]
+  - isometric-core@1.1.0
+
 ## 2.1.0
 
 ### Minor Changes
