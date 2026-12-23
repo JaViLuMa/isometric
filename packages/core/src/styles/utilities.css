@@ -22,7 +22,7 @@
 .isometric-position {
   top: var(--isometric-position-top, 0rem);
   left: var(--isometric-position-left, 0rem);
-  transform: translateZ(calc(var(--isometric-position-elevation, 0rem) * 0.5));
+  translate: 0 0 calc(var(--isometric-position-elevation, 0rem) * 0.5);
 }
 
 .isometric-rotation {
