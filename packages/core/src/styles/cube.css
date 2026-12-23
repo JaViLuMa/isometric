@@ -1,4 +1,5 @@
 .isometric-cube {
+  --isometric-border-size-cube: 0px;
   position: absolute;
   width: var(--isometric-cube-width, 0rem);
   height: var(--isometric-cube-height, 0rem);
