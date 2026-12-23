@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.1.1
+
+### Patch Changes
+
+- 6d57b9b: Update README files
+
 ## 1.1.0
 
 ### Minor Changes
