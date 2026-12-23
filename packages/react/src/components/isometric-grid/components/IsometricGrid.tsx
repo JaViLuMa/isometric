@@ -23,7 +23,7 @@ const IsometricGridImplementation = (
     className,
     size,
     sizeMultiplier,
-    lineweight,
+    lineweight = "1px",
     color = "#000",
     position,
     shadow,
