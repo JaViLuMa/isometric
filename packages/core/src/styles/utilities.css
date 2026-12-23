@@ -28,9 +28,14 @@
 .isometric-rotation {
   transform-origin: center;
   transform: rotateZ(var(--isometric-rotation-from, 0deg));
-  animation: isometric-rotation var(--isometric-rotation-duration, 1s) linear
-    forwards infinite;
-  animation-delay: var(--isometric-rotation-delay, 0s);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .isometric-rotation {
+    animation: isometric-rotation var(--isometric-rotation-duration, 1s) linear
+      forwards infinite;
+    animation-delay: var(--isometric-rotation-delay, 0s);
+  }
 }
 
 @keyframes isometric-rotation {
@@ -92,10 +97,18 @@
       5
     )
     #000;
+
   animation: isometric-shadow-animation
     var(--isometric-shadow-animation-duration, 1s) ease-in-out forwards
     var(--isometric-shadow-animation-options);
   animation-delay: var(--isometric-shadow-animation-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isometric-shadow-animation::after {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
 }
 
 @keyframes isometric-shadow-animation {
