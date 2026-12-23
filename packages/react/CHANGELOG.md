@@ -1,5 +1,11 @@
 # isometric-react
 
+## 2.2.2
+
+### Patch Changes
+
+- 9afc085: Update README file
+
 ## 2.2.1
 
 ### Patch Changes
