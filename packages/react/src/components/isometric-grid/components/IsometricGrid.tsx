@@ -23,12 +23,13 @@ const IsometricGridImplementation = (
     className,
     size,
     sizeMultiplier,
-    lineweight,
+    lineweight = "1px",
     color = "#000",
     position,
     shadow,
     shadowAnimation,
     rotation,
+    style,
     ...rest
   } = props;
 
@@ -77,7 +78,7 @@ const IsometricGridImplementation = (
         className,
       )}
       ref={ref}
-      style={styles}
+      style={{ ...styles, ...style }}
       {...rest}
     />
   );
