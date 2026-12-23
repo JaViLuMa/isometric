@@ -60,7 +60,7 @@ export function Scene() {
 
 A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
 
-`IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness as a percentage of a cell.
+`IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
 The optional props:
 
@@ -74,7 +74,9 @@ The optional props:
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
 
-Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings are used as written, so `"40px"` or `"2em"` work too.
+A cube's `border` is drawn on its sides, not on other elements inside the cube.
+
+Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
 Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element.
 

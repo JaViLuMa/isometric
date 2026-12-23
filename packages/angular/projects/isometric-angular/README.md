@@ -64,7 +64,9 @@ The root component also loads the shared utility styles (position, shadow, rotat
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
-`isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness as a percentage of a cell.
+On planes and cubes, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
+
+`isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
 The optional inputs:
 
@@ -78,7 +80,9 @@ The optional inputs:
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
 
-Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings are used as written, so `"40px"` or `"2em"` work too.
+A cube's `border` is drawn on its sides, not on other elements inside the cube.
+
+Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
 The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, and `CubeSides` from `isometric-angular/isometric-cube`.
 

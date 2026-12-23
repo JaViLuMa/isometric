@@ -24,7 +24,7 @@ getPositionVariables({ top: 2, left: "40px" });
 // }
 ```
 
-Numbers get a default unit. Strings are used as written. Put the result in the element's inline style and add the matching class:
+Numbers get a default unit, and so do strings that only contain a number, such as `"2"`. Other strings are used as written. Put the result in the element's inline style and add the matching class:
 
 ```html
 <div
@@ -73,7 +73,7 @@ Cubes read `--isometric-border-size-cube` and the matching style and color varia
 
 Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
 
-`getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It turns `undefined`, `0` and `""` into `0` plus the unit.
+`getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
 A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width` and `--isometric-grid-height`.
 
