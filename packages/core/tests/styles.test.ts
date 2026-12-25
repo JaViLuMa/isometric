@@ -65,7 +65,7 @@ const ROTATION_WITHOUT_REDUCED_MOTION =
 
 const SHADOW_ANIMATION = /animation: isometric-shadow-animation\b/;
 const SHADOW_ANIMATION_WITH_REDUCED_MOTION =
-  /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;/m;
+  /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;\s+animation-iteration-count: 1;/m;
 
 function getRule(selector: string) {
   const [, afterSelector = ""] = styles.split(`${selector} {`);
