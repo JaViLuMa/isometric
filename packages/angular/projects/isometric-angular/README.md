@@ -61,6 +61,7 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | `isometric-cube` | `IsometricCube` | `isometric-angular/isometric-cube` | `size`, `depth` |
 | `isometricCubeSide` | `IsometricCubeSide` | `isometric-angular/isometric-cube` | the side name, given as the attribute value |
 | `isometric-grid` | `IsometricGrid` | `isometric-angular/isometric-grid` | `size` |
+| `isometric-ball` | `IsometricBall` | `isometric-angular/isometric-ball` | `size` |
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
@@ -68,19 +69,21 @@ On planes and cubes, `size` is `{ width, height }` or a single value for both, s
 
 `isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
+`isometric-ball` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
+
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid |
-| --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no |
-| `edge` | `{ depth?, color? }` | yes | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no |
+| Input | Shape | Plane | Cube | Grid | Ball |
+| --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no |
+| `edge` | `{ depth?, color? }` | yes | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -102,6 +105,23 @@ Shapes inside a wall are placed on its surface, and their `elevation` moves them
 ```
 
 The variable is inherited, so setting it on a parent changes every rounded plane inside. `shape` works together with `orientation`. It doesn't cut off what you put inside the plane, so content can stick out past the corners.
+
+To lift a ball and keep its shadow on the floor:
+
+```html
+<div isometric-plane color="#d9d9d9" [size]="{ width: 12, height: 12 }"></div>
+<div
+  isometric-ball
+  color="#e4572e"
+  [position]="{ top: 4, left: 4, elevation: 6 }"
+  [shadow]="{ distance: 3, spacingX: 0, spacingY: 0 }"
+  [size]="4"
+></div>
+```
+
+`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0.
+
+A ball is drawn as a circle that faces the viewer, so it has no `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed. Put balls directly in `isometric-root` or on a flat plane that doesn't rotate.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube.
 

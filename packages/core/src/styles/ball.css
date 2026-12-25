@@ -1,0 +1,21 @@
+.isometric-ball {
+  position: absolute;
+  width: var(--isometric-ball-size, 0rem);
+  height: var(--isometric-ball-size, 0rem);
+  border-radius: 50%;
+}
+
+.isometric-ball::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--isometric-ball-color, #000), #fff 55%),
+    var(--isometric-ball-color, #000) 50%,
+    color-mix(in srgb, var(--isometric-ball-color, #000), #000 35%)
+  );
+  transform: translateZ(calc(var(--isometric-ball-size, 0rem) / 2))
+    rotateZ(-45deg) rotateX(-60deg);
+}

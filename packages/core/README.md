@@ -49,6 +49,7 @@ import "isometric-core/isometric.css";
 | `isometric-core/styles/plane.css` | `isometric-plane`, `isometric-plane-wall-left`, `isometric-plane-wall-right`, `isometric-plane-circle`, `isometric-plane-rounded` |
 | `isometric-core/styles/cube.css` | `isometric-cube` and the six side classes |
 | `isometric-core/styles/grid.css` | `isometric-grid` |
+| `isometric-core/styles/ball.css` | `isometric-ball` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
 
 The React package ships a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
@@ -77,7 +78,7 @@ Missing fields fall back to these defaults: border style `solid` and color `#000
 
 `getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
-A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width` and `--isometric-grid-height`.
+A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size` and `--isometric-ball-color`.
 
 `--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
 
@@ -87,13 +88,15 @@ A few variables have no helper because the components set them directly: `--isom
 
 `PLANE_SHAPE_CLASSES` maps `circle` and `rounded` to the classes that change a plane's outline, and `rect` to `undefined`. The shape classes only set `border-radius`, which the edge and shadow inherit, so they can be combined with the orientation classes.
 
+`isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the angles that `container.css` sets on `isometric`, so if you change one, change the other. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
+
 `isometric-position` lifts a shape by half of `--isometric-position-elevation`, so a ceiling on walls with a height of `6rem` needs an elevation of `12rem`.
 
 ## Types
 
 The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PlaneOrientation` and `PlaneShape`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Orientation and shape aren't in any of them, so a plane wrapper adds those props itself. `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls use that last group without `rotation`. Orientation and shape aren't in any of them, so a plane wrapper adds those props itself. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 
@@ -106,4 +109,4 @@ Run these in `packages/core`:
 | `pnpm test` | Runs the tests with Vitest |
 | `pnpm typecheck` | Runs `tsc --noEmit` |
 
-Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, or be listed in the test as set by users and have a default in the CSS, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches.
+Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, or be listed in the test as set by users and have a default in the CSS, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches. Another test there checks that the ball undoes the same angles that `container.css` sets.

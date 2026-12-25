@@ -1,0 +1,54 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  ViewEncapsulation,
+} from "@angular/core";
+import {
+  ɵisometricPosition as isometricPosition,
+  ɵisometricShadow as isometricShadow,
+  ɵisometricShadowAnimation as isometricShadowAnimation,
+  ɵgetCorrectValue as getCorrectValue,
+  type Position,
+  type Shadow,
+  type ShadowAnimation,
+  type ɵCSSVariables as CSSVariables,
+} from "isometric-angular/core";
+
+@Component({
+  selector: "[isometric-ball]",
+  host: {
+    class: "isometric-ball",
+    "[class.isometric-position]": "!!positionVariables()",
+    "[class.isometric-shadow]":
+      "!!shadowVariables() || !!shadowAnimationVariables()",
+    "[class.isometric-shadow-animation]": "!!shadowAnimationVariables()",
+    "[style]": "styles()",
+  },
+  template: ` <ng-content /> `,
+  styleUrl: "../styles/isometric-ball.styles.css",
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class IsometricBall {
+  readonly size = input.required<string | number>();
+  readonly color = input("#000");
+  readonly position = input<Position>();
+  readonly shadow = input<Shadow>();
+  readonly shadowAnimation = input<ShadowAnimation>();
+
+  protected readonly positionVariables = isometricPosition(this.position);
+  protected readonly shadowVariables = isometricShadow(this.shadow);
+  protected readonly shadowAnimationVariables = isometricShadowAnimation(
+    this.shadowAnimation,
+  );
+
+  protected readonly styles = computed<CSSVariables>(() => ({
+    ...this.positionVariables(),
+    ...this.shadowVariables(),
+    ...this.shadowAnimationVariables(),
+    "--isometric-ball-size": getCorrectValue(this.size()),
+    "--isometric-ball-color": this.color(),
+  }));
+}
