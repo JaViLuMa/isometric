@@ -1,5 +1,20 @@
 # isometric-angular
 
+## 1.5.0
+
+### Minor Changes
+
+- 07e7e1d: Add new pyramid shape
+- 7768147: Add new prism component
+- cb035db: Add new ramp shape
+
+### Patch Changes
+
+- Updated dependencies [07e7e1d]
+- Updated dependencies [7768147]
+- Updated dependencies [cb035db]
+  - isometric-core@1.6.0
+
 ## 1.4.0
 
 ### Minor Changes
