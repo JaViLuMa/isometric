@@ -11,6 +11,7 @@ import {
   getShadowAnimationVariables,
   getSizeVariables,
   PLANE_ORIENTATION_CLASSES,
+  PLANE_SHAPE_CLASSES,
 } from "../src/index";
 
 const STYLES_FOLDER = new URL("../src/styles/", import.meta.url);
@@ -46,9 +47,17 @@ const SET_BY_COMPONENTS = [
   "--isometric-plane-color",
 ];
 
+const SET_BY_USERS = ["--isometric-plane-radius"];
+
 const WALL_CLASSES = Object.values(PLANE_ORIENTATION_CLASSES).filter(
   (className) => className !== undefined,
 );
+
+const SHAPE_CLASSES = Object.values(PLANE_SHAPE_CLASSES).filter(
+  (className) => className !== undefined,
+);
+
+const NOT_ALLOWED_IN_SHAPES = /\s(?:clip-path|overflow|rotate|transform):/;
 
 const ROTATION_ANIMATION = /animation: isometric-rotation\b/g;
 const ROTATION_WITHOUT_REDUCED_MOTION =
@@ -58,10 +67,18 @@ const SHADOW_ANIMATION = /animation: isometric-shadow-animation\b/;
 const SHADOW_ANIMATION_WITH_REDUCED_MOTION =
   /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;/m;
 
+function getRule(selector: string) {
+  const [, afterSelector = ""] = styles.split(`${selector} {`);
+  const [rule = ""] = afterSelector.split("}");
+
+  return rule;
+}
+
 describe("styles", () => {
   it("only use variables that are set", () => {
     const setVariables = new Set([
       ...SET_BY_COMPONENTS,
+      ...SET_BY_USERS,
       ...Object.values(variables).flatMap((values) =>
         Object.keys(values ?? {}),
       ),
@@ -80,6 +97,13 @@ describe("styles", () => {
     );
 
     expect(unusedVariables).toEqual([]);
+  });
+
+  it.each(SET_BY_USERS)("have a default everywhere they use %s", (name) => {
+    const uses = styles.split(`var(${name}`).slice(1);
+
+    expect(uses).not.toHaveLength(0);
+    expect(uses.filter((use) => !use.startsWith(","))).toEqual([]);
   });
 
   it.each(Object.values(CUBE_SIDE_CLASSES))("include .%s", (className) => {
@@ -102,6 +126,27 @@ describe("styles", () => {
     expect(rule).toContain(" transform-origin:");
     expect(rule).not.toContain(" transform:");
   });
+
+  it.each(SHAPE_CLASSES)("include .%s", (className) => {
+    expect(styles).toContain(`.${className} {`);
+  });
+
+  // `clip-path` and `overflow` turn off `preserve-3d`, which breaks edges,
+  // shadows and raised children. `rotate` and `transform` belong to walls and
+  // `.isometric-rotation`.
+  it.each(SHAPE_CLASSES)("shape .%s with only its radius", (className) => {
+    const rule = getRule(`.${className}`);
+
+    expect(rule).toContain(" border-radius:");
+    expect(rule).not.toMatch(NOT_ALLOWED_IN_SHAPES);
+  });
+
+  it.each([".isometric-edge::before", ".isometric-shadow::after"])(
+    "give %s the shape of its plane",
+    (selector) => {
+      expect(getRule(selector)).toContain(" border-radius: inherit;");
+    },
+  );
 
   it("only rotate without reduced motion", () => {
     expect(styles.match(ROTATION_ANIMATION)).toHaveLength(1);
