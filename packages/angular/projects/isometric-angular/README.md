@@ -2,7 +2,7 @@
 
 Angular components for building isometric scenes with CSS 3D transforms. It's a TypeScript rewrite of [IsometricSass](https://github.com/MorganCaron/IsometricSass) that uses CSS variables in place of Sass mixins.
 
-Documentation: https://isometric-angular-docs.vercel.app/
+Documentation: https://isometric-docs.vercel.app/?framework=angular
 
 ## Install
 
