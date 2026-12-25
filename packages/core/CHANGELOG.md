@@ -1,5 +1,13 @@
 # isometric-core
 
+## 1.6.0
+
+### Minor Changes
+
+- 07e7e1d: Add new pyramid shape
+- 7768147: Add new prism component
+- cb035db: Add new ramp shape
+
 ## 1.5.0
 
 ### Minor Changes
