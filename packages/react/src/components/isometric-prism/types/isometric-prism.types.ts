@@ -9,7 +9,7 @@ import type { PolymorphicProps } from "../../../types/polymorphic";
 
 export interface IsometricPrismBaseProps
   extends IsometricOptionalsWithoutEdge,
-  Prism { }
+    Prism {}
 
 export interface IsometricPrismSideBaseProps {
   side: PrismSides;
