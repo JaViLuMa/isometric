@@ -4,7 +4,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import { compileString } from "sass";
 import { defineConfig } from "tsdown";
 
-const STYLES = ["ball", "container", "cube", "grid", "plane", "utilities"];
+const STYLES = [
+  "ball",
+  "container",
+  "cube",
+  "cylinder",
+  "grid",
+  "plane",
+  "utilities",
+];
 
 export default defineConfig({
   entry: "./src/index.ts",
