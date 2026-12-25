@@ -20,5 +20,7 @@ export default defineConfig({
       "./src/components/isometric-cylinder/components/IsometricCylinder.tsx",
     "isometric-pyramid":
       "./src/components/isometric-pyramid/components/IsometricPyramid.tsx",
+    "isometric-ramp":
+      "./src/components/isometric-ramp/components/IsometricRamp.tsx",
   },
 });

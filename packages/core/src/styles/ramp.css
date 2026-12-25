@@ -1,0 +1,169 @@
+.isometric-ramp {
+  --isometric-border-size-ramp: 0px;
+  position: absolute;
+  width: var(--isometric-ramp-width, 0rem);
+  height: var(--isometric-ramp-height, 0rem);
+}
+
+:is(
+  .isometric-ramp-front-left,
+  .isometric-ramp-front-right,
+  .isometric-ramp-bottom,
+  .isometric-ramp-back-left,
+  .isometric-ramp-back-right
+) {
+  position: absolute;
+  box-sizing: border-box;
+  border-width: var(--isometric-border-size-ramp, 0px);
+  border-color: color-mix(
+    in srgb,
+    var(--isometric-border-color-ramp, #fff),
+    #000 20%
+  );
+  border-style: var(--isometric-border-style-ramp, solid);
+}
+
+/* Without a direction, every side is a wall that stands on its bottom edge. */
+:is(
+  .isometric-ramp-front-left,
+  .isometric-ramp-front-right,
+  .isometric-ramp-back-left,
+  .isometric-ramp-back-right
+) {
+  height: var(--isometric-ramp-depth, 0rem);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+}
+
+.isometric-ramp-front-left {
+  bottom: 0;
+  left: 0;
+  width: var(--isometric-ramp-width, 0rem);
+}
+
+.isometric-ramp-front-right {
+  bottom: 50%;
+  left: calc(100% - var(--isometric-ramp-height, 0rem) / 2);
+  width: var(--isometric-ramp-height, 0rem);
+  rotate: -90deg;
+}
+
+.isometric-ramp-bottom {
+  inset: 0;
+}
+
+.isometric-ramp-back-left {
+  bottom: 50%;
+  left: calc(var(--isometric-ramp-height, 0rem) / -2);
+  width: var(--isometric-ramp-height, 0rem);
+  rotate: 90deg;
+}
+
+.isometric-ramp-back-right {
+  bottom: 100%;
+  left: 0;
+  width: var(--isometric-ramp-width, 0rem);
+  rotate: 180deg;
+}
+
+/* The slope: the side the ramp faces leans back to the top of the tall wall. */
+.isometric-ramp-facing-front-left > .isometric-ramp-front-left,
+.isometric-ramp-facing-back-right > .isometric-ramp-back-right {
+  height: hypot(
+    var(--isometric-ramp-depth, 0rem),
+    var(--isometric-ramp-height, 0rem)
+  );
+  transform: rotateX(
+    calc(
+      -1 *
+      atan2(
+        var(--isometric-ramp-depth, 0rem),
+        var(--isometric-ramp-height, 0rem)
+      )
+    )
+  );
+}
+
+.isometric-ramp-facing-front-right > .isometric-ramp-front-right,
+.isometric-ramp-facing-back-left > .isometric-ramp-back-left {
+  height: hypot(
+    var(--isometric-ramp-depth, 0rem),
+    var(--isometric-ramp-width, 0rem)
+  );
+  transform: rotateX(
+    calc(
+      -1 *
+      atan2(
+        var(--isometric-ramp-depth, 0rem),
+        var(--isometric-ramp-width, 0rem)
+      )
+    )
+  );
+}
+
+/* The triangles that are tall on their left. */
+.isometric-ramp-facing-front-left > .isometric-ramp-back-left,
+.isometric-ramp-facing-front-right > .isometric-ramp-front-left,
+.isometric-ramp-facing-back-left > .isometric-ramp-back-right,
+.isometric-ramp-facing-back-right > .isometric-ramp-front-right {
+  border-top-width: 0;
+  border-right-width: 0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+/* The triangles that are tall on their right. */
+.isometric-ramp-facing-front-left > .isometric-ramp-front-right,
+.isometric-ramp-facing-front-right > .isometric-ramp-back-right,
+.isometric-ramp-facing-back-left > .isometric-ramp-front-left,
+.isometric-ramp-facing-back-right > .isometric-ramp-back-left {
+  border-top-width: 0;
+  border-left-width: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* The slanted border of a triangle: a line from its top to its low corner. */
+:is(.isometric-ramp-facing-front-left, .isometric-ramp-facing-back-right)
+> :is(.isometric-ramp-front-right, .isometric-ramp-back-left)::after,
+:is(.isometric-ramp-facing-front-right, .isometric-ramp-facing-back-left)
+  > :is(.isometric-ramp-front-left, .isometric-ramp-back-right)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--isometric-border-size-ramp, 0px));
+  border-top: var(--isometric-border-size-ramp, 0px)
+    var(--isometric-border-style-ramp, solid)
+    color-mix(in srgb, var(--isometric-border-color-ramp, #fff), #000 20%);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+:is(.isometric-ramp-facing-front-left, .isometric-ramp-facing-back-right)
+  > :is(.isometric-ramp-front-right, .isometric-ramp-back-left)::after {
+  width: hypot(
+    var(--isometric-ramp-depth, 0rem),
+    var(--isometric-ramp-height, 0rem)
+  );
+  transform: rotate(
+    atan2(var(--isometric-ramp-depth, 0rem), var(--isometric-ramp-height, 0rem))
+  );
+}
+
+:is(.isometric-ramp-facing-front-right, .isometric-ramp-facing-back-left)
+  > :is(.isometric-ramp-front-left, .isometric-ramp-back-right)::after {
+  width: hypot(
+    var(--isometric-ramp-depth, 0rem),
+    var(--isometric-ramp-width, 0rem)
+  );
+  transform: rotate(
+    atan2(var(--isometric-ramp-depth, 0rem), var(--isometric-ramp-width, 0rem))
+  );
+}
+
+/* On the triangles that are tall on their right, the line is mirrored. */
+.isometric-ramp-facing-front-left > .isometric-ramp-front-right::after,
+.isometric-ramp-facing-front-right > .isometric-ramp-back-right::after,
+.isometric-ramp-facing-back-left > .isometric-ramp-front-left::after,
+.isometric-ramp-facing-back-right > .isometric-ramp-back-left::after {
+  left: calc(100% + var(--isometric-border-size-ramp, 0px));
+  scale: -1 1;
+}

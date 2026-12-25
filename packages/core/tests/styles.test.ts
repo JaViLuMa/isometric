@@ -13,6 +13,8 @@ import {
   PLANE_ORIENTATION_CLASSES,
   PLANE_SHAPE_CLASSES,
   PYRAMID_SIDE_CLASSES,
+  RAMP_DIRECTION_CLASSES,
+  RAMP_SIDE_CLASSES,
 } from "../src/index";
 
 const STYLES_FOLDER = new URL("../src/styles/", import.meta.url);
@@ -40,6 +42,8 @@ const variables = {
   "plane size": getSizeVariables(1, "plane"),
   "pyramid border": getBorderVariables({}, "-pyramid"),
   "pyramid size": getSizeVariables(1, "pyramid"),
+  "ramp border": getBorderVariables({}, "-ramp"),
+  "ramp size": getSizeVariables(1, "ramp"),
 };
 
 const SET_BY_COMPONENTS = [
@@ -54,6 +58,7 @@ const SET_BY_COMPONENTS = [
   "--isometric-cylinder-depth",
   "--isometric-cylinder-size",
   "--isometric-pyramid-depth",
+  "--isometric-ramp-depth",
 ];
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
@@ -125,6 +130,17 @@ describe("styles", () => {
   it.each(Object.values(PYRAMID_SIDE_CLASSES))("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
   });
+
+  it.each(Object.values(RAMP_SIDE_CLASSES))("include .%s", (className) => {
+    expect(styles).toContain(`.${className} {`);
+  });
+
+  it.each(Object.entries(RAMP_DIRECTION_CLASSES))(
+    "slope the %s side of a ramp facing it",
+    (side, className) => {
+      expect(styles).toContain(`.${className} > .isometric-ramp-${side}`);
+    },
+  );
 
   it.each(WALL_CLASSES)("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
