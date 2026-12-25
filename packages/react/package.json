@@ -49,6 +49,10 @@
       "import": "./dist/isometric-plane.js",
       "types": "./dist/isometric-plane.d.ts"
     },
+    "./isometric-ball": {
+      "import": "./dist/isometric-ball.js",
+      "types": "./dist/isometric-ball.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },

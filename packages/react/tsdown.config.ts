@@ -14,5 +14,7 @@ export default defineConfig({
       "./src/components/isometric-cube/components/IsometricCube.tsx",
     "isometric-grid":
       "./src/components/isometric-grid/components/IsometricGrid.tsx",
+    "isometric-ball":
+      "./src/components/isometric-ball/components/IsometricBall.tsx",
   },
 });
