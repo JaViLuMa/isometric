@@ -62,6 +62,7 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | `isometricCubeSide` | `IsometricCubeSide` | `isometric-angular/isometric-cube` | the side name, given as the attribute value |
 | `isometric-grid` | `IsometricGrid` | `isometric-angular/isometric-grid` | `size` |
 | `isometric-ball` | `IsometricBall` | `isometric-angular/isometric-ball` | `size` |
+| `isometric-cylinder` | `IsometricCylinder` | `isometric-angular/isometric-cylinder` | `size`, `depth` |
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
@@ -71,19 +72,27 @@ On planes and cubes, `size` is `{ width, height }` or a single value for both, s
 
 `isometric-ball` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
 
+`isometric-cylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. Use lengths for both, not percentages. What you put inside it goes on the top cap, positioned from the top left corner of the square around it:
+
+```html
+<div isometric-cylinder color="#e4572e" [depth]="5" [position]="{ top: 4, left: 4 }" [size]="4">
+  <div isometric-ball color="#2e86de" [position]="{ top: 1, left: 1 }" [size]="2"></div>
+</div>
+```
+
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid | Ball |
-| --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no |
-| `edge` | `{ depth?, color? }` | yes | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no |
+| Input | Shape | Plane | Cube | Grid | Ball | Cylinder |
+| --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -119,9 +128,9 @@ To lift a ball and keep its shadow on the floor:
 ></div>
 ```
 
-`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0.
+`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, so it has no `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed. Put balls directly in `isometric-root` or on a flat plane that doesn't rotate.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube.
 
