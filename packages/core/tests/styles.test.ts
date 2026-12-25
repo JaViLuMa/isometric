@@ -47,6 +47,9 @@ const SET_BY_COMPONENTS = [
   "--isometric-plane-color",
   "--isometric-ball-color",
   "--isometric-ball-size",
+  "--isometric-cylinder-color",
+  "--isometric-cylinder-depth",
+  "--isometric-cylinder-size",
 ];
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
@@ -180,5 +183,15 @@ describe("styles", () => {
 
   it("give the ball a round shadow", () => {
     expect(getRule(".isometric-ball")).toContain(" border-radius: 50%;");
+  });
+
+  it("turn the cylinder's wall to the viewer", () => {
+    const { z } = getRule(".isometric").match(SCENE_ANGLES)?.groups ?? {};
+
+    expect(z).toBeDefined();
+    expect(getRule(".isometric-cylinder::before")).toContain(
+      `rotateZ(-${z}deg);`,
+    );
+    expect(styles).toContain(`rotateZ(-${z}deg) rotateX(-90deg);`);
   });
 });
