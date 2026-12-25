@@ -53,6 +53,10 @@
       "import": "./dist/isometric-ball.js",
       "types": "./dist/isometric-ball.d.ts"
     },
+    "./isometric-cylinder": {
+      "import": "./dist/isometric-cylinder.js",
+      "types": "./dist/isometric-cylinder.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
