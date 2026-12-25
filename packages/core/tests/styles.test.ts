@@ -45,6 +45,8 @@ const SET_BY_COMPONENTS = [
   "--isometric-grid-lineweight",
   "--isometric-grid-size",
   "--isometric-plane-color",
+  "--isometric-ball-color",
+  "--isometric-ball-size",
 ];
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
@@ -66,6 +68,9 @@ const ROTATION_WITHOUT_REDUCED_MOTION =
 const SHADOW_ANIMATION = /animation: isometric-shadow-animation\b/;
 const SHADOW_ANIMATION_WITH_REDUCED_MOTION =
   /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;\s+animation-iteration-count: 1;/m;
+
+const SCENE_ANGLES =
+  /transform: rotateX\((?<x>\d+)deg\) rotateY\(0deg\) rotateZ\((?<z>\d+)deg\);/;
 
 function getRule(selector: string) {
   const [, afterSelector = ""] = styles.split(`${selector} {`);
@@ -161,5 +166,19 @@ describe("styles", () => {
 
     expect(animationIndex).toBeGreaterThan(-1);
     expect(reducedMotionIndex).toBeGreaterThan(animationIndex);
+  });
+
+  // The ball undoes the scene's rotation, so both have to use the same angles.
+  it("turn the ball to the viewer", () => {
+    const { x, z } = getRule(".isometric").match(SCENE_ANGLES)?.groups ?? {};
+    const rule = getRule(".isometric-ball::before");
+
+    expect(x).toBeDefined();
+    expect(z).toBeDefined();
+    expect(rule).toContain(`rotateZ(-${z}deg) rotateX(-${x}deg);`);
+  });
+
+  it("give the ball a round shadow", () => {
+    expect(getRule(".isometric-ball")).toContain(" border-radius: 50%;");
   });
 });
