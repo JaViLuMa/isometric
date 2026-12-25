@@ -7,11 +7,13 @@ import {
   getBorderVariables,
   getEdgeVariables,
   getPositionVariables,
+  getPrismVariables,
   getRotationVariables,
   getShadowAnimationVariables,
   getSizeVariables,
   PLANE_ORIENTATION_CLASSES,
   PLANE_SHAPE_CLASSES,
+  PRISM_SIDE_CLASSES,
   PYRAMID_SIDE_CLASSES,
   RAMP_DIRECTION_CLASSES,
   RAMP_SIDE_CLASSES,
@@ -44,6 +46,8 @@ const variables = {
   "pyramid size": getSizeVariables(1, "pyramid"),
   "ramp border": getBorderVariables({}, "-ramp"),
   "ramp size": getSizeVariables(1, "ramp"),
+  prism: getPrismVariables({ sides: 6, size: 1, depth: 1 }),
+  "prism border": getBorderVariables({}, "-prism"),
 };
 
 const SET_BY_COMPONENTS = [
@@ -59,7 +63,23 @@ const SET_BY_COMPONENTS = [
   "--isometric-cylinder-size",
   "--isometric-pyramid-depth",
   "--isometric-ramp-depth",
+  "--isometric-prism-side",
 ];
+
+const SET_BY_STYLES = [
+  "--isometric-prism-angle",
+  "--isometric-prism-wall-lean",
+  "--isometric-prism-wall-length",
+  "--isometric-prism-wall-top-width",
+  "--isometric-prism-wall-width",
+];
+
+const SIDE_CLASSES = [
+  CUBE_SIDE_CLASSES,
+  PRISM_SIDE_CLASSES,
+  PYRAMID_SIDE_CLASSES,
+  RAMP_SIDE_CLASSES,
+].flatMap((classes) => Object.values(classes));
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
 
@@ -95,6 +115,7 @@ describe("styles", () => {
   it("only use variables that are set", () => {
     const setVariables = new Set([
       ...SET_BY_COMPONENTS,
+      ...SET_BY_STYLES,
       ...SET_BY_USERS,
       ...Object.values(variables).flatMap((values) =>
         Object.keys(values ?? {}),
@@ -123,16 +144,12 @@ describe("styles", () => {
     expect(uses.filter((use) => !use.startsWith(","))).toEqual([]);
   });
 
-  it.each(Object.values(CUBE_SIDE_CLASSES))("include .%s", (className) => {
+  it.each(SIDE_CLASSES)("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
   });
 
-  it.each(Object.values(PYRAMID_SIDE_CLASSES))("include .%s", (className) => {
-    expect(styles).toContain(`.${className} {`);
-  });
-
-  it.each(Object.values(RAMP_SIDE_CLASSES))("include .%s", (className) => {
-    expect(styles).toContain(`.${className} {`);
+  it.each(SET_BY_STYLES)("set %s", (name) => {
+    expect(styles).toContain(`${name}: `);
   });
 
   it.each(Object.entries(RAMP_DIRECTION_CLASSES))(
