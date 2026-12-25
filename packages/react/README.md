@@ -58,6 +58,7 @@ export function Scene() {
 | `IsometricCube`, `IsometricCube.Side` | `isometric-react/isometric-cube` | `size` and `depth` on the cube, `side` on each side |
 | `IsometricGrid` | `isometric-react/isometric-grid` | `size` |
 | `IsometricBall` | `isometric-react/isometric-ball` | `size` |
+| `IsometricCylinder` | `isometric-react/isometric-cylinder` | `size`, `depth` |
 
 On planes and cubes, `size` is `{ width, height }`. A cube's `depth` is a single value.
 
@@ -67,19 +68,27 @@ On planes and cubes, `size` is `{ width, height }`. A cube's `depth` is a single
 
 `IsometricBall` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
 
+`IsometricCylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. Use lengths for both, not percentages. Its children go on the top cap, positioned from the top left corner of the square around it:
+
+```tsx
+<IsometricCylinder color="#e4572e" depth={5} position={{ top: 4, left: 4 }} size={4}>
+  <IsometricBall color="#2e86de" position={{ top: 1, left: 1 }} size={2} />
+</IsometricCylinder>
+```
+
 The optional props:
 
-| Prop | Shape | Plane | Cube | Grid | Ball |
-| --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no |
-| `edge` | `{ depth?, color? }` | yes | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no |
+| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder |
+| --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -119,9 +128,9 @@ To lift a ball and keep its shadow on the floor:
 />
 ```
 
-`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0.
+`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, so it has no `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed. Put balls directly in `Isometric` or on a flat plane that doesn't rotate.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and cube borders are drawn 20% darker than the color you give.
 
@@ -131,7 +140,7 @@ A cube's `border` is drawn on its sides, not on other elements inside the cube. 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids and balls, your `style` is merged with the CSS variables the component sets.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls and cylinders, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 

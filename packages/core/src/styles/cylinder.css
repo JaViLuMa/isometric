@@ -1,0 +1,47 @@
+.isometric-cylinder {
+  position: absolute;
+  width: var(--isometric-cylinder-size, 0rem);
+  height: var(--isometric-cylinder-size, 0rem);
+  border-radius: 50%;
+}
+
+.isometric-cylinder-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(
+    in srgb,
+    var(--isometric-cylinder-color, #000),
+    #fff 20%
+  );
+  transform: translateZ(var(--isometric-cylinder-depth, 0rem));
+}
+
+.isometric-cylinder::before,
+.isometric-cylinder-cap::before {
+  content: "";
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--isometric-cylinder-color, #000), #000 15%),
+    var(--isometric-cylinder-color, #000) 35%,
+    color-mix(in srgb, var(--isometric-cylinder-color, #000), #000 35%)
+  );
+}
+
+/* The bottom cap, slightly raised so a shadow on the floor stays under it. */
+.isometric-cylinder::before {
+  inset: 0;
+  border-radius: inherit;
+  transform: translateZ(0.5px) rotateZ(-45deg);
+}
+
+/* The wall. It has to come after both caps, or browsers split the top cap. */
+.isometric-cylinder-cap::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: var(--isometric-cylinder-depth, 0rem);
+  transform-origin: top;
+  transform: rotateZ(-45deg) rotateX(-90deg);
+}

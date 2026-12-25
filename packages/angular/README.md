@@ -6,14 +6,15 @@ Angular CLI workspace for the `isometric-angular` library. The library lives in 
 
 The library is split into ng-packagr entry points. Every folder under `projects/isometric-angular` that has an `ng-package.json` becomes its own import path:
 
-| Folder            | Import path                         | Contents                                              |
-| ----------------- | ----------------------------------- | ----------------------------------------------------- |
-| `src`             | `isometric-angular`                 | `Isometric` root component and the option types       |
-| `isometric-plane` | `isometric-angular/isometric-plane` | `IsometricPlane`                                      |
-| `isometric-cube`  | `isometric-angular/isometric-cube`  | `IsometricCube` and the `IsometricCubeSide` directive |
-| `isometric-grid`  | `isometric-angular/isometric-grid`  | `IsometricGrid`                                       |
-| `isometric-ball`  | `isometric-angular/isometric-ball`  | `IsometricBall`                                       |
-| `core`            | `isometric-angular/core`            | signal helpers shared by the components, plus types   |
+| Folder               | Import path                            | Contents                                              |
+| -------------------- | -------------------------------------- | ----------------------------------------------------- |
+| `src`                | `isometric-angular`                    | `Isometric` root component and the option types       |
+| `isometric-plane`    | `isometric-angular/isometric-plane`    | `IsometricPlane`                                      |
+| `isometric-cube`     | `isometric-angular/isometric-cube`     | `IsometricCube` and the `IsometricCubeSide` directive |
+| `isometric-grid`     | `isometric-angular/isometric-grid`     | `IsometricGrid`                                       |
+| `isometric-ball`     | `isometric-angular/isometric-ball`     | `IsometricBall`                                       |
+| `isometric-cylinder` | `isometric-angular/isometric-cylinder` | `IsometricCylinder`                                   |
+| `core`               | `isometric-angular/core`               | signal helpers shared by the components, plus types   |
 
 The helpers in `core` (`isometricSize`, `isometricPosition` and the rest) wrap the `isometric-core` variable functions in `computed()` so the components get CSS variables as signals. They're exported with a `ɵ` prefix because they're internal and not part of the public API.
 
