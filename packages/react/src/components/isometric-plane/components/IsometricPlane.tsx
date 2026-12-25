@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { PLANE_ORIENTATION_CLASSES } from "isometric-core";
 import { forwardRef, useMemo } from "react";
 import { useIsometricBorder } from "../../../hooks/use-isometric-border";
 import { useIsometricEdge } from "../../../hooks/use-isometric-edge";
@@ -32,6 +33,7 @@ const IsometricPlaneImplementation = (
     shadowAnimation,
     rotation,
     style,
+    orientation = "floor",
     ...rest
   } = props;
 
@@ -78,6 +80,7 @@ const IsometricPlaneImplementation = (
         (shadowVariables || shadowAnimationVariables) && "isometric-shadow",
         shadowAnimationVariables && "isometric-shadow-animation",
         rotationVariables && "isometric-rotation",
+        PLANE_ORIENTATION_CLASSES[orientation],
         className,
       )}
       ref={ref}
