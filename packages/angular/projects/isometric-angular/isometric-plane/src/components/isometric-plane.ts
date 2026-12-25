@@ -22,6 +22,10 @@ import {
   type Rotation,
   type ɵCSSVariables as CSSVariables,
 } from "isometric-angular/core";
+import {
+  PLANE_ORIENTATION_CLASSES,
+  type PlaneOrientation,
+} from "isometric-core";
 
 @Component({
   selector: "[isometric-plane]",
@@ -34,6 +38,7 @@ import {
       "!!shadowVariables() || !!shadowAnimationVariables()",
     "[class.isometric-shadow-animation]": "!!shadowAnimationVariables()",
     "[class.isometric-rotation]": "!!rotationVariables()",
+    "[class]": "orientationClass()",
     "[style]": "styles()",
   },
   template: ` <ng-content /> `,
@@ -50,6 +55,7 @@ export class IsometricPlane {
   readonly shadow = input<Shadow>();
   readonly shadowAnimation = input<ShadowAnimation>();
   readonly rotation = input<Rotation>();
+  readonly orientation = input<PlaneOrientation>("floor");
 
   protected readonly sizeVariables = isometricSize(this.size, "plane");
   protected readonly positionVariables = isometricPosition(this.position);
@@ -60,6 +66,9 @@ export class IsometricPlane {
     this.shadowAnimation,
   );
   protected readonly rotationVariables = isometricRotation(this.rotation);
+  protected readonly orientationClass = computed(
+    () => PLANE_ORIENTATION_CLASSES[this.orientation()],
+  );
 
   protected readonly styles = computed<CSSVariables>(() => ({
     ...this.sizeVariables(),

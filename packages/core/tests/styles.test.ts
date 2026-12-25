@@ -10,6 +10,7 @@ import {
   getRotationVariables,
   getShadowAnimationVariables,
   getSizeVariables,
+  PLANE_ORIENTATION_CLASSES,
 } from "../src/index";
 
 const STYLES_FOLDER = new URL("../src/styles/", import.meta.url);
@@ -45,6 +46,10 @@ const SET_BY_COMPONENTS = [
   "--isometric-plane-color",
 ];
 
+const WALL_CLASSES = Object.values(PLANE_ORIENTATION_CLASSES).filter(
+  (className) => className !== undefined,
+);
+
 const ROTATION_ANIMATION = /animation: isometric-rotation\b/g;
 const ROTATION_WITHOUT_REDUCED_MOTION =
   /^@media \(prefers-reduced-motion: no-preference\) {\s+\.isometric-rotation {\s+animation: isometric-rotation\b/m;
@@ -79,6 +84,23 @@ describe("styles", () => {
 
   it.each(Object.values(CUBE_SIDE_CLASSES))("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
+  });
+
+  it.each(WALL_CLASSES)("include .%s", (className) => {
+    expect(styles).toContain(`.${className} {`);
+  });
+
+  // `.isometric-rotation` sets `transform` and `transform-origin` on the same
+  // element, so walls have to use `rotate` and a selector with two classes.
+  it.each(WALL_CLASSES)("keep .%s upright while it rotates", (className) => {
+    const [, afterSelector = ""] = styles.split(
+      `.isometric-plane.${className} {`,
+    );
+    const [rule] = afterSelector.split("}");
+
+    expect(rule).toContain(" rotate:");
+    expect(rule).toContain(" transform-origin:");
+    expect(rule).not.toContain(" transform:");
   });
 
   it("only rotate without reduced motion", () => {

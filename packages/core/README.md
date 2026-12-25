@@ -44,7 +44,7 @@ import "isometric-core/isometric.css";
 | File | Classes |
 | --- | --- |
 | `isometric-core/styles/container.css` | `isometric-container`, `isometric` |
-| `isometric-core/styles/plane.css` | `isometric-plane` |
+| `isometric-core/styles/plane.css` | `isometric-plane`, `isometric-plane-wall-left`, `isometric-plane-wall-right` |
 | `isometric-core/styles/cube.css` | `isometric-cube` and the six side classes |
 | `isometric-core/styles/grid.css` | `isometric-grid` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
@@ -79,11 +79,15 @@ A few variables have no helper because the components set them directly: `--isom
 
 `CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`.
 
+`PLANE_ORIENTATION_CLASSES` does the same for planes: `wall-left` and `wall-right` map to the classes that stand a plane up as a wall, and `floor` maps to `undefined` because a flat plane needs no extra class. A wall needs its orientation class and `isometric-plane` on the same element. Give it lengths for its width and height, since the wall styles calculate with them and percentages don't work there.
+
+`isometric-position` lifts a shape by half of `--isometric-position-elevation`, so a ceiling on walls with a height of `6rem` needs an elevation of `12rem`.
+
 ## Types
 
-The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier` and `CubeSides`.
+The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides` and `PlaneOrientation`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Orientation isn't in any of them, so a plane wrapper adds that prop itself. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 
