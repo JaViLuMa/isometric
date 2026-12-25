@@ -23,10 +23,10 @@ import {
   type ɵCSSVariables as CSSVariables,
 } from "isometric-angular/core";
 import {
+  PLANE_SHAPE_CLASSES,
   PLANE_ORIENTATION_CLASSES,
   type PlaneShape,
   type PlaneOrientation,
-  PLANE_SHAPE_CLASSES,
 } from "isometric-core";
 
 @Component({
