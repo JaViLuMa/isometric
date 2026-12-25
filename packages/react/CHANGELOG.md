@@ -1,5 +1,12 @@
 # isometric-react
 
+## 2.3.1
+
+### Patch Changes
+
+- Updated dependencies [32722bf]
+  - isometric-core@1.3.1
+
 ## 2.3.0
 
 ### Minor Changes

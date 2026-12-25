@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.3.1
+
+### Patch Changes
+
+- 32722bf: Fix repeating shadow animations stopping at a different distance in Firefox with reduced motion
+
 ## 1.3.0
 
 ### Minor Changes
