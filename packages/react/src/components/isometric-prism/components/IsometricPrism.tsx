@@ -1,12 +1,15 @@
 import clsx from "clsx";
 import { getPrismVariables, PRISM_SIDE_CLASSES } from "isometric-core";
-import { forwardRef, useContext, useMemo } from "react";
+import { forwardRef, useMemo } from "react";
 import { useIsometricBorder } from "../../../hooks/use-isometric-border";
 import { useIsometricPosition } from "../../../hooks/use-isometric-position";
 import { useIsometricRotation } from "../../../hooks/use-isometric-rotation";
 import { useIsometricShadow } from "../../../hooks/use-isometric-shadow";
 import { useIsometricShadowAnimation } from "../../../hooks/use-isometric-shadow-animation";
-import { IsometricPrismContext } from "../context/isometric-prism-context";
+import {
+  IsometricPrismLines,
+  IsometricPrismProvider,
+} from "./IsometricPrismLines";
 import type { CSSProperties } from "react";
 import type {
   PolymorphicComponent,
@@ -18,9 +21,6 @@ import type {
   IsometricPrismSideBaseProps,
   IsometricPrismSideProps,
 } from "../types/isometric-prism.types";
-
-const getSideStyle = (side: number) =>
-  ({ "--isometric-prism-side": side.toString() }) as CSSProperties;
 
 const IsometricPrismImplementation = (
   props: IsometricPrismProps,
@@ -74,7 +74,7 @@ const IsometricPrismImplementation = (
   );
 
   return (
-    <IsometricPrismContext value={sides}>
+    <IsometricPrismProvider sides={sides}>
       <Component
         className={clsx(
           "isometric-prism",
@@ -91,7 +91,7 @@ const IsometricPrismImplementation = (
       >
         {children}
       </Component>
-    </IsometricPrismContext>
+    </IsometricPrismProvider>
   );
 };
 
@@ -103,40 +103,25 @@ const IsometricPrismSideImplementation = (
 
   const Component = as ?? "div";
 
-  const sides = useContext(IsometricPrismContext);
   const borderVariables = useIsometricBorder(border, "-prism");
 
-  if (typeof side === "number") {
-    return (
-      <Component
-        className={clsx(PRISM_SIDE_CLASSES.wall, className)}
-        ref={ref}
-        style={{ ...getSideStyle(side), ...borderVariables, ...style }}
-        {...rest}
-      >
-        {children}
-      </Component>
-    );
-  }
+  const isWall = typeof side === "number";
 
-  // The top and the bottom draw their border with one line per wall.
-  const lines = Array.from({ length: sides }, (_, index) => index + 1);
+  const styles = {
+    ...(isWall && { "--isometric-prism-side": side.toString() }),
+    ...borderVariables,
+    ...style,
+  } as CSSProperties;
 
   return (
     <Component
-      className={clsx(PRISM_SIDE_CLASSES[side], className)}
+      className={clsx(PRISM_SIDE_CLASSES[isWall ? "wall" : side], className)}
       ref={ref}
-      style={{ ...borderVariables, ...style }}
+      style={styles}
       {...rest}
     >
       {children}
-      {lines.map((line) => (
-        <div
-          className="isometric-prism-line"
-          key={line}
-          style={getSideStyle(line)}
-        />
-      ))}
+      {!isWall && <IsometricPrismLines />}
     </Component>
   );
 };
