@@ -76,6 +76,7 @@ The optional props:
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
 | `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -88,6 +89,20 @@ The optional props:
 Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor. Use lengths for a wall's `size`, not percentages.
 
 `elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
+
+`shape` changes a plane's outline, and its border, edge and shadow follow it. `circle` fills the plane's `size`, so a `width` and `height` that differ make an ellipse. `rounded` gives all four corners the same radius, `1rem` by default. Set the `--isometric-plane-radius` CSS variable to change it:
+
+```tsx
+<IsometricPlane color="#9ec5fe" shape="circle" size={{ width: 6, height: 6 }} />
+<IsometricPlane
+  color="#ffc9a3"
+  shape="rounded"
+  size={{ width: 6, height: 6 }}
+  style={{ "--isometric-plane-radius": "2rem" } as CSSProperties}
+/>
+```
+
+TypeScript needs the `CSSProperties` cast (a type from `react`) because React's `style` type has no custom properties. The variable is inherited, so setting it on a parent changes every rounded plane inside. `shape` works together with `orientation`. It doesn't cut off what you put inside the plane, so content can stick out past the corners.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and cube borders are drawn 20% darker than the color you give.
 

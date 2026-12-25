@@ -14,7 +14,7 @@ For an app, install the package for your framework. It brings `isometric-core` w
 
 ## What's in each framework package
 
-Both packages have the same four pieces: a root container that applies the isometric projection, planes that lie flat or stand up as walls, cubes whose six sides you fill with your own content, and grids drawn with CSS gradients.
+Both packages have the same four pieces: a root container that applies the isometric projection, planes that lie flat or stand up as walls and can be rectangles, circles or rounded rectangles, cubes whose six sides you fill with your own content, and grids drawn with CSS gradients.
 
 Any shape can be positioned (top, left and elevation), cast a static or animated shadow, and rotate in a loop. Planes and cubes can have a border. Planes can also have an edge, a darker layer underneath that makes them look thick.
 
