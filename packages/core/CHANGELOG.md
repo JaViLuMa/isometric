@@ -1,5 +1,12 @@
 # isometric-core
 
+## 1.3.0
+
+### Minor Changes
+
+- bb5c3eb: Implement plane shape feature
+- f2b1871: Implement plane orientation feature
+
 ## 1.2.0
 
 ### Minor Changes

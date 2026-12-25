@@ -1,5 +1,18 @@
 # isometric-react
 
+## 2.3.0
+
+### Minor Changes
+
+- bb5c3eb: Implement plane shape feature
+- f2b1871: Implement plane orientation feature
+
+### Patch Changes
+
+- Updated dependencies [bb5c3eb]
+- Updated dependencies [f2b1871]
+  - isometric-core@1.3.0
+
 ## 2.2.3
 
 ### Patch Changes
