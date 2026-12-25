@@ -2,6 +2,8 @@
 
 The framework-free part of `isometric-react` and `isometric-angular`: the stylesheets, the TypeScript types for every option, and small functions that turn those options into CSS custom properties.
 
+Documentation: https://isometric-docs.vercel.app
+
 Apps normally don't install it directly, since both framework packages depend on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
 
 If you do need it directly: `pnpm add isometric-core`.
