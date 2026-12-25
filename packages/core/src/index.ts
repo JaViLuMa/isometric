@@ -18,7 +18,7 @@ export type {
   IsometricOptionalsWithoutBorderAndEdge,
   IsometricOptionalsWithoutEdge,
 } from "./types/isometric-optionals.types";
-export type { PlaneOrientation } from "./types/plane-orientation.types.ts";
+export type { PlaneOrientation } from "./types/plane-orientation.types";
 export type { Position } from "./types/position.types";
 export type { Rotation } from "./types/rotation.types";
 export type { Shadow } from "./types/shadow.types";
