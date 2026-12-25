@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.3.2
+
+### Patch Changes
+
+- 5f4c172: Replace old documentation links with a new one
+
 ## 1.3.1
 
 ### Patch Changes

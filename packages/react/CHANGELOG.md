@@ -1,5 +1,13 @@
 # isometric-react
 
+## 2.3.2
+
+### Patch Changes
+
+- 5f4c172: Replace old documentation links with a new one
+- Updated dependencies [5f4c172]
+  - isometric-core@1.3.2
+
 ## 2.3.1
 
 ### Patch Changes
