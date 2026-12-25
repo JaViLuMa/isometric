@@ -75,6 +75,19 @@ The optional props:
 | `border` | `{ size?, style?, color? }` | yes | yes | no |
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no |
+
+`orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
+
+```tsx
+<IsometricPlane color="#d9d9d9" size={{ width: 12, height: 12 }} />
+<IsometricPlane color="#9ec5fe" orientation="wall-left" size={{ width: 12, height: 6 }} />
+<IsometricPlane color="#ffc9a3" orientation="wall-right" size={{ width: 12, height: 6 }} />
+```
+
+Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor. Use lengths for a wall's `size`, not percentages.
+
+`elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and cube borders are drawn 20% darker than the color you give.
 

@@ -79,12 +79,25 @@ The optional inputs:
 | `border` | `{ size?, style?, color? }` | yes | yes | no |
 | `edge` | `{ depth?, color? }` | yes | no | no |
 | `color` | CSS color, `#000` by default | yes | no | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no |
+
+`orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
+
+```html
+<div isometric-plane color="#d9d9d9" [size]="{ width: 12, height: 12 }"></div>
+<div isometric-plane color="#9ec5fe" orientation="wall-left" [size]="{ width: 12, height: 6 }"></div>
+<div isometric-plane color="#ffc9a3" orientation="wall-right" [size]="{ width: 12, height: 6 }"></div>
+```
+
+Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor. Use lengths for a wall's `size`, not percentages.
+
+`elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
 
 A cube's `border` is drawn on its sides, not on other elements inside the cube.
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, and `CubeSides` from `isometric-angular/isometric-cube`.
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, and `PlaneOrientation` from `isometric-angular/isometric-plane`.
 
 ## Source
 
