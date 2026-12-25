@@ -57,6 +57,7 @@ export function Scene() {
 | `IsometricPlane` | `isometric-react/isometric-plane` | `size` |
 | `IsometricCube`, `IsometricCube.Side` | `isometric-react/isometric-cube` | `size` and `depth` on the cube, `side` on each side |
 | `IsometricGrid` | `isometric-react/isometric-grid` | `size` |
+| `IsometricBall` | `isometric-react/isometric-ball` | `size` |
 
 On planes and cubes, `size` is `{ width, height }`. A cube's `depth` is a single value.
 
@@ -64,19 +65,21 @@ On planes and cubes, `size` is `{ width, height }`. A cube's `depth` is a single
 
 `IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
+`IsometricBall` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
+
 The optional props:
 
-| Prop | Shape | Plane | Cube | Grid |
-| --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no |
-| `edge` | `{ depth?, color? }` | yes | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no |
+| Prop | Shape | Plane | Cube | Grid | Ball |
+| --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no |
+| `edge` | `{ depth?, color? }` | yes | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -104,6 +107,22 @@ Shapes inside a wall are placed on its surface, and their `elevation` moves them
 
 TypeScript needs the `CSSProperties` cast (a type from `react`) because React's `style` type has no custom properties. The variable is inherited, so setting it on a parent changes every rounded plane inside. `shape` works together with `orientation`. It doesn't cut off what you put inside the plane, so content can stick out past the corners.
 
+To lift a ball and keep its shadow on the floor:
+
+```tsx
+<IsometricPlane color="#d9d9d9" size={{ width: 12, height: 12 }} />
+<IsometricBall
+  color="#e4572e"
+  position={{ top: 4, left: 4, elevation: 6 }}
+  shadow={{ distance: 3, spacingX: 0, spacingY: 0 }}
+  size={4}
+/>
+```
+
+`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0.
+
+A ball is drawn as a circle that faces the viewer, so it has no `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed. Put balls directly in `Isometric` or on a flat plane that doesn't rotate.
+
 A cube's `border` is drawn on its sides, not on other elements inside the cube. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and cube borders are drawn 20% darker than the color you give.
 
 `spacingX` and `spacingY` shift the shadow by a multiple of its distance, so a `distance` of 2 with a `spacingX` of 0.5 moves it 1rem.
@@ -112,7 +131,7 @@ A cube's `border` is drawn on its sides, not on other elements inside the cube. 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes and grids, your `style` is merged with the CSS variables the component sets.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids and balls, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 
