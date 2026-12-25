@@ -60,8 +60,9 @@ export function Scene() {
 | `IsometricBall` | `isometric-react/isometric-ball` | `size` |
 | `IsometricCylinder` | `isometric-react/isometric-cylinder` | `size`, `depth` |
 | `IsometricPyramid`, `IsometricPyramid.Side` | `isometric-react/isometric-pyramid` | `size` and `depth` on the pyramid, `side` on each side |
+| `IsometricRamp`, `IsometricRamp.Side` | `isometric-react/isometric-ramp` | `size` and `depth` on the ramp, `side` on each side |
 
-On planes, cubes and pyramids, `size` is `{ width, height }`. The `depth` of a cube or a pyramid is a single value.
+On planes, cubes, pyramids and ramps, `size` is `{ width, height }`. The `depth` of a cube, a pyramid or a ramp is a single value.
 
 `side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
 
@@ -100,19 +101,46 @@ On planes, cubes and pyramids, `size` is `{ width, height }`. The `depth` of a c
 
 A pyramid's slopes are triangles, and whatever you put outside the triangle is cut off. Content starts in the top left corner, which is outside it, so move it down with `display: "grid"` and `placeItems: "end center"`. Shapes inside a slope are drawn flat on it, so their `elevation` does nothing. When a pyramid's `depth` is less than about 0.4 times its size, you can see its back sides too, so add them.
 
+`IsometricRamp` draws a ramp that rests on the floor. `size` is its base and `depth` is the height of its tall end. Use lengths for both, not percentages. `direction` is the way the slope faces, so it points at the low end. This ramp leads up to a cube:
+
+```tsx
+<IsometricCube depth={3} position={{ top: 2, left: 4 }} size={{ width: 5, height: 4 }}>
+  <IsometricCube.Side side="top" style={{ background: "#fbd899" }}>
+    top
+  </IsometricCube.Side>
+  <IsometricCube.Side side="front-right" style={{ background: "#a8702b" }}>
+    right
+  </IsometricCube.Side>
+</IsometricCube>
+<IsometricRamp
+  depth={3}
+  direction="front-left"
+  position={{ top: 6, left: 4 }}
+  size={{ width: 5, height: 5 }}
+>
+  <IsometricRamp.Side side="front-left" style={{ background: "#f4b860" }} />
+  <IsometricRamp.Side side="front-right" style={{ background: "#a8702b" }} />
+</IsometricRamp>
+```
+
+A ramp has the same sides as a pyramid. Their names don't change with the direction, but their shapes do: the side that `direction` names is the slope, the opposite one is the tall wall, and the other two are triangles. Put them directly inside the ramp, because an extra element around a side breaks its shape.
+
+The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
+
 The optional props:
 
-| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no |
+| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -154,11 +182,11 @@ To lift a ball and keep its shadow on the floor:
 
 `elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder.
 
-The `border` of a cube or a pyramid is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes and pyramids are drawn 20% darker than the color you give.
+The `border` of a cube, a pyramid or a ramp is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes, pyramids and ramps are drawn 20% darker than the color you give.
 
-`IsometricPyramid.Side` also takes a `border`, which replaces the pyramid's border on that side:
+`IsometricPyramid.Side` and `IsometricRamp.Side` also take a `border`, which replaces the shape's border on that side:
 
 ```tsx
 <IsometricPyramid.Side
@@ -167,7 +195,7 @@ The `border` of a cube or a pyramid is drawn on its sides, not on other elements
 />
 ```
 
-Fields you leave out get their defaults, not the pyramid's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` on a slope doesn't follow its slanted edges, so use the prop instead. Those edges are drawn with the side's `::before` and `::after`, so don't style these yourself.
+Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` on a triangle doesn't follow its slanted edges, so use the prop instead. Those edges are drawn with the side's `::before` and `::after`, so don't style these yourself.
 
 `spacingX` and `spacingY` shift the shadow by a multiple of its distance, so a `distance` of 2 with a `spacingX` of 0.5 moves it 1rem.
 
@@ -175,7 +203,7 @@ Fields you leave out get their defaults, not the pyramid's values, so always giv
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls, cylinders, pyramids and pyramid sides, your `style` is merged with the CSS variables the component sets.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls, cylinders, pyramids, ramps and the sides of pyramids and ramps, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 
