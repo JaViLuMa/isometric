@@ -22,5 +22,7 @@ export default defineConfig({
       "./src/components/isometric-pyramid/components/IsometricPyramid.tsx",
     "isometric-ramp":
       "./src/components/isometric-ramp/components/IsometricRamp.tsx",
+    "isometric-prism":
+      "./src/components/isometric-prism/components/IsometricPrism.tsx",
   },
 });

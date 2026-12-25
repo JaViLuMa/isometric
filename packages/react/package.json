@@ -65,6 +65,10 @@
       "import": "./dist/isometric-ramp.js",
       "types": "./dist/isometric-ramp.d.ts"
     },
+    "./isometric-prism": {
+      "import": "./dist/isometric-prism.js",
+      "types": "./dist/isometric-prism.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
