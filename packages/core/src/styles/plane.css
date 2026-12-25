@@ -4,3 +4,21 @@
   height: var(--isometric-plane-height, 0rem);
   background: var(--isometric-plane-color, #000000);
 }
+
+.isometric-plane.isometric-plane-wall-right {
+  rotate: x -90deg;
+  transform-origin: 50% 50% calc(var(--isometric-plane-height, 0rem) / 2);
+}
+
+.isometric-plane.isometric-plane-wall-left {
+  margin-top: calc(
+    (var(--isometric-plane-width, 0rem) - var(--isometric-plane-height, 0rem)) /
+    2
+  );
+  margin-left: calc(
+    (var(--isometric-plane-height, 0rem) - var(--isometric-plane-width, 0rem)) /
+    2
+  );
+  rotate: -1 1 -1 120deg;
+  transform-origin: 50% 50% calc(var(--isometric-plane-height, 0rem) / 2);
+}
