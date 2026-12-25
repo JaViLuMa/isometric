@@ -1,5 +1,16 @@
 # isometric-angular
 
+## 1.3.0
+
+### Minor Changes
+
+- 3fa7c6a: Create new `ball` shape
+
+### Patch Changes
+
+- Updated dependencies [3fa7c6a]
+  - isometric-core@1.4.0
+
 ## 1.2.2
 
 ### Patch Changes

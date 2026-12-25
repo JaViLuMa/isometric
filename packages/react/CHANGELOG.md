@@ -1,5 +1,16 @@
 # isometric-react
 
+## 2.4.0
+
+### Minor Changes
+
+- 3fa7c6a: Create new `ball` shape
+
+### Patch Changes
+
+- Updated dependencies [3fa7c6a]
+  - isometric-core@1.4.0
+
 ## 2.3.2
 
 ### Patch Changes
