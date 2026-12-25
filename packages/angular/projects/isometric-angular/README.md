@@ -67,6 +67,8 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | `isometricPyramidSide` | `IsometricPyramidSide` | `isometric-angular/isometric-pyramid` | the side name, given as the attribute value |
 | `isometric-ramp` | `IsometricRamp` | `isometric-angular/isometric-ramp` | `size`, `depth` |
 | `isometricRampSide` | `IsometricRampSide` | `isometric-angular/isometric-ramp` | the side name, given as the attribute value |
+| `isometric-prism` | `IsometricPrism` | `isometric-angular/isometric-prism` | `sides`, `size`, `depth` |
+| `isometricPrismSide` | `IsometricPrismSide` | `isometric-angular/isometric-prism` | a wall number, `top` or `bottom`, given as the attribute value |
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
@@ -116,20 +118,49 @@ A ramp has the same sides as a pyramid. Their names don't change with the direct
 
 The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
 
+`isometric-prism` draws an upright prism that rests on the floor. `sides` is how many walls it has: a whole number, 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way. It's the same as `size` by default, a smaller value makes the prism narrower towards the top, and 0 closes it to a point. Use lengths for all three, not percentages, and don't make `topSize` larger than `size`. `isometricPrismSide` turns an element inside the prism into one of its sides. This tower is two prisms:
+
+```html
+<div isometric-prism [depth]="5" [position]="{ top: 4, left: 4 }" [sides]="6" [size]="6">
+  <div [isometricPrismSide]="1" style="background: #f4e1c1"></div>
+  <div [isometricPrismSide]="2" style="background: #e6cfa8"></div>
+  <div [isometricPrismSide]="3" style="background: #d9bf94"></div>
+</div>
+<div
+  isometric-prism
+  [depth]="6"
+  [position]="{ top: 4, left: 4, elevation: 10 }"
+  [sides]="6"
+  [size]="6"
+  [topSize]="0"
+>
+  <div [isometricPrismSide]="1" style="background: #e4572e"></div>
+  <div [isometricPrismSide]="2" style="background: #cb4a23"></div>
+  <div [isometricPrismSide]="3" style="background: #b23a17"></div>
+</div>
+```
+
+A side is the number of a wall, `top` or `bottom`. Wall 1 faces front-left, and the numbers continue to the right around the prism. `sides` and wall numbers have to be numbers, so write them with brackets, as in `[isometricPrismSide]="1"`. The names don't need them: `isometricPrismSide="top"`. The compiler can't check a wall's number against `sides`, so wall 7 of a prism with 6 walls ends up on wall 1.
+
+Whatever you put outside the outline of the top or the bottom is cut off, and shapes inside them are drawn flat, so their `elevation` does nothing. To stand something on a prism, put it directly inside the prism with an `elevation` of twice the prism's `depth`.
+
+Without a `topSize`, the walls are rectangles, and shapes inside them can be raised. With a `topSize`, the walls have the same limits as a pyramid's slopes, and they have to be directly inside the prism. The lower and wider such a prism is, the more of its back walls you can see, so add those too. A prism's shadow has the outline of its base and a sharp edge.
+
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no |
-| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes |
+| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Prism |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes | no |
+| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | yes |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -167,11 +198,11 @@ To lift a ball and keep its shadow on the floor:
 
 `elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder or a prism.
 
-The `border` of a cube, a pyramid or a ramp is drawn on its sides, not on other elements inside it.
+The `border` of a cube, a pyramid, a ramp or a prism is drawn on its sides, not on other elements inside it.
 
-`isometricPyramidSide` and `isometricRampSide` also take a `border`, which replaces the shape's border on that side:
+`isometricPyramidSide`, `isometricRampSide` and `isometricPrismSide` also take a `border`, which replaces the shape's border on that side:
 
 ```html
 <div
@@ -180,11 +211,11 @@ The `border` of a cube, a pyramid or a ramp is drawn on its sides, not on other 
 ></div>
 ```
 
-Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` on a triangle doesn't follow its slanted edges, so use the input instead. Those edges are drawn with the side's `::before` and `::after`, so don't style these yourself.
+Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` doesn't follow slanted edges or the outline of a prism's top and bottom, so use the input instead. Slanted edges are drawn with the side's `::before` and `::after`, so don't style these yourself. The top and the bottom of a prism draw their border with one extra element per wall, after your content.
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
 
 ## Source
 

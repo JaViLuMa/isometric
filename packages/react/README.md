@@ -61,6 +61,7 @@ export function Scene() {
 | `IsometricCylinder` | `isometric-react/isometric-cylinder` | `size`, `depth` |
 | `IsometricPyramid`, `IsometricPyramid.Side` | `isometric-react/isometric-pyramid` | `size` and `depth` on the pyramid, `side` on each side |
 | `IsometricRamp`, `IsometricRamp.Side` | `isometric-react/isometric-ramp` | `size` and `depth` on the ramp, `side` on each side |
+| `IsometricPrism`, `IsometricPrism.Side` | `isometric-react/isometric-prism` | `sides`, `size` and `depth` on the prism, `side` on each side |
 
 On planes, cubes, pyramids and ramps, `size` is `{ width, height }`. The `depth` of a cube, a pyramid or a ramp is a single value.
 
@@ -127,20 +128,48 @@ A ramp has the same sides as a pyramid. Their names don't change with the direct
 
 The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
 
+`IsometricPrism` draws an upright prism that rests on the floor. `sides` is how many walls it has: a whole number, 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way. It's the same as `size` by default, a smaller value makes the prism narrower towards the top, and 0 closes it to a point. Use lengths for all three, not percentages, and don't make `topSize` larger than `size`. This tower is two prisms:
+
+```tsx
+<IsometricPrism depth={5} position={{ top: 4, left: 4 }} sides={6} size={6}>
+  <IsometricPrism.Side side={1} style={{ background: "#f4e1c1" }} />
+  <IsometricPrism.Side side={2} style={{ background: "#e6cfa8" }} />
+  <IsometricPrism.Side side={3} style={{ background: "#d9bf94" }} />
+</IsometricPrism>
+<IsometricPrism
+  depth={6}
+  position={{ top: 4, left: 4, elevation: 10 }}
+  sides={6}
+  size={6}
+  topSize={0}
+>
+  <IsometricPrism.Side side={1} style={{ background: "#e4572e" }} />
+  <IsometricPrism.Side side={2} style={{ background: "#cb4a23" }} />
+  <IsometricPrism.Side side={3} style={{ background: "#b23a17" }} />
+</IsometricPrism>
+```
+
+`side` is the number of a wall, `"top"` or `"bottom"`. Wall 1 faces front-left, and the numbers continue to the right around the prism. The sides have no background of their own, and they render without children. TypeScript can't check a wall's number against `sides`, so `side={7}` on a prism with 6 walls ends up on wall 1.
+
+Whatever you put outside the outline of the top or the bottom is cut off, and shapes inside them are drawn flat, so their `elevation` does nothing. To stand something on a prism, put it directly inside the prism with an `elevation` of twice the prism's `depth`.
+
+Without a `topSize`, the walls are rectangles, and shapes inside them can be raised. With a `topSize`, the walls have the same limits as a pyramid's slopes, and they have to be directly inside the prism. The lower and wider such a prism is, the more of its back walls you can see, so add those too. A prism's shadow has the outline of its base and a sharp edge.
+
 The optional props:
 
-| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no |
-| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes |
+| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Prism |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes | no |
+| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | yes |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -182,11 +211,11 @@ To lift a ball and keep its shadow on the floor:
 
 `elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder or a prism.
 
-The `border` of a cube, a pyramid or a ramp is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes, pyramids and ramps are drawn 20% darker than the color you give.
+The `border` of a cube, a pyramid, a ramp or a prism is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes, pyramids, ramps and prisms are drawn 20% darker than the color you give.
 
-`IsometricPyramid.Side` and `IsometricRamp.Side` also take a `border`, which replaces the shape's border on that side:
+`IsometricPyramid.Side`, `IsometricRamp.Side` and `IsometricPrism.Side` also take a `border`, which replaces the shape's border on that side:
 
 ```tsx
 <IsometricPyramid.Side
@@ -195,7 +224,7 @@ The `border` of a cube, a pyramid or a ramp is drawn on its sides, not on other 
 />
 ```
 
-Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` on a triangle doesn't follow its slanted edges, so use the prop instead. Those edges are drawn with the side's `::before` and `::after`, so don't style these yourself.
+Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` doesn't follow slanted edges or the outline of a prism's top and bottom, so use the prop instead. Slanted edges are drawn with the side's `::before` and `::after`, so don't style these yourself. The top and the bottom of a prism draw their border with one extra element per wall, after your content.
 
 `spacingX` and `spacingY` shift the shadow by a multiple of its distance, so a `distance` of 2 with a `spacingX` of 0.5 moves it 1rem.
 
@@ -203,7 +232,7 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls, cylinders, pyramids, ramps and the sides of pyramids and ramps, your `style` is merged with the CSS variables the component sets.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls, cylinders, pyramids, ramps, prisms and the sides of pyramids, ramps and prisms, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 

@@ -53,6 +53,7 @@ import "isometric-core/isometric.css";
 | `isometric-core/styles/cylinder.css` | `isometric-cylinder`, `isometric-cylinder-cap` |
 | `isometric-core/styles/pyramid.css` | `isometric-pyramid` and the five side classes |
 | `isometric-core/styles/ramp.css` | `isometric-ramp`, the five side classes and the four direction classes |
+| `isometric-core/styles/prism.css` | `isometric-prism`, `isometric-prism-tapered`, `isometric-prism-wall`, `isometric-prism-top`, `isometric-prism-bottom`, `isometric-prism-line` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
 
 The React package ships a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
@@ -64,6 +65,7 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 | Function | Variables it sets | Units for numbers |
 | --- | --- | --- |
 | `getSizeVariables(size, element)` | `--isometric-{element}-width`, `--isometric-{element}-height` | rem |
+| `getPrismVariables(prism)` | `--isometric-prism-sides`, `-size`, `-top-size`, `-depth`, `-outline` | rem, none for `sides` |
 | `getPositionVariables(position)` | `--isometric-position-top`, `-left`, `-elevation` | rem |
 | `getBorderVariables(border, suffix?)` | `--isometric-border-size`, `-style`, `-color` | px |
 | `getEdgeVariables(edge)` | `--isometric-edge-depth`, `--isometric-edge-color` | px |
@@ -73,19 +75,21 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 
 `getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"`, `"pyramid"` or `"ramp"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
 
+`getPrismVariables` takes `{ sides, size, depth, topSize? }`, and `topSize` is the same as `size` by default. It throws a `RangeError` if `sides` isn't a whole number of 3 or more. `--isometric-prism-outline` is the list of the base's corners that `clip-path` needs.
+
 The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off.
 
-Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"` and ramps with `"-ramp"`. Put the result on a single side instead to give that side its own border.
+Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"`, ramps with `"-ramp"` and prisms with `"-prism"`. Put the result on a single side instead to give that side its own border.
 
 Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
 
 `getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
-A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth` and `--isometric-ramp-depth`.
+A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth` and `--isometric-prism-side`.
 
 `--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
 
-`CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`. `PYRAMID_SIDE_CLASSES` and `RAMP_SIDE_CLASSES` do the same for pyramids and ramps, which have every side except `top`.
+`CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`. `PYRAMID_SIDE_CLASSES` and `RAMP_SIDE_CLASSES` do the same for pyramids and ramps, which have every side except `top`. `PRISM_SIDE_CLASSES` has the keys `wall`, `top` and `bottom`: every wall of a prism has the same class, and `--isometric-prism-side` is its number, starting at 1.
 
 `PLANE_ORIENTATION_CLASSES` does the same for planes: `wall-left` and `wall-right` map to the classes that stand a plane up as a wall, and `floor` maps to `undefined` because a flat plane needs no extra class. A wall needs its orientation class and `isometric-plane` on the same element. Give it lengths for its width and height, since the wall styles calculate with them and percentages don't work there.
 
@@ -140,13 +144,30 @@ A CSS border can't follow the slanted edges, so the `::before` and `::after` of 
 
 `--isometric-ramp-width` and `--isometric-ramp-height` are the base, and `--isometric-ramp-depth` is the height of the tall end. Give all three a length. Every side starts as an upright wall. The direction class then leans the side it names back into the slope and cuts the two sides next to it into triangles. It only reaches direct children of the ramp, so don't put other elements around the sides. Only the triangles have a `clip-path`, so raised children on the slope keep their elevation. The `::after` of each triangle draws its slanted border.
 
+`isometric-prism` lies on the floor and holds the prism's position, shadow and rotation. Take its variables from `getPrismVariables`, because the outline has to match the number of sides. With 3 sides, they look like this:
+
+```html
+<div
+  class="isometric-prism"
+  style="--isometric-prism-sides: 3; --isometric-prism-size: 6rem; --isometric-prism-top-size: 6rem; --isometric-prism-depth: 5rem; --isometric-prism-outline: 6.699% 75.000%, 50.000% 0.000%, 93.301% 75.000%"
+>
+  <div class="isometric-prism-wall" style="--isometric-prism-side: 1; background: #e4572e"></div>
+  <div class="isometric-prism-wall" style="--isometric-prism-side: 2; background: #b23a17"></div>
+  <div class="isometric-prism-top" style="background: #f08a6c"></div>
+</div>
+```
+
+`--isometric-prism-size` is the diameter of the circle through the corners of the base, and `--isometric-prism-top-size` measures the top the same way. Give the sizes and the depth lengths, because percentages don't work there. If the top is smaller than the base, add `isometric-prism-tapered` to the prism. It cuts the walls to shape with a `clip-path`, which also makes everything inside them flat, and it only reaches direct children of the prism. Without it, the walls stay rectangles, and raised children keep their elevation.
+
+The `::before` and `::after` of a tapered wall draw its slanted borders. The top and the bottom are always cut out with a `clip-path`, and a CSS border can't follow that. To give one of them a border, add a child with the class `isometric-prism-line` for every wall, and number them with `--isometric-prism-side` like the walls. The prism's shadow is cut out the same way, so its edge is sharp.
+
 `isometric-position` lifts a shape by half of `--isometric-position-elevation`, so a ceiling on walls with a height of `6rem` needs an elevation of `12rem`.
 
 ## Types
 
-The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `PlaneOrientation` and `PlaneShape`.
+The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `Prism`, `PrismSides`, `PlaneOrientation` and `PlaneShape`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids and ramps), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane and ramp wrappers add those props themselves. `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane and ramp wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 
