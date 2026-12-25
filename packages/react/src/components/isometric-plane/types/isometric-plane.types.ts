@@ -1,6 +1,7 @@
 import type {
   IsometricOptionals,
   PlaneOrientation,
+  PlaneShape,
   SizeAsObject,
 } from "isometric-core";
 import type { ElementType, ReactNode } from "react";
@@ -11,6 +12,7 @@ export interface IsometricPlaneBaseProps extends IsometricOptionals {
   children?: ReactNode;
   color?: string;
   orientation?: PlaneOrientation;
+  shape?: PlaneShape;
 }
 
 export type IsometricPlaneProps<Root extends ElementType = "div"> =
