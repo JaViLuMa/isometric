@@ -63,10 +63,12 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | `isometric-grid` | `IsometricGrid` | `isometric-angular/isometric-grid` | `size` |
 | `isometric-ball` | `IsometricBall` | `isometric-angular/isometric-ball` | `size` |
 | `isometric-cylinder` | `IsometricCylinder` | `isometric-angular/isometric-cylinder` | `size`, `depth` |
+| `isometric-pyramid` | `IsometricPyramid` | `isometric-angular/isometric-pyramid` | `size`, `depth` |
+| `isometricPyramidSide` | `IsometricPyramidSide` | `isometric-angular/isometric-pyramid` | the side name, given as the attribute value |
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
-On planes and cubes, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
+On planes, cubes and pyramids, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
 
 `isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
@@ -80,19 +82,34 @@ On planes and cubes, `size` is `{ width, height }` or a single value for both, s
 </div>
 ```
 
+`isometric-pyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Use lengths for both, not percentages. `isometricPyramidSide` turns an element inside it into one of its sides. The names are the same as a cube's, without `top`, and the sides have no background of their own either. This pyramid is the roof of a house:
+
+```html
+<div isometric-cube [depth]="4" [position]="{ top: 4, left: 4 }" [size]="6">
+  <div isometricCubeSide="front-left" style="background: #f4e1c1"></div>
+  <div isometricCubeSide="front-right" style="background: #d9bf94"></div>
+</div>
+<div isometric-pyramid [depth]="5" [position]="{ top: 4, left: 4, elevation: 8 }" [size]="6">
+  <div isometricPyramidSide="front-left" style="background: #e4572e"></div>
+  <div isometricPyramidSide="front-right" style="background: #b23a17"></div>
+</div>
+```
+
+A pyramid's slopes are triangles, and whatever you put outside the triangle is cut off. Content starts in the top left corner, which is outside it, so move it down with `display: grid` and `place-items: end center`. Shapes inside a slope are drawn flat on it, so their `elevation` does nothing. When a pyramid's `depth` is less than about 0.4 times its size, you can see its back sides too, so add them.
+
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid | Ball | Cylinder |
-| --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no |
+| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -132,11 +149,22 @@ To lift a ball and keep its shadow on the floor:
 
 A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder.
 
-A cube's `border` is drawn on its sides, not on other elements inside the cube.
+The `border` of a cube or a pyramid is drawn on its sides, not on other elements inside it.
+
+`isometricPyramidSide` also takes a `border`, which replaces the pyramid's border on that side:
+
+```html
+<div
+  isometricPyramidSide="front-right"
+  [border]="{ size: 3, style: 'dashed', color: '#2e86de' }"
+></div>
+```
+
+Fields you leave out get their defaults, not the pyramid's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` on a slope doesn't follow its slanted edges, so use the input instead. Those edges are drawn with the side's `::before` and `::after`, so don't style these yourself.
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
 
 ## Source
 
