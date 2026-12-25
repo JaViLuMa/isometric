@@ -108,6 +108,7 @@
   .isometric-shadow-animation::after {
     animation-duration: 0s;
     animation-delay: 0s;
+    animation-iteration-count: 1;
   }
 }
 
