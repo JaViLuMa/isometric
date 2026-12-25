@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.5.0
+
+### Minor Changes
+
+- 727ecdc: Add new cylinder shape
+
 ## 1.4.0
 
 ### Minor Changes

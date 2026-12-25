@@ -1,5 +1,16 @@
 # isometric-react
 
+## 2.5.0
+
+### Minor Changes
+
+- 727ecdc: Add new cylinder shape
+
+### Patch Changes
+
+- Updated dependencies [727ecdc]
+  - isometric-core@1.5.0
+
 ## 2.4.0
 
 ### Minor Changes
