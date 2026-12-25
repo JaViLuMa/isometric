@@ -1,6 +1,7 @@
 export { CUBE_SIDE_CLASSES } from "./constants/cube-side-classes";
 export { PLANE_ORIENTATION_CLASSES } from "./constants/plane-orientation-classes";
 export { PLANE_SHAPE_CLASSES } from "./constants/plane-shape-classes";
+export { PRISM_SIDE_CLASSES } from "./constants/prism-side-classes";
 export { PYRAMID_SIDE_CLASSES } from "./constants/pyramid-side-classes";
 export { RAMP_DIRECTION_CLASSES } from "./constants/ramp-direction-classes";
 export { RAMP_SIDE_CLASSES } from "./constants/ramp-side-classes";
@@ -8,6 +9,7 @@ export { getCorrectValue } from "./utils/get-correct-value";
 export { getBorderVariables } from "./variables/get-border-variables";
 export { getEdgeVariables } from "./variables/get-edge-variables";
 export { getPositionVariables } from "./variables/get-position-variables";
+export { getPrismVariables } from "./variables/get-prism-variables";
 export { getRotationVariables } from "./variables/get-rotation-variables";
 export { getShadowAnimationVariables } from "./variables/get-shadow-animation-variables";
 export { getShadowVariables } from "./variables/get-shadow-variables";
@@ -25,6 +27,8 @@ export type {
 export type { PlaneOrientation } from "./types/plane-orientation.types";
 export type { PlaneShape } from "./types/plane-shape.types";
 export type { Position } from "./types/position.types";
+export type { Prism } from "./types/prism.types";
+export type { PrismSides } from "./types/prism-sides.types";
 export type { PyramidSides } from "./types/pyramid-sides.types";
 export type { RampDirection } from "./types/ramp-direction.types";
 export type { RampSides } from "./types/ramp-sides.types";

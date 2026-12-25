@@ -11,6 +11,7 @@ const STYLES = [
   "cylinder",
   "grid",
   "plane",
+  "prism",
   "pyramid",
   "ramp",
   "utilities",

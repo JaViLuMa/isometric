@@ -1,0 +1,156 @@
+.isometric-prism {
+  --isometric-border-size-prism: 0px;
+  --isometric-prism-angle: calc(360deg / var(--isometric-prism-sides, 4));
+  --isometric-prism-wall-width: calc(
+    var(--isometric-prism-size, 0rem) *
+    sin(var(--isometric-prism-angle) / 2)
+  );
+  --isometric-prism-wall-top-width: calc(
+    var(--isometric-prism-top-size, 0rem) *
+    sin(var(--isometric-prism-angle) / 2)
+  );
+  /* How far the top of a wall is from being straight above its bottom. */
+  --isometric-prism-wall-lean: calc(
+    (
+      var(--isometric-prism-size, 0rem) -
+      var(--isometric-prism-top-size, 0rem)
+    ) /
+    2 *
+    cos(var(--isometric-prism-angle) / 2)
+  );
+  --isometric-prism-wall-length: hypot(
+    var(--isometric-prism-depth, 0rem),
+    var(--isometric-prism-wall-lean)
+  );
+  position: absolute;
+  width: var(--isometric-prism-size, 0rem);
+  height: var(--isometric-prism-size, 0rem);
+}
+
+.isometric-prism-wall,
+.isometric-prism-top,
+.isometric-prism-bottom {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* Walls stand on their bottom edge. Wall 1 faces front-left. */
+.isometric-prism-wall {
+  bottom: 50%;
+  left: calc(50% - var(--isometric-prism-wall-width) / 2);
+  width: var(--isometric-prism-wall-width);
+  height: var(--isometric-prism-wall-length);
+  border: var(--isometric-border-size-prism, 0px)
+    var(--isometric-border-style-prism, solid)
+    color-mix(in srgb, var(--isometric-border-color-prism, #fff), #000 20%);
+  transform-origin: bottom;
+  transform: rotateZ(
+      calc((1 - var(--isometric-prism-side, 1)) * var(--isometric-prism-angle))
+    )
+    translateY(
+      calc(
+        var(--isometric-prism-size, 0rem) /
+        2 *
+        cos(var(--isometric-prism-angle) / 2)
+      )
+    )
+    rotateX(
+      calc(
+        -1 *
+        atan2(
+          var(--isometric-prism-depth, 0rem),
+          var(--isometric-prism-wall-lean)
+        )
+      )
+    );
+}
+
+.isometric-prism-top,
+.isometric-prism-bottom {
+  clip-path: polygon(var(--isometric-prism-outline));
+}
+
+.isometric-prism-top {
+  inset: calc(
+    (
+      var(--isometric-prism-size, 0rem) -
+      var(--isometric-prism-top-size, 0rem)
+    ) /
+    2
+  );
+  transform: translateZ(var(--isometric-prism-depth, 0rem));
+}
+
+.isometric-prism-bottom {
+  inset: 0;
+}
+
+/* One edge of the top or the bottom. A CSS border can't follow a polygon. */
+.isometric-prism-line {
+  position: absolute;
+  inset: calc(50% - 50% * cos(var(--isometric-prism-angle) / 2))
+    calc(50% - 50% * sin(var(--isometric-prism-angle) / 2));
+  box-sizing: border-box;
+  border-bottom: var(--isometric-border-size-prism, 0px)
+    var(--isometric-border-style-prism, solid)
+    color-mix(in srgb, var(--isometric-border-color-prism, #fff), #000 20%);
+  pointer-events: none;
+  rotate: calc(
+    (1 - var(--isometric-prism-side, 1)) *
+    var(--isometric-prism-angle)
+  );
+}
+
+/* With a top size, walls get slanted edges, which need their own borders. */
+.isometric-prism-tapered > .isometric-prism-wall {
+  border-right-width: 0;
+  border-left-width: 0;
+  clip-path: polygon(
+    calc(50% - var(--isometric-prism-wall-top-width) / 2) 0,
+    calc(50% + var(--isometric-prism-wall-top-width) / 2) 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.isometric-prism-tapered > .isometric-prism-wall::before,
+.isometric-prism-tapered > .isometric-prism-wall::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--isometric-border-size-prism, 0px));
+  left: calc(50% + var(--isometric-prism-wall-top-width) / 2);
+  width: hypot(
+    var(--isometric-prism-wall-length),
+    (
+      var(--isometric-prism-wall-width) -
+      var(--isometric-prism-wall-top-width)
+    ) /
+    2
+  );
+  border-top: var(--isometric-border-size-prism, 0px)
+    var(--isometric-border-style-prism, solid)
+    color-mix(in srgb, var(--isometric-border-color-prism, #fff), #000 20%);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: rotate(
+    atan2(
+      var(--isometric-prism-wall-length),
+      (
+        var(--isometric-prism-wall-width) -
+        var(--isometric-prism-wall-top-width)
+      ) /
+      2
+    )
+  );
+}
+
+.isometric-prism-tapered > .isometric-prism-wall::before {
+  left: calc(50% - var(--isometric-prism-wall-top-width) / 2);
+  scale: -1 1;
+}
+
+/* The shadow has the outline of the base. Cutting it out makes its edge sharp. */
+.isometric-shadow.isometric-prism::after {
+  inset: 0;
+  clip-path: polygon(var(--isometric-prism-outline));
+}

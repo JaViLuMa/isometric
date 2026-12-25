@@ -16,6 +16,7 @@ The library is split into ng-packagr entry points. Every folder under `projects/
 | `isometric-cylinder` | `isometric-angular/isometric-cylinder` | `IsometricCylinder`                                         |
 | `isometric-pyramid`  | `isometric-angular/isometric-pyramid`  | `IsometricPyramid` and the `IsometricPyramidSide` directive |
 | `isometric-ramp`     | `isometric-angular/isometric-ramp`     | `IsometricRamp` and the `IsometricRampSide` directive       |
+| `isometric-prism`    | `isometric-angular/isometric-prism`    | `IsometricPrism` and the `IsometricPrismSide` component     |
 | `core`               | `isometric-angular/core`               | signal helpers shared by the components, plus types         |
 
 The helpers in `core` (`isometricSize`, `isometricPosition` and the rest) wrap the `isometric-core` variable functions in `computed()` so the components get CSS variables as signals. They're exported with a `ɵ` prefix because they're internal and not part of the public API.
