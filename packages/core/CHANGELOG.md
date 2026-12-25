@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.4.0
+
+### Minor Changes
+
+- 3fa7c6a: Create new `ball` shape
+
 ## 1.3.2
 
 ### Patch Changes
