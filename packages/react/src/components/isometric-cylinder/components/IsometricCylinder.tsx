@@ -42,9 +42,9 @@ const IsometricCylinderImplementation = (
       ...(positionVariables && { ...positionVariables }),
       ...(shadowVariables && { ...shadowVariables }),
       ...(shadowAnimationVariables && { ...shadowAnimationVariables }),
-      "--isometric-ball-size": getCorrectValue(size),
+      "--isometric-cylinder-size": getCorrectValue(size),
       "--isometric-cylinder-depth": getCorrectValue(depth),
-      "--isometric-ball-color": color,
+      "--isometric-cylinder-color": color,
     }),
     [
       size,
@@ -59,7 +59,7 @@ const IsometricCylinderImplementation = (
   return (
     <Component
       className={clsx(
-        "isometric-ball",
+        "isometric-cylinder",
         positionVariables && "isometric-position",
         (shadowVariables || shadowAnimationVariables) && "isometric-shadow",
         shadowAnimationVariables && "isometric-shadow-animation",

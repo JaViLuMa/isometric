@@ -19,7 +19,7 @@ import {
 @Component({
   selector: "[isometric-cylinder]",
   host: {
-    class: "isometric-ball",
+    class: "isometric-cylinder",
     "[class.isometric-position]": "!!positionVariables()",
     "[class.isometric-shadow]":
       "!!shadowVariables() || !!shadowAnimationVariables()",
@@ -53,8 +53,8 @@ export class IsometricCylinder {
     ...this.positionVariables(),
     ...this.shadowVariables(),
     ...this.shadowAnimationVariables(),
-    "--isometric-ball-size": getCorrectValue(this.size()),
+    "--isometric-cylinder-size": getCorrectValue(this.size()),
     "--isometric-cylinder-depth": getCorrectValue(this.depth()),
-    "--isometric-ball-color": this.color(),
+    "--isometric-cylinder-color": this.color(),
   }));
 }
