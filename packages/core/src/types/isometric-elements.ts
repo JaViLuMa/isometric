@@ -1,1 +1,1 @@
-export type IsometricElements = "cube" | "plane" | "grid";
+export type IsometricElements = "cube" | "plane" | "grid" | "pyramid";

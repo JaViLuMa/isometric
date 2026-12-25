@@ -51,6 +51,7 @@ import "isometric-core/isometric.css";
 | `isometric-core/styles/grid.css` | `isometric-grid` |
 | `isometric-core/styles/ball.css` | `isometric-ball` |
 | `isometric-core/styles/cylinder.css` | `isometric-cylinder`, `isometric-cylinder-cap` |
+| `isometric-core/styles/pyramid.css` | `isometric-pyramid` and the five side classes |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
 
 The React package ships a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
@@ -69,21 +70,21 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 | `getShadowAnimationVariables(shadowAnimation)` | the shadow variables plus `--isometric-shadow-animation-*` | rem for distances, s for timing |
 | `getRotationVariables(rotation)` | `--isometric-rotation-from`, `-to`, `-delay`, `-duration` | deg for angles, s for timing |
 
-`getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"` or `"plane"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
+`getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"` or `"pyramid"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
 
 The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off.
 
-Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube.
+Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"`. Put the result on a single side instead to give that side its own border.
 
 Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
 
 `getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
-A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth` and `--isometric-cylinder-color`.
+A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color` and `--isometric-pyramid-depth`.
 
 `--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
 
-`CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`.
+`CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`. `PYRAMID_SIDE_CLASSES` does the same for pyramids, which have every side except `top`.
 
 `PLANE_ORIENTATION_CLASSES` does the same for planes: `wall-left` and `wall-right` map to the classes that stand a plane up as a wall, and `floor` maps to `undefined` because a flat plane needs no extra class. A wall needs its orientation class and `isometric-plane` on the same element. Give it lengths for its width and height, since the wall styles calculate with them and percentages don't work there.
 
@@ -106,13 +107,29 @@ A few variables have no helper because the components set them directly: `--isom
 
 Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a cylinder. The border would be drawn around the bottom cap, the edge needs the same `::before`, and rotation would turn the wall away from the viewer.
 
+`isometric-pyramid` lies on the floor and holds the pyramid's position, shadow and rotation. Its sides are child elements with the side classes:
+
+```html
+<div
+  class="isometric-pyramid"
+  style="--isometric-pyramid-width: 6rem; --isometric-pyramid-height: 6rem; --isometric-pyramid-depth: 5rem"
+>
+  <div class="isometric-pyramid-front-left" style="background: #e4572e"></div>
+  <div class="isometric-pyramid-front-right" style="background: #b23a17"></div>
+</div>
+```
+
+`--isometric-pyramid-width` and `--isometric-pyramid-height` are the base, and `--isometric-pyramid-depth` is how high the tip is. Give all three a length, because percentages don't work there. Every slope stands on its bottom edge and leans in to the tip: `hypot()` gives its length and `atan2()` its angle. A `clip-path` cuts it into a triangle, which also makes everything inside it flat, so raised children lose their elevation.
+
+A CSS border can't follow the slanted edges, so the `::before` and `::after` of each slope draw them as two lines from the tip to the bottom corners. They read the same border variables as the side, so every border style works.
+
 `isometric-position` lifts a shape by half of `--isometric-position-elevation`, so a ceiling on walls with a height of `6rem` needs an elevation of `12rem`.
 
 ## Types
 
-The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PlaneOrientation` and `PlaneShape`.
+The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `PlaneOrientation` and `PlaneShape`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation and shape aren't in any of them, so a plane wrapper adds those props itself. `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes and pyramids), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation and shape aren't in any of them, so a plane wrapper adds those props itself. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 

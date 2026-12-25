@@ -1,0 +1,197 @@
+.isometric-pyramid {
+  --isometric-border-size-pyramid: 0px;
+  position: absolute;
+  width: var(--isometric-pyramid-width, 0rem);
+  height: var(--isometric-pyramid-height, 0rem);
+}
+
+:is(
+  .isometric-pyramid-front-left,
+  .isometric-pyramid-front-right,
+  .isometric-pyramid-bottom,
+  .isometric-pyramid-back-left,
+  .isometric-pyramid-back-right
+) {
+  position: absolute;
+  box-sizing: border-box;
+  border-width: var(--isometric-border-size-pyramid, 0px);
+  border-color: color-mix(
+    in srgb,
+    var(--isometric-border-color-pyramid, #fff),
+    #000 20%
+  );
+  border-style: var(--isometric-border-style-pyramid, solid);
+}
+
+/* Every slope stands on its bottom edge and leans in until it meets the tip. */
+:is(
+  .isometric-pyramid-front-left,
+  .isometric-pyramid-front-right,
+  .isometric-pyramid-back-left,
+  .isometric-pyramid-back-right
+) {
+  border-width: 0 0 var(--isometric-border-size-pyramid, 0px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: bottom;
+}
+
+/* The slanted borders: two lines that run from the tip to the bottom corners. */
+:is(
+  .isometric-pyramid-front-left,
+  .isometric-pyramid-front-right,
+  .isometric-pyramid-back-left,
+  .isometric-pyramid-back-right
+)::before,
+:is(
+  .isometric-pyramid-front-left,
+  .isometric-pyramid-front-right,
+  .isometric-pyramid-back-left,
+  .isometric-pyramid-back-right
+)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: hypot(
+    var(--isometric-pyramid-width, 0rem) /
+    2,
+    var(--isometric-pyramid-height, 0rem) /
+    2,
+    var(--isometric-pyramid-depth, 0rem)
+  );
+  border-top: var(--isometric-border-size-pyramid, 0px)
+    var(--isometric-border-style-pyramid, solid)
+    color-mix(in srgb, var(--isometric-border-color-pyramid, #fff), #000 20%);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+:is(
+  .isometric-pyramid-front-left,
+  .isometric-pyramid-front-right,
+  .isometric-pyramid-back-left,
+  .isometric-pyramid-back-right
+)::before {
+  scale: -1 1;
+}
+
+:is(.isometric-pyramid-front-left, .isometric-pyramid-back-right)::before,
+:is(.isometric-pyramid-front-left, .isometric-pyramid-back-right)::after {
+  transform: rotate(
+    atan2(
+      hypot(
+        var(--isometric-pyramid-depth, 0rem),
+        var(--isometric-pyramid-height, 0rem) /
+        2
+      ),
+      var(--isometric-pyramid-width, 0rem) /
+      2
+    )
+  );
+}
+
+:is(.isometric-pyramid-front-right, .isometric-pyramid-back-left)::before,
+:is(.isometric-pyramid-front-right, .isometric-pyramid-back-left)::after {
+  transform: rotate(
+    atan2(
+      hypot(
+        var(--isometric-pyramid-depth, 0rem),
+        var(--isometric-pyramid-width, 0rem) /
+        2
+      ),
+      var(--isometric-pyramid-height, 0rem) /
+      2
+    )
+  );
+}
+
+.isometric-pyramid-front-left {
+  bottom: 0;
+  left: 0;
+  width: var(--isometric-pyramid-width, 0rem);
+  height: hypot(
+    var(--isometric-pyramid-depth, 0rem),
+    var(--isometric-pyramid-height, 0rem) /
+    2
+  );
+  transform: rotateX(
+    calc(
+      -1 *
+      atan2(
+        var(--isometric-pyramid-depth, 0rem),
+        var(--isometric-pyramid-height, 0rem) /
+        2
+      )
+    )
+  );
+}
+
+.isometric-pyramid-front-right {
+  bottom: 50%;
+  left: calc(100% - var(--isometric-pyramid-height, 0rem) / 2);
+  width: var(--isometric-pyramid-height, 0rem);
+  height: hypot(
+    var(--isometric-pyramid-depth, 0rem),
+    var(--isometric-pyramid-width, 0rem) /
+    2
+  );
+  transform: rotateZ(-90deg)
+    rotateX(
+      calc(
+        -1 *
+        atan2(
+          var(--isometric-pyramid-depth, 0rem),
+          var(--isometric-pyramid-width, 0rem) /
+          2
+        )
+      )
+    );
+}
+
+.isometric-pyramid-bottom {
+  inset: 0;
+}
+
+.isometric-pyramid-back-left {
+  bottom: 50%;
+  left: calc(var(--isometric-pyramid-height, 0rem) / -2);
+  width: var(--isometric-pyramid-height, 0rem);
+  height: hypot(
+    var(--isometric-pyramid-depth, 0rem),
+    var(--isometric-pyramid-width, 0rem) /
+    2
+  );
+  transform: rotateZ(90deg)
+    rotateX(
+      calc(
+        -1 *
+        atan2(
+          var(--isometric-pyramid-depth, 0rem),
+          var(--isometric-pyramid-width, 0rem) /
+          2
+        )
+      )
+    );
+}
+
+.isometric-pyramid-back-right {
+  bottom: 100%;
+  left: 0;
+  width: var(--isometric-pyramid-width, 0rem);
+  height: hypot(
+    var(--isometric-pyramid-depth, 0rem),
+    var(--isometric-pyramid-height, 0rem) /
+    2
+  );
+  transform: rotateZ(180deg)
+    rotateX(
+      calc(
+        -1 *
+        atan2(
+          var(--isometric-pyramid-depth, 0rem),
+          var(--isometric-pyramid-height, 0rem) /
+          2
+        )
+      )
+    );
+}

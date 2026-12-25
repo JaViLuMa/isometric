@@ -12,6 +12,7 @@ import {
   getSizeVariables,
   PLANE_ORIENTATION_CLASSES,
   PLANE_SHAPE_CLASSES,
+  PYRAMID_SIDE_CLASSES,
 } from "../src/index";
 
 const STYLES_FOLDER = new URL("../src/styles/", import.meta.url);
@@ -37,6 +38,8 @@ const variables = {
   "cube size": getSizeVariables(1, "cube"),
   "grid size": getSizeVariables(1, "grid"),
   "plane size": getSizeVariables(1, "plane"),
+  "pyramid border": getBorderVariables({}, "-pyramid"),
+  "pyramid size": getSizeVariables(1, "pyramid"),
 };
 
 const SET_BY_COMPONENTS = [
@@ -50,6 +53,7 @@ const SET_BY_COMPONENTS = [
   "--isometric-cylinder-color",
   "--isometric-cylinder-depth",
   "--isometric-cylinder-size",
+  "--isometric-pyramid-depth",
 ];
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
@@ -115,6 +119,10 @@ describe("styles", () => {
   });
 
   it.each(Object.values(CUBE_SIDE_CLASSES))("include .%s", (className) => {
+    expect(styles).toContain(`.${className} {`);
+  });
+
+  it.each(Object.values(PYRAMID_SIDE_CLASSES))("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);
   });
 

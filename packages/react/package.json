@@ -57,6 +57,10 @@
       "import": "./dist/isometric-cylinder.js",
       "types": "./dist/isometric-cylinder.d.ts"
     },
+    "./isometric-pyramid": {
+      "import": "./dist/isometric-pyramid.js",
+      "types": "./dist/isometric-pyramid.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
