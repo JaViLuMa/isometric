@@ -1,5 +1,6 @@
 export { CUBE_SIDE_CLASSES } from "./constants/cube-side-classes";
 export { PLANE_ORIENTATION_CLASSES } from "./constants/plane-orientation-classes";
+export { PLANE_SHAPE_CLASSES } from "./constants/plane-shape-classes";
 export { getCorrectValue } from "./utils/get-correct-value";
 export { getBorderVariables } from "./variables/get-border-variables";
 export { getEdgeVariables } from "./variables/get-edge-variables";
@@ -19,6 +20,7 @@ export type {
   IsometricOptionalsWithoutEdge,
 } from "./types/isometric-optionals.types";
 export type { PlaneOrientation } from "./types/plane-orientation.types";
+export type { PlaneShape } from "./types/plane-shape.types";
 export type { Position } from "./types/position.types";
 export type { Rotation } from "./types/rotation.types";
 export type { Shadow } from "./types/shadow.types";

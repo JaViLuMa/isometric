@@ -44,7 +44,7 @@ import "isometric-core/isometric.css";
 | File | Classes |
 | --- | --- |
 | `isometric-core/styles/container.css` | `isometric-container`, `isometric` |
-| `isometric-core/styles/plane.css` | `isometric-plane`, `isometric-plane-wall-left`, `isometric-plane-wall-right` |
+| `isometric-core/styles/plane.css` | `isometric-plane`, `isometric-plane-wall-left`, `isometric-plane-wall-right`, `isometric-plane-circle`, `isometric-plane-rounded` |
 | `isometric-core/styles/cube.css` | `isometric-cube` and the six side classes |
 | `isometric-core/styles/grid.css` | `isometric-grid` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
@@ -77,17 +77,21 @@ Missing fields fall back to these defaults: border style `solid` and color `#000
 
 A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width` and `--isometric-grid-height`.
 
+`--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
+
 `CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`.
 
 `PLANE_ORIENTATION_CLASSES` does the same for planes: `wall-left` and `wall-right` map to the classes that stand a plane up as a wall, and `floor` maps to `undefined` because a flat plane needs no extra class. A wall needs its orientation class and `isometric-plane` on the same element. Give it lengths for its width and height, since the wall styles calculate with them and percentages don't work there.
+
+`PLANE_SHAPE_CLASSES` maps `circle` and `rounded` to the classes that change a plane's outline, and `rect` to `undefined`. The shape classes only set `border-radius`, which the edge and shadow inherit, so they can be combined with the orientation classes.
 
 `isometric-position` lifts a shape by half of `--isometric-position-elevation`, so a ceiling on walls with a height of `6rem` needs an elevation of `12rem`.
 
 ## Types
 
-The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides` and `PlaneOrientation`.
+The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PlaneOrientation` and `PlaneShape`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Orientation isn't in any of them, so a plane wrapper adds that prop itself. `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Orientation and shape aren't in any of them, so a plane wrapper adds those props itself. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 
@@ -100,4 +104,4 @@ Run these in `packages/core`:
 | `pnpm test` | Runs the tests with Vitest |
 | `pnpm typecheck` | Runs `tsc --noEmit` |
 
-Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches.
+Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, or be listed in the test as set by users and have a default in the CSS, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches.
