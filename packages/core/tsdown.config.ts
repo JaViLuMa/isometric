@@ -12,6 +12,7 @@ const STYLES = [
   "grid",
   "plane",
   "pyramid",
+  "ramp",
   "utilities",
 ];
 
