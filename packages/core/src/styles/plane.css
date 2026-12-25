@@ -22,3 +22,11 @@
   rotate: -1 1 -1 120deg;
   transform-origin: 50% 50% calc(var(--isometric-plane-height, 0rem) / 2);
 }
+
+.isometric-plane-circle {
+  border-radius: 50%;
+}
+
+.isometric-plane-rounded {
+  border-radius: var(--isometric-plane-radius, 1rem);
+}
