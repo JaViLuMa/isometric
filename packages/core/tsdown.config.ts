@@ -14,6 +14,7 @@ const STYLES = [
   "prism",
   "pyramid",
   "ramp",
+  "roof",
   "utilities",
 ];
 

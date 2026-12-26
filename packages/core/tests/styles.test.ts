@@ -17,6 +17,8 @@ import {
   PYRAMID_SIDE_CLASSES,
   RAMP_DIRECTION_CLASSES,
   RAMP_SIDE_CLASSES,
+  ROOF_DIRECTION_CLASSES,
+  ROOF_SIDE_CLASSES,
 } from "../src/index";
 
 const STYLES_FOLDER = new URL("../src/styles/", import.meta.url);
@@ -45,6 +47,8 @@ const variables = {
   "pyramid border": getBorderVariables({}, "-pyramid"),
   "pyramid size": getSizeVariables(1, "pyramid"),
   "ramp border": getBorderVariables({}, "-ramp"),
+  "roof border": getBorderVariables({}, "-roof"),
+  "roof size": getSizeVariables(1, "roof"),
   "ramp size": getSizeVariables(1, "ramp"),
   prism: getPrismVariables({ sides: 6, size: 1, depth: 1 }),
   "prism border": getBorderVariables({}, "-prism"),
@@ -63,6 +67,7 @@ const SET_BY_COMPONENTS = [
   "--isometric-cylinder-size",
   "--isometric-pyramid-depth",
   "--isometric-ramp-depth",
+  "--isometric-roof-depth",
   "--isometric-prism-side",
 ];
 
@@ -72,6 +77,9 @@ const SET_BY_STYLES = [
   "--isometric-prism-wall-length",
   "--isometric-prism-wall-top-width",
   "--isometric-prism-wall-width",
+  "--isometric-roof-half-span",
+  "--isometric-roof-slope-angle",
+  "--isometric-roof-slope-length",
 ];
 
 const SIDE_CLASSES = [
@@ -79,7 +87,18 @@ const SIDE_CLASSES = [
   PRISM_SIDE_CLASSES,
   PYRAMID_SIDE_CLASSES,
   RAMP_SIDE_CLASSES,
+  ROOF_SIDE_CLASSES,
 ].flatMap((classes) => Object.values(classes));
+
+// Ramps and roofs slope the side that their direction names.
+const SLOPES = [
+  ...Object.entries(RAMP_DIRECTION_CLASSES).map(
+    ([side, className]) => `.${className} > .isometric-ramp-${side}`,
+  ),
+  ...Object.entries(ROOF_DIRECTION_CLASSES).map(
+    ([side, className]) => `.${className} > .isometric-roof-${side}`,
+  ),
+];
 
 const SET_BY_USERS = ["--isometric-plane-radius"];
 
@@ -152,12 +171,9 @@ describe("styles", () => {
     expect(styles).toContain(`${name}: `);
   });
 
-  it.each(Object.entries(RAMP_DIRECTION_CLASSES))(
-    "slope the %s side of a ramp facing it",
-    (side, className) => {
-      expect(styles).toContain(`.${className} > .isometric-ramp-${side}`);
-    },
-  );
+  it.each(SLOPES)("include %s", (selector) => {
+    expect(styles).toContain(selector);
+  });
 
   it.each(WALL_CLASSES)("include .%s", (className) => {
     expect(styles).toContain(`.${className} {`);

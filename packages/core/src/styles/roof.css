@@ -1,0 +1,138 @@
+.isometric-roof {
+  --isometric-border-size-roof: 0px;
+  /* The angle of a slope, and its length from the bottom edge to the ridge. */
+  --isometric-roof-slope-angle: atan2(
+    var(--isometric-roof-depth, 0rem),
+    var(--isometric-roof-half-span, 0rem)
+  );
+  --isometric-roof-slope-length: hypot(
+    var(--isometric-roof-depth, 0rem),
+    var(--isometric-roof-half-span, 0rem)
+  );
+  position: absolute;
+  width: var(--isometric-roof-width, 0rem);
+  height: var(--isometric-roof-height, 0rem);
+}
+
+/* The ridge is above the middle, so each slope covers half of the base. */
+.isometric-roof-facing-front-left {
+  --isometric-roof-half-span: calc(var(--isometric-roof-height, 0rem) / 2);
+}
+
+.isometric-roof-facing-front-right {
+  --isometric-roof-half-span: calc(var(--isometric-roof-width, 0rem) / 2);
+}
+
+:is(
+  .isometric-roof-front-left,
+  .isometric-roof-front-right,
+  .isometric-roof-bottom,
+  .isometric-roof-back-left,
+  .isometric-roof-back-right
+) {
+  position: absolute;
+  box-sizing: border-box;
+  border-width: var(--isometric-border-size-roof, 0px);
+  border-color: color-mix(
+    in srgb,
+    var(--isometric-border-color-roof, #fff),
+    #000 20%
+  );
+  border-style: var(--isometric-border-style-roof, solid);
+}
+
+/* Without a direction, every side is a wall that stands on its bottom edge. */
+:is(
+  .isometric-roof-front-left,
+  .isometric-roof-front-right,
+  .isometric-roof-back-left,
+  .isometric-roof-back-right
+) {
+  height: var(--isometric-roof-depth, 0rem);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+}
+
+.isometric-roof-front-left {
+  bottom: 0;
+  left: 0;
+  width: var(--isometric-roof-width, 0rem);
+}
+
+.isometric-roof-front-right {
+  bottom: 50%;
+  left: calc(100% - var(--isometric-roof-height, 0rem) / 2);
+  width: var(--isometric-roof-height, 0rem);
+  rotate: -90deg;
+}
+
+.isometric-roof-bottom {
+  inset: 0;
+}
+
+.isometric-roof-back-left {
+  bottom: 50%;
+  left: calc(var(--isometric-roof-height, 0rem) / -2);
+  width: var(--isometric-roof-height, 0rem);
+  rotate: 90deg;
+}
+
+.isometric-roof-back-right {
+  bottom: 100%;
+  left: 0;
+  width: var(--isometric-roof-width, 0rem);
+  rotate: 180deg;
+}
+
+/* The slopes: the side the roof faces and its opposite lean in to the ridge. */
+.isometric-roof-facing-front-left > .isometric-roof-front-left,
+.isometric-roof-facing-front-left > .isometric-roof-back-right,
+.isometric-roof-facing-front-right > .isometric-roof-front-right,
+.isometric-roof-facing-front-right > .isometric-roof-back-left {
+  height: var(--isometric-roof-slope-length);
+  transform: rotateX(calc(-1 * var(--isometric-roof-slope-angle)));
+}
+
+/* The gables: the other two sides are triangles below the ends of the ridge. */
+.isometric-roof-facing-front-left > .isometric-roof-front-right,
+.isometric-roof-facing-front-left > .isometric-roof-back-left,
+.isometric-roof-facing-front-right > .isometric-roof-front-left,
+.isometric-roof-facing-front-right > .isometric-roof-back-right {
+  border-width: 0 0 var(--isometric-border-size-roof, 0px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* The slanted borders of a gable: two lines from the ridge to its corners. */
+:is(
+  .isometric-roof-facing-front-left > .isometric-roof-front-right,
+  .isometric-roof-facing-front-left > .isometric-roof-back-left,
+  .isometric-roof-facing-front-right > .isometric-roof-front-left,
+  .isometric-roof-facing-front-right > .isometric-roof-back-right
+)::before,
+:is(
+  .isometric-roof-facing-front-left > .isometric-roof-front-right,
+  .isometric-roof-facing-front-left > .isometric-roof-back-left,
+  .isometric-roof-facing-front-right > .isometric-roof-front-left,
+  .isometric-roof-facing-front-right > .isometric-roof-back-right
+)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--isometric-roof-slope-length);
+  border-top: var(--isometric-border-size-roof, 0px)
+    var(--isometric-border-style-roof, solid)
+    color-mix(in srgb, var(--isometric-border-color-roof, #fff), #000 20%);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: rotate(var(--isometric-roof-slope-angle));
+}
+
+:is(
+  .isometric-roof-facing-front-left > .isometric-roof-front-right,
+  .isometric-roof-facing-front-left > .isometric-roof-back-left,
+  .isometric-roof-facing-front-right > .isometric-roof-front-left,
+  .isometric-roof-facing-front-right > .isometric-roof-back-right
+)::before {
+  scale: -1 1;
+}
