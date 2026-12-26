@@ -1,5 +1,11 @@
 # isometric-react
 
+## 2.7.1
+
+### Patch Changes
+
+- e8d6768: Fix wrong values in README files
+
 ## 2.7.0
 
 ### Minor Changes
