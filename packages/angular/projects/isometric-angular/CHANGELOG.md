@@ -1,5 +1,11 @@
 # isometric-angular
 
+## 1.6.1
+
+### Patch Changes
+
+- e8d6768: Fix wrong values in README files
+
 ## 1.6.0
 
 ### Minor Changes
