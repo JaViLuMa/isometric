@@ -18,7 +18,7 @@
   "bugs": {
     "url": "https://github.com/JaViLuMa/isometric/issues"
   },
-  "version": "1.7.0",
+  "version": "1.8.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"

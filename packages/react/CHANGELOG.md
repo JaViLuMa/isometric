@@ -1,5 +1,16 @@
 # isometric-react
 
+## 2.8.0
+
+### Minor Changes
+
+- dfc6cac: Add `getCellPosition` for placing shapes on a grid
+
+### Patch Changes
+
+- Updated dependencies [dfc6cac]
+  - isometric-core@1.8.0
+
 ## 2.7.1
 
 ### Patch Changes
