@@ -67,12 +67,14 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | `isometricPyramidSide` | `IsometricPyramidSide` | `isometric-angular/isometric-pyramid` | the side name, given as the attribute value |
 | `isometric-ramp` | `IsometricRamp` | `isometric-angular/isometric-ramp` | `size`, `depth` |
 | `isometricRampSide` | `IsometricRampSide` | `isometric-angular/isometric-ramp` | the side name, given as the attribute value |
+| `isometric-roof` | `IsometricRoof` | `isometric-angular/isometric-roof` | `size`, `depth` |
+| `isometricRoofSide` | `IsometricRoofSide` | `isometric-angular/isometric-roof` | the side name, given as the attribute value |
 | `isometric-prism` | `IsometricPrism` | `isometric-angular/isometric-prism` | `sides`, `size`, `depth` |
 | `isometricPrismSide` | `IsometricPrismSide` | `isometric-angular/isometric-prism` | a wall number, `top` or `bottom`, given as the attribute value |
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
-On planes, cubes, pyramids and ramps, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
+On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
 
 `isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
@@ -118,6 +120,42 @@ A ramp has the same sides as a pyramid. Their names don't change with the direct
 
 The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
 
+`isometric-roof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. `size` is its base and `depth` is the height of the ridge. Use lengths for both, not percentages. `isometricRoofSide` turns an element inside the roof into one of its sides. This roof is on a house:
+
+```html
+<div isometric-cube [depth]="4" [position]="{ top: 4, left: 4 }" [size]="{ width: 7, height: 6 }">
+  <div isometricCubeSide="front-left" style="background: #f4e1c1"></div>
+  <div isometricCubeSide="front-right" style="background: #d9bf94"></div>
+</div>
+<div
+  isometric-roof
+  direction="front-left"
+  [depth]="3"
+  [position]="{ top: 4, left: 4, elevation: 7.94 }"
+  [size]="{ width: 7, height: 6 }"
+>
+  <div isometricRoofSide="front-left" style="background: #e4572e"></div>
+  <div isometricRoofSide="front-right" style="background: #d9bf94"></div>
+</div>
+```
+
+The cube is 4 high, so the roof belongs at an `elevation` of 8. At 7.94 it sits 0.03rem lower, which hides the thin line that browsers can draw between a gable and a wall of the same color.
+
+A roof has the same sides as a ramp. `direction` is the way a slope faces, `front-left` (default) or `front-right`. The side it names and the one opposite are the slopes, and the other two are the gables. Put them directly inside the roof, because an extra element around a side breaks its shape.
+
+The gables have the same limits as a pyramid's slopes. The slopes are rectangles like a ramp's, so nothing is cut off there, and cubes and planes can stand on them. When `depth` is less than about 0.4 times the base, measured across the ridge, you can see the back slope too, so add it.
+
+A roof on the floor is a tent. To see inside, leave out the gable in front and add the bottom and the back sides:
+
+```html
+<div isometric-roof [depth]="4.5" [position]="{ top: 4, left: 4 }" [size]="{ width: 7, height: 6 }">
+  <div isometricRoofSide="bottom" style="background: #5b6b7a"></div>
+  <div isometricRoofSide="back-left" style="background: #b87716"></div>
+  <div isometricRoofSide="back-right" style="background: #9c5f12"></div>
+  <div isometricRoofSide="front-left" style="background: #f7b538"></div>
+</div>
+```
+
 `isometric-prism` draws an upright prism that rests on the floor. `sides` is how many walls it has: a whole number, 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way. It's the same as `size` by default, a smaller value makes the prism narrower towards the top, and 0 closes it to a point. Use lengths for all three, not percentages, and don't make `topSize` larger than `size`. `isometricPrismSide` turns an element inside the prism into one of its sides. This tower is two prisms:
 
 ```html
@@ -148,19 +186,19 @@ Without a `topSize`, the walls are rectangles, and shapes inside them can be rai
 
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Prism |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no |
-| `direction` | `front-left` (default), `front-right`, `back-left` or `back-right` | no | no | no | no | no | no | yes | no |
-| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | yes |
+| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Roof | Prism |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, and on ramps also `back-left` or `back-right` | no | no | no | no | no | no | yes | yes | no |
+| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | no | yes |
 
 `orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
@@ -200,9 +238,9 @@ To lift a ball and keep its shadow on the floor:
 
 A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder or a prism.
 
-The `border` of a cube, a pyramid, a ramp or a prism is drawn on its sides, not on other elements inside it.
+The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sides, not on other elements inside it.
 
-`isometricPyramidSide`, `isometricRampSide` and `isometricPrismSide` also take a `border`, which replaces the shape's border on that side:
+`isometricPyramidSide`, `isometricRampSide`, `isometricRoofSide` and `isometricPrismSide` also take a `border`, which replaces the shape's border on that side:
 
 ```html
 <div
@@ -215,7 +253,7 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
 
 ## Source
 
