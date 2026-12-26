@@ -131,7 +131,7 @@ The triangles have the same limits as a pyramid's slopes. The slope of a ramp is
   isometric-roof
   direction="front-left"
   [depth]="3"
-  [position]="{ top: 4, left: 4, elevation: 7.94 }"
+  [position]="{ top: 4, left: 4, elevation: 7.9 }"
   [size]="{ width: 7, height: 6 }"
 >
   <div isometricRoofSide="front-left" style="background: #e4572e"></div>
@@ -139,7 +139,7 @@ The triangles have the same limits as a pyramid's slopes. The slope of a ramp is
 </div>
 ```
 
-The cube is 4 high, so the roof belongs at an `elevation` of 8. At 7.94 it sits 0.03rem lower, which hides the thin line that browsers can draw between a gable and a wall of the same color.
+The cube is 4 high, so the roof belongs at an `elevation` of 8. At 7.9 it sits 0.05rem lower, which hides the thin line that browsers can draw between a gable and a wall of the same color.
 
 A roof has the same sides as a ramp. `direction` is the way a slope faces, `front-left` (default) or `front-right`. The side it names and the one opposite are the slopes, and the other two are the gables. Put them directly inside the roof, because an extra element around a side breaks its shape.
 
