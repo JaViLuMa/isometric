@@ -30,5 +30,6 @@ export default defineConfig({
     // ---
     "isometric-roof":
       "./src/components/isometric-roof/components/IsometricRoof.tsx",
+    "isometric-cell": "./src/utils/isometric-cell.ts",
   },
 });
