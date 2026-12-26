@@ -1,5 +1,16 @@
 # isometric-angular
 
+## 1.6.0
+
+### Minor Changes
+
+- 3321892: Add new roof shape
+
+### Patch Changes
+
+- Updated dependencies [3321892]
+  - isometric-core@1.7.0
+
 ## 1.5.0
 
 ### Minor Changes

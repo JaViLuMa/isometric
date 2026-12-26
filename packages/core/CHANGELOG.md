@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.7.0
+
+### Minor Changes
+
+- 3321892: Add new roof shape
+
 ## 1.6.0
 
 ### Minor Changes
