@@ -15,3 +15,4 @@ export type {
   SizeMultiplier,
   ClassValue,
 } from "isometric-angular/core";
+export { getCellPosition, type Cell } from "isometric-core";
