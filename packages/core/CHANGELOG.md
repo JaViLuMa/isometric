@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.8.0
+
+### Minor Changes
+
+- dfc6cac: Add `getCellPosition` for placing shapes on a grid
+
 ## 1.7.0
 
 ### Minor Changes
