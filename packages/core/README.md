@@ -86,6 +86,16 @@ Missing fields fall back to these defaults: border style `solid` and color `#000
 
 `getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
+`getCellPosition(cell, tile)` turns a cell of a grid into a `Position` for `getPositionVariables`. A cell is `{ x, y, z? }`: `x` counts tiles along `left`, `y` along `top`, and `z` counts levels up from the floor. `tile` is the length of one tile, as a number or a CSS length, but not a percentage:
+
+```ts
+getCellPosition({ x: 2, y: 1, z: 1 }, 4);
+// { top: 4, left: 8, elevation: 8 }
+
+getCellPosition({ x: 2, y: 1, z: 1 }, "40px");
+// { top: "calc(40px * 1)", left: "calc(40px * 2)", elevation: "calc(40px * 2)" }
+```
+
 A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth`, `--isometric-roof-depth` and `--isometric-prism-side`.
 
 `--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
@@ -180,7 +190,7 @@ The `::before` and `::after` of a tapered wall draw its slanted borders. The top
 
 ## Types
 
-The option types are `Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation` and `PlaneShape`.
+The option types are `Border`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation` and `PlaneShape`.
 
 The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps, roofs and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane, ramp and roof wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.
 
