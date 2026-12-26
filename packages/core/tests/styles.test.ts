@@ -6,6 +6,7 @@ import {
   CUBE_SIDE_CLASSES,
   getBorderVariables,
   getEdgeVariables,
+  getPolygonVariables,
   getPositionVariables,
   getPrismVariables,
   getRotationVariables,
@@ -44,6 +45,8 @@ const variables = {
   "cube size": getSizeVariables(1, "cube"),
   "grid size": getSizeVariables(1, "grid"),
   "plane size": getSizeVariables(1, "plane"),
+  polygon: getPolygonVariables({ sides: 6, size: 1 }),
+  "polygon border": getBorderVariables({}, "-polygon"),
   "pyramid border": getBorderVariables({}, "-pyramid"),
   "pyramid size": getSizeVariables(1, "pyramid"),
   "ramp border": getBorderVariables({}, "-ramp"),
@@ -69,9 +72,11 @@ const SET_BY_COMPONENTS = [
   "--isometric-ramp-depth",
   "--isometric-roof-depth",
   "--isometric-prism-side",
+  "--isometric-polygon-side",
 ];
 
 const SET_BY_STYLES = [
+  "--isometric-polygon-angle",
   "--isometric-prism-angle",
   "--isometric-prism-wall-lean",
   "--isometric-prism-wall-length",
@@ -250,5 +255,23 @@ describe("styles", () => {
       `rotateZ(-${z}deg);`,
     );
     expect(styles).toContain(`rotateZ(-${z}deg) rotateX(-90deg);`);
+  });
+});
+
+describe("polygon styles", () => {
+  // The selector needs both classes
+  it("cut out the face and not the polygon itself", () => {
+    const rule = getRule(".isometric-plane.isometric-polygon");
+
+    expect(rule).toContain(" background: none;");
+    expect(rule).not.toMatch(NOT_ALLOWED_IN_SHAPES);
+    expect(getRule(".isometric-polygon-face")).toContain(" clip-path:");
+  });
+
+  it.each([
+    ".isometric-edge.isometric-polygon::before",
+    ".isometric-shadow.isometric-polygon::after",
+  ])("cut out %s", (selector) => {
+    expect(getRule(selector)).toContain(" clip-path:");
   });
 });

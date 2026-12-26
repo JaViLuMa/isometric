@@ -77,6 +77,10 @@
       "import": "./dist/isometric-cell.js",
       "types": "./dist/isometric-cell.d.ts"
     },
+    "./isometric-polygon": {
+      "import": "./dist/isometric-polygon.js",
+      "types": "./dist/isometric-polygon.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
