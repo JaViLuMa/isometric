@@ -1,0 +1,46 @@
+.isometric-plane.isometric-polygon {
+  --isometric-polygon-angle: calc(360deg / var(--isometric-polygon-sides, 4));
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+:where(.isometric-polygon) > * {
+  pointer-events: auto;
+}
+
+/* Behind the plane's own content, so that text on a polygon stays visible */
+.isometric-polygon-face {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--isometric-plane-color, #000000);
+  clip-path: polygon(var(--isometric-polygon-outline));
+}
+
+/* The border of one side */
+.isometric-polygon-line {
+  position: absolute;
+  inset: calc(50% - 50% * cos(var(--isometric-polygon-angle) / 2))
+    calc(50% - 50% * sin(var(--isometric-polygon-angle) / 2));
+  box-sizing: border-box;
+  border-bottom: var(--isometric-border-size-polygon, 0px)
+    var(--isometric-border-style-polygon, solid)
+    var(--isometric-border-color-polygon, #000000);
+  pointer-events: none;
+  rotate: calc(
+    (1 - var(--isometric-polygon-side, 1)) *
+    var(--isometric-polygon-angle)
+  );
+}
+
+.isometric-edge.isometric-polygon::before {
+  clip-path: polygon(var(--isometric-polygon-outline));
+  pointer-events: auto;
+}
+
+/* Cutting out the shadow makes its edge sharp */
+.isometric-shadow.isometric-polygon::after {
+  inset: 0;
+  clip-path: polygon(var(--isometric-polygon-outline));
+}
