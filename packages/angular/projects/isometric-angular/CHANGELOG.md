@@ -1,5 +1,16 @@
 # isometric-angular
 
+## 1.8.0
+
+### Minor Changes
+
+- e367654: Add new polygon shape
+
+### Patch Changes
+
+- Updated dependencies [e367654]
+  - isometric-core@1.9.0
+
 ## 1.7.0
 
 ### Minor Changes

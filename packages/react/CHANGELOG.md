@@ -1,5 +1,16 @@
 # isometric-react
 
+## 2.9.0
+
+### Minor Changes
+
+- e367654: Add new polygon shape
+
+### Patch Changes
+
+- Updated dependencies [e367654]
+  - isometric-core@1.9.0
+
 ## 2.8.0
 
 ### Minor Changes
