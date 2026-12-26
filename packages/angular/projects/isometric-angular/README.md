@@ -58,6 +58,7 @@ The root component also loads the shared utility styles (position, shadow, rotat
 | --- | --- | --- | --- |
 | `isometric-root` | `Isometric` | `isometric-angular` | none |
 | `isometric-plane` | `IsometricPlane` | `isometric-angular/isometric-plane` | `size` |
+| `isometric-polygon` | `IsometricPolygon` | `isometric-angular/isometric-polygon` | `sides`, `size` |
 | `isometric-cube` | `IsometricCube` | `isometric-angular/isometric-cube` | `size`, `depth` |
 | `isometricCubeSide` | `IsometricCubeSide` | `isometric-angular/isometric-cube` | the side name, given as the attribute value |
 | `isometric-grid` | `IsometricGrid` | `isometric-angular/isometric-grid` | `size` |
@@ -75,6 +76,56 @@ The root component also loads the shared utility styles (position, shadow, rotat
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
 On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
+
+`isometric-polygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has: a whole number, 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
+
+```ts
+import { Component } from "@angular/core";
+import { getCellPosition, Isometric } from "isometric-angular";
+import { IsometricPolygon } from "isometric-angular/isometric-polygon";
+
+const SIZE = 4;
+
+const HEXAGONS = [
+  { column: 0, row: 0 },
+  { column: 0, row: 1 },
+  { column: 1, row: 0 },
+  { column: 1, row: 1 },
+];
+
+@Component({
+  selector: "app-hexagons",
+  imports: [Isometric, IsometricPolygon],
+  template: `
+    <div isometric-root style="position: relative; width: 400px; height: 400px">
+      @for (hexagon of hexagons; track hexagon.id) {
+        <div
+          isometric-polygon
+          color="#4c8dff"
+          [border]="{ size: 1, color: '#fff' }"
+          [position]="hexagon.position"
+          [sides]="6"
+          [size]="size"
+        ></div>
+      }
+    </div>
+  `,
+})
+export class Hexagons {
+  protected readonly size = SIZE;
+  protected readonly hexagons = HEXAGONS.map(({ column, row }) => ({
+    id: `${column}-${row}`,
+    position: getCellPosition(
+      { x: column * 0.75, y: (row + (column % 2) / 2) * 0.866 },
+      SIZE,
+    ),
+  }));
+}
+```
+
+Columns are 0.75 times the `size` apart and rows 0.866 times, and every second column starts half a row lower. Only the visible shape reacts to clicks, not the empty corners around it.
+
+What you put inside is laid out in the square around the polygon, and nothing is cut off at its sides. Use the `border` input and not a CSS `border`, which would draw that square. A polygon's shadow has a sharp edge.
 
 `isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
@@ -186,21 +237,21 @@ Without a `topSize`, the walls are rectangles, and shapes inside them can be rai
 
 The optional inputs:
 
-| Input | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Roof | Prism |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no | no |
-| `direction` | `front-left` (default), `front-right`, and on ramps also `back-left` or `back-right` | no | no | no | no | no | no | yes | yes | no |
-| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | no | yes |
+| Input | Shape | Plane | Polygon | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Roof | Prism |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | yes | no | no | yes | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | yes | no | no | no | yes | yes | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | yes | no | no | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | yes | no | yes | yes | yes | no | no | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | yes | no | no | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, and on ramps also `back-left` or `back-right` | no | no | no | no | no | no | no | yes | yes | no |
+| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | no | no | yes |
 
-`orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
+`orientation` stands a plane or a polygon up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
 ```html
 <div isometric-plane color="#d9d9d9" [size]="{ width: 12, height: 12 }"></div>
@@ -283,7 +334,7 @@ To lift a ball and keep its shadow on the floor:
 
 `elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane that doesn't rotate, or on top of a cylinder or a prism.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
 
 The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sides, not on other elements inside it.
 
