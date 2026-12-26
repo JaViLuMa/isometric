@@ -67,10 +67,8 @@ const SET_BY_COMPONENTS = [
   "--isometric-cylinder-size",
   "--isometric-pyramid-depth",
   "--isometric-ramp-depth",
+  "--isometric-roof-depth",
   "--isometric-prism-side",
-  "--isometric-roof-half-span",
-  "--isometric-roof-slope-angle",
-  "--isometric-roof-slope-length",
 ];
 
 const SET_BY_STYLES = [
@@ -79,6 +77,9 @@ const SET_BY_STYLES = [
   "--isometric-prism-wall-length",
   "--isometric-prism-wall-top-width",
   "--isometric-prism-wall-width",
+  "--isometric-roof-half-span",
+  "--isometric-roof-slope-angle",
+  "--isometric-roof-slope-length",
 ];
 
 const SIDE_CLASSES = [
