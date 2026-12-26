@@ -257,6 +257,8 @@ export class Columns {
 
 Call it in the class like this, or in a `computed()` if the cells are a signal. A call in the template makes a new object on every change detection.
 
+To center a shape that is smaller than its tile, add `(tile - size) / 2 / tile` to `x` and `y`: `0.25` for a size of 2 on a tile of 4. If your levels aren't as high as a tile, use fractions for `z`: a second level on shapes 3 high is `z: 0.75`.
+
 `shape` changes a plane's outline, and its border, edge and shadow follow it. `circle` fills the plane's `size`, so a `width` and `height` that differ make an ellipse. `rounded` gives all four corners the same radius, `1rem` by default. Set the `--isometric-plane-radius` CSS variable to change it:
 
 ```html

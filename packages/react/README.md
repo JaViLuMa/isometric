@@ -257,6 +257,8 @@ export function Columns() {
 
 `x` counts tiles along `left`, `y` counts tiles along `top`, and `z` counts levels up from the floor (0 by default). The second argument is the length of a tile, and a level is as high as a tile is long. Fractions and negative numbers work too. The tile can also be a CSS length such as `"40px"`, but not a percentage.
 
+To center a shape that is smaller than its tile, add `(tile - size) / 2 / tile` to `x` and `y`: `0.25` for a size of 2 on a tile of 4. If your levels aren't as high as a tile, use fractions for `z`: a second level on shapes 3 high is `z: 0.75`.
+
 `shape` changes a plane's outline, and its border, edge and shadow follow it. `circle` fills the plane's `size`, so a `width` and `height` that differ make an ellipse. `rounded` gives all four corners the same radius, `1rem` by default. Set the `--isometric-plane-radius` CSS variable to change it:
 
 ```tsx
