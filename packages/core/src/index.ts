@@ -11,6 +11,7 @@ export { getCellPosition } from "./utils/get-cell-position";
 export { getCorrectValue } from "./utils/get-correct-value";
 export { getBorderVariables } from "./variables/get-border-variables";
 export { getEdgeVariables } from "./variables/get-edge-variables";
+export { getPolygonVariables } from "./variables/get-polygon-variables";
 export { getPositionVariables } from "./variables/get-position-variables";
 export { getPrismVariables } from "./variables/get-prism-variables";
 export { getRotationVariables } from "./variables/get-rotation-variables";
@@ -30,6 +31,7 @@ export type {
 } from "./types/isometric-optionals.types";
 export type { PlaneOrientation } from "./types/plane-orientation.types";
 export type { PlaneShape } from "./types/plane-shape.types";
+export type { Polygon } from "./types/polygon.types";
 export type { Position } from "./types/position.types";
 export type { Prism } from "./types/prism.types";
 export type { PrismSides } from "./types/prism-sides.types";
