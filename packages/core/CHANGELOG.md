@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.9.0
+
+### Minor Changes
+
+- e367654: Add new polygon shape
+
 ## 1.8.0
 
 ### Minor Changes
