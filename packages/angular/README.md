@@ -10,6 +10,7 @@ The library is split into ng-packagr entry points. Every folder under `projects/
 | -------------------- | -------------------------------------- | ----------------------------------------------------------- |
 | `src`                | `isometric-angular`                    | `Isometric`, `getCellPosition` and the option types         |
 | `isometric-plane`    | `isometric-angular/isometric-plane`    | `IsometricPlane`                                            |
+| `isometric-polygon`  | `isometric-angular/isometric-polygon`  | `IsometricPolygon`                                          |
 | `isometric-cube`     | `isometric-angular/isometric-cube`     | `IsometricCube` and the `IsometricCubeSide` directive       |
 | `isometric-grid`     | `isometric-angular/isometric-grid`     | `IsometricGrid`                                             |
 | `isometric-ball`     | `isometric-angular/isometric-ball`     | `IsometricBall`                                             |

@@ -14,9 +14,9 @@ For an app, install the package for your framework. It brings `isometric-core` w
 
 ## What's in each framework package
 
-Both packages have the same ten pieces: a root container that applies the isometric projection, planes that lie flat or stand up as walls and can be rectangles, circles or rounded rectangles, cubes whose six sides you fill with your own content, pyramids, ramps and gable roofs whose five sides work the same way, upright prisms with as many walls as you want that can also close to a point, grids drawn with CSS gradients, balls shaded from a single color, and cylinders shaded the same way that can hold your own content on top.
+Both packages have the same eleven pieces: a root container that applies the isometric projection, planes that lie flat or stand up as walls and can be rectangles, circles or rounded rectangles, flat polygons with as many sides as you want, cubes whose six sides you fill with your own content, pyramids, ramps and gable roofs whose five sides work the same way, upright prisms with as many walls as you want that can also close to a point, grids drawn with CSS gradients, balls shaded from a single color, and cylinders shaded the same way that can hold your own content on top.
 
-Any shape can be positioned (top, left and elevation) and cast a static or animated shadow. Planes, cubes, pyramids, ramps, roofs, prisms and grids can also rotate in a loop. Planes, cubes, pyramids, ramps, roofs and prisms can have a border, and each side of a pyramid, a ramp, a roof or a prism can have its own. Planes can also have an edge, a darker layer underneath that makes them look thick.
+Any shape can be positioned (top, left and elevation) and cast a static or animated shadow. Planes, polygons, cubes, pyramids, ramps, roofs, prisms and grids can also rotate in a loop. Planes, polygons, cubes, pyramids, ramps, roofs and prisms can have a border, and each side of a pyramid, a ramp, a roof or a prism can have its own. Planes and polygons can also have an edge, a darker layer underneath that makes them look thick.
 
 ## Repository layout
 

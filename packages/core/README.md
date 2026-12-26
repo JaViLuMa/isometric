@@ -47,6 +47,7 @@ import "isometric-core/isometric.css";
 | --- | --- |
 | `isometric-core/styles/container.css` | `isometric-container`, `isometric` |
 | `isometric-core/styles/plane.css` | `isometric-plane`, `isometric-plane-wall-left`, `isometric-plane-wall-right`, `isometric-plane-circle`, `isometric-plane-rounded` |
+| `isometric-core/styles/polygon.css` | `isometric-polygon`, `isometric-polygon-face`, `isometric-polygon-line` |
 | `isometric-core/styles/cube.css` | `isometric-cube` and the six side classes |
 | `isometric-core/styles/grid.css` | `isometric-grid` |
 | `isometric-core/styles/ball.css` | `isometric-ball` |
@@ -66,6 +67,7 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 | Function | Variables it sets | Units for numbers |
 | --- | --- | --- |
 | `getSizeVariables(size, element)` | `--isometric-{element}-width`, `--isometric-{element}-height` | rem |
+| `getPolygonVariables(polygon)` | `--isometric-plane-width`, `--isometric-plane-height`, `--isometric-polygon-sides`, `-outline` | rem, none for `sides` |
 | `getPrismVariables(prism)` | `--isometric-prism-sides`, `-size`, `-top-size`, `-depth`, `-outline` | rem, none for `sides` |
 | `getPositionVariables(position)` | `--isometric-position-top`, `-left`, `-elevation` | rem |
 | `getBorderVariables(border, suffix?)` | `--isometric-border-size`, `-style`, `-color` | px |
@@ -76,11 +78,11 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 
 `getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"`, `"pyramid"`, `"ramp"` or `"roof"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
 
-`getPrismVariables` takes `{ sides, size, depth, topSize? }`, and `topSize` is the same as `size` by default. It throws a `RangeError` if `sides` isn't a whole number of 3 or more. `--isometric-prism-outline` is the list of the base's corners that `clip-path` needs.
+`getPrismVariables` takes `{ sides, size, depth, topSize? }`, and `topSize` is the same as `size` by default. It throws a `RangeError` if `sides` isn't a whole number of 3 or more. `--isometric-prism-outline` is the list of the base's corners that `clip-path` needs. `getPolygonVariables` takes `{ sides, size }`, checks `sides` the same way and gives a polygon the same outline.
 
 The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off.
 
-Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"`, ramps with `"-ramp"`, roofs with `"-roof"` and prisms with `"-prism"`. Put the result on a single side instead to give that side its own border.
+Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"`, ramps with `"-ramp"`, roofs with `"-roof"`, prisms with `"-prism"` and polygons with `"-polygon"`. Put the result on a single side instead to give that side its own border.
 
 Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
 
@@ -96,7 +98,7 @@ getCellPosition({ x: 2, y: 1, z: 1 }, "40px");
 // { top: "calc(40px * 1)", left: "calc(40px * 2)", elevation: "calc(40px * 2)" }
 ```
 
-A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth`, `--isometric-roof-depth` and `--isometric-prism-side`.
+A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth`, `--isometric-roof-depth`, `--isometric-polygon-side` and `--isometric-prism-side`.
 
 `--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
 
@@ -107,6 +109,21 @@ A few variables have no helper because the components set them directly: `--isom
 `RAMP_DIRECTION_CLASSES` maps `front-left`, `front-right`, `back-left` and `back-right` to the classes that set which way a ramp faces, for example `"front-left"` to `"isometric-ramp-facing-front-left"`. `ROOF_DIRECTION_CLASSES` does the same for roofs, which only have `front-left` and `front-right`.
 
 `PLANE_SHAPE_CLASSES` maps `circle` and `rounded` to the classes that change a plane's outline, and `rect` to `undefined`. The shape classes only set `border-radius`, which the edge and shadow inherit, so they can be combined with the orientation classes.
+
+`isometric-polygon` turns a plane into a polygon with equal sides. Add it next to `isometric-plane` and take the variables from `getPolygonVariables`. It needs one child with the class `isometric-polygon-face`, which is the part you see. With 3 sides, it looks like this:
+
+```html
+<div
+  class="isometric-plane isometric-polygon"
+  style="--isometric-plane-width: 6rem; --isometric-plane-height: 6rem; --isometric-plane-color: #4c8dff; --isometric-polygon-sides: 3; --isometric-polygon-outline: 6.699% 75.000%, 50.000% 0.000%, 93.301% 75.000%"
+>
+  <div class="isometric-polygon-face"></div>
+</div>
+```
+
+Only the face, the edge and the shadow are cut out with a `clip-path`. On the polygon itself it would flatten everything inside, so raised children would lose their elevation. To give a polygon a border, set the variables from `getBorderVariables(border, "-polygon")` instead of adding `isometric-border`, and put a child with the class `isometric-polygon-line` in the face for every side, numbered from 1 with `--isometric-polygon-side`. The orientation classes, `isometric-edge`, `isometric-shadow` and `isometric-rotation` work like on a plane, but the shadow has a sharp edge.
+
+The polygon itself has `pointer-events: none`, so its empty corners don't catch clicks. Clicks on the face still reach handlers on the polygon.
 
 `isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the angles that `container.css` sets on `isometric`, so if you change one, change the other. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
 
@@ -190,9 +207,9 @@ The `::before` and `::after` of a tapered wall draw its slanted borders. The top
 
 ## Types
 
-The option types are `Border`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation` and `PlaneShape`.
+The option types are `Border`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation`, `PlaneShape` and `Polygon`.
 
-The wrappers build their props from three groups. `IsometricOptionals` has every option (planes), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps, roofs and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane, ramp and roof wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.
+The wrappers build their props from three groups. `IsometricOptionals` has every option (planes and polygons), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps, roofs and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane, ramp and roof wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.
 
 ## Development
 

@@ -55,6 +55,7 @@ export function Scene() {
 | --- | --- | --- |
 | `Isometric` | `isometric-react/isometric` | none |
 | `IsometricPlane` | `isometric-react/isometric-plane` | `size` |
+| `IsometricPolygon` | `isometric-react/isometric-polygon` | `sides`, `size` |
 | `IsometricCube`, `IsometricCube.Side` | `isometric-react/isometric-cube` | `size` and `depth` on the cube, `side` on each side |
 | `IsometricGrid` | `isometric-react/isometric-grid` | `size` |
 | `IsometricBall` | `isometric-react/isometric-ball` | `size` |
@@ -67,6 +68,47 @@ export function Scene() {
 On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }`. The `depth` of a cube, a pyramid, a ramp or a roof is a single value.
 
 `side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
+
+`IsometricPolygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has: a whole number, 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
+
+```tsx
+import { Isometric } from "isometric-react/isometric";
+import { getCellPosition } from "isometric-react/isometric-cell";
+import { IsometricPolygon } from "isometric-react/isometric-polygon";
+
+const SIZE = 4;
+
+const HEXAGONS = [
+  { column: 0, row: 0 },
+  { column: 0, row: 1 },
+  { column: 1, row: 0 },
+  { column: 1, row: 1 },
+];
+
+export function Hexagons() {
+  return (
+    <Isometric style={{ position: "relative", width: 400, height: 400 }}>
+      {HEXAGONS.map(({ column, row }) => (
+        <IsometricPolygon
+          border={{ size: 1, color: "#fff" }}
+          color="#4c8dff"
+          key={`${column}-${row}`}
+          position={getCellPosition(
+            { x: column * 0.75, y: (row + (column % 2) / 2) * 0.866 },
+            SIZE,
+          )}
+          sides={6}
+          size={SIZE}
+        />
+      ))}
+    </Isometric>
+  );
+}
+```
+
+Columns are 0.75 times the `size` apart and rows 0.866 times, and every second column starts half a row lower. Only the visible shape reacts to clicks, not the empty corners around it.
+
+Children are laid out in the square around the polygon, and nothing is cut off at its sides. Use the `border` prop and not a CSS `border`, which would draw that square. A polygon's shadow has a sharp edge.
 
 `IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
@@ -197,21 +239,21 @@ Without a `topSize`, the walls are rectangles, and shapes inside them can be rai
 
 The optional props:
 
-| Prop | Shape | Plane | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Roof | Prism |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | no | no | yes | yes | yes | yes |
-| `border` | `{ size?, style?, color? }` | yes | yes | no | no | no | yes | yes | yes | yes |
-| `edge` | `{ depth?, color? }` | yes | no | no | no | no | no | no | no | no |
-| `color` | CSS color, `#000` by default | yes | no | yes | yes | yes | no | no | no | no |
-| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | no | no | no | no | no | no | no | no |
-| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no | no |
-| `direction` | `front-left` (default), `front-right`, and on ramps also `back-left` or `back-right` | no | no | no | no | no | no | yes | yes | no |
-| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | no | yes |
+| Prop | Shape | Plane | Polygon | Cube | Grid | Ball | Cylinder | Pyramid | Ramp | Roof | Prism |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `position` | `{ top?, left?, elevation? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadow` | `{ distance, spacingX, spacingY }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `shadowAnimation` | `{ from, to, spacingX, spacingY, delay?, duration?, options? }` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `rotation` | `{ from, to, delay?, duration? }` | yes | yes | yes | yes | no | no | yes | yes | yes | yes |
+| `border` | `{ size?, style?, color? }` | yes | yes | yes | no | no | no | yes | yes | yes | yes |
+| `edge` | `{ depth?, color? }` | yes | yes | no | no | no | no | no | no | no | no |
+| `color` | CSS color, `#000` by default | yes | yes | no | yes | yes | yes | no | no | no | no |
+| `orientation` | `floor` (default), `wall-left` or `wall-right` | yes | yes | no | no | no | no | no | no | no | no |
+| `shape` | `rect` (default), `circle` or `rounded` | yes | no | no | no | no | no | no | no | no | no |
+| `direction` | `front-left` (default), `front-right`, and on ramps also `back-left` or `back-right` | no | no | no | no | no | no | no | yes | yes | no |
+| `topSize` | a single value, the same as `size` by default | no | no | no | no | no | no | no | no | no | yes |
 
-`orientation` stands a plane up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
+`orientation` stands a plane or a polygon up as a wall. The wall starts at the plane's `top` and `left` and rises by its `height`. On screen, `wall-left` runs down to the left and `wall-right` runs down to the right, so two walls at the same position make the back corner of a room:
 
 ```tsx
 <IsometricPlane color="#d9d9d9" size={{ width: 12, height: 12 }} />
@@ -287,7 +329,7 @@ To lift a ball and keep its shadow on the floor:
 
 `elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane that doesn't rotate, or on top of a cylinder or a prism.
+A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
 
 The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes, pyramids, ramps, roofs and prisms are drawn 20% darker than the color you give.
 
@@ -308,7 +350,7 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, cubes, grids, balls, cylinders, pyramids, ramps, roofs, prisms and the sides of pyramids, ramps, roofs and prisms, your `style` is merged with the CSS variables the component sets.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, polygons, cubes, grids, balls, cylinders, pyramids, ramps, roofs, prisms and the sides of pyramids, ramps, roofs and prisms, your `style` is merged with the CSS variables the component sets.
 
 ## Development
 
