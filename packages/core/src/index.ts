@@ -7,6 +7,7 @@ export { RAMP_DIRECTION_CLASSES } from "./constants/ramp-direction-classes";
 export { RAMP_SIDE_CLASSES } from "./constants/ramp-side-classes";
 export { ROOF_DIRECTION_CLASSES } from "./constants/roof-direction-classes";
 export { ROOF_SIDE_CLASSES } from "./constants/roof-side-classes";
+export { getCellPosition } from "./utils/get-cell-position";
 export { getCorrectValue } from "./utils/get-correct-value";
 export { getBorderVariables } from "./variables/get-border-variables";
 export { getEdgeVariables } from "./variables/get-edge-variables";
@@ -17,6 +18,7 @@ export { getShadowAnimationVariables } from "./variables/get-shadow-animation-va
 export { getShadowVariables } from "./variables/get-shadow-variables";
 export { getSizeVariables } from "./variables/get-size-variables";
 export type { Border } from "./types/border.types";
+export type { Cell } from "./types/cell.types";
 export type { CSSVariables } from "./types/common.types";
 export type { CubeSides } from "./types/cube-sides.types";
 export type { Edge } from "./types/edge.types";

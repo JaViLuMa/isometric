@@ -212,6 +212,53 @@ Shapes inside a wall are placed on its surface, and their `elevation` moves them
 
 `elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
 
+When shapes stand on a grid, `getCellPosition` works out each `position` for you:
+
+```ts
+import { Component } from "@angular/core";
+import { getCellPosition, Isometric } from "isometric-angular";
+import { IsometricCylinder } from "isometric-angular/isometric-cylinder";
+
+const TILE = 4;
+
+const CELLS = [
+  { id: "left", x: 0, y: 1 },
+  { id: "right", x: 1, y: 0 },
+  { id: "right-upper", x: 1, y: 0, z: 1 },
+];
+
+@Component({
+  selector: "app-columns",
+  imports: [Isometric, IsometricCylinder],
+  template: `
+    <div isometric-root style="position: relative; width: 400px; height: 400px">
+      @for (column of columns; track column.id) {
+        <div
+          isometric-cylinder
+          color="#e4572e"
+          [depth]="tile"
+          [position]="column.position"
+          [size]="tile"
+        ></div>
+      }
+    </div>
+  `,
+})
+export class Columns {
+  protected readonly tile = TILE;
+  protected readonly columns = CELLS.map(({ id, ...cell }) => ({
+    id,
+    position: getCellPosition(cell, TILE),
+  }));
+}
+```
+
+`x` counts tiles along `left`, `y` counts tiles along `top`, and `z` counts levels up from the floor (0 by default). The second argument is the length of a tile, and a level is as high as a tile is long. Fractions and negative numbers work too. The tile can also be a CSS length such as `"40px"`, but not a percentage.
+
+Call it in the class like this, or in a `computed()` if the cells are a signal. A call in the template makes a new object on every change detection.
+
+To center a shape that is smaller than its tile, add `(tile - size) / 2 / tile` to `x` and `y`: `0.25` for a size of 2 on a tile of 4. If your levels aren't as high as a tile, use fractions for `z`: a second level on shapes 3 high is `z: 0.75`.
+
 `shape` changes a plane's outline, and its border, edge and shadow follow it. `circle` fills the plane's `size`, so a `width` and `height` that differ make an ellipse. `rounded` gives all four corners the same radius, `1rem` by default. Set the `--isometric-plane-radius` CSS variable to change it:
 
 ```html
@@ -253,7 +300,7 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `Cell`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
 
 ## Source
 

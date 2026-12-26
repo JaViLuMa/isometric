@@ -73,6 +73,10 @@
       "import": "./dist/isometric-roof.js",
       "types": "./dist/isometric-roof.d.ts"
     },
+    "./isometric-cell": {
+      "import": "./dist/isometric-cell.js",
+      "types": "./dist/isometric-cell.d.ts"
+    },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
   },
