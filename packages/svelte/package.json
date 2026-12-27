@@ -18,8 +18,9 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@sveltejs/package": "2.5.8",
-    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@sveltejs/kit": "^3.2.0",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tsconfig/strictest": "^2.0.8",
     "@types/node": "^25.9.13",
     "eslint": "^10.3.0",
@@ -31,18 +32,18 @@
     "publint": "^0.3.25",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "typescript-eslint": "8.59.2",
-    "vite": "^7.3.0"
+    "vite": "^8.3.8"
   },
   "exports": {
     "./isometric": {
-      "types": "./dist/isometric/index.d.ts",
-      "svelte": "./dist/isometric/index.js"
+      "types": "./dist/types/isometric/index.d.ts",
+      "svelte": "./dist/src/isometric/index.js"
     },
     "./isometric-cube": {
-      "types": "./dist/isometric-cube/index.d.ts",
-      "svelte": "./dist/isometric-cube/index.js"
+      "types": "./dist/types/isometric-cube/index.d.ts",
+      "svelte": "./dist/src/isometric-cube/index.js"
     },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
@@ -66,10 +67,11 @@
     "access": "public"
   },
   "scripts": {
-    "build": "svelte-package && node scripts/copy-styles.ts && publint --strict",
-    "play": "vite",
+    "build": "svelte-kit sync && svelte-package && node scripts/copy-styles.ts && publint --strict",
+    "dev": "vite dev",
     "lint": "eslint .",
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "prepare": "svelte-kit sync",
     "prepublishOnly": "pnpm run build"
   },
   "type": "module"
