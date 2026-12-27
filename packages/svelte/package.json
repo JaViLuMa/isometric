@@ -65,7 +65,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "svelte-package && node scripts/copy-styles.js && publint --strict",
+    "build": "svelte-package && node scripts/copy-styles.ts && publint --strict",
     "play": "vite",
     "lint": "eslint .",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json",
