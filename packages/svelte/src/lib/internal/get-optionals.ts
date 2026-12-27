@@ -5,7 +5,7 @@ import {
   getShadowVariables,
 } from "isometric-core";
 import type { CSSVariables } from "isometric-core";
-import type { Optionals } from "../types/optionals.types";
+import type { Optionals } from "../types/optionals.types.ts";
 
 export function getOptionals(optionals: Optionals) {
   const position = getPositionVariables(optionals.position);
