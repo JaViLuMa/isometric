@@ -1,0 +1,75 @@
+{
+  "name": "isometric-svelte",
+  "version": "0.0.0",
+  "author": "Matej Ružić da Silva Pereira <matej.ruzic011@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaViLuMa/isometric.git",
+    "directory": "packages/svelte"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "svelte": "^5.40.0"
+  },
+  "dependencies": {
+    "isometric-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/package": "2.5.8",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@tsconfig/strictest": "^2.0.8",
+    "eslint": "^10.3.0",
+    "eslint-plugin-sonarjs": "^4.2.2",
+    "eslint-plugin-svelte": "^3.24.1",
+    "eslint-plugin-unicorn": "^79.0.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-svelte": "^4.2.0",
+    "publint": "^0.3.25",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.59.2",
+    "vite": "^7.3.0"
+  },
+  "exports": {
+    "./isometric": {
+      "types": "./dist/isometric/index.d.ts",
+      "svelte": "./dist/isometric/index.js"
+    },
+    "./isometric-cube": {
+      "types": "./dist/isometric-cube/index.d.ts",
+      "svelte": "./dist/isometric-cube/index.js"
+    },
+    "./isometric.css": "./dist/isometric.css",
+    "./package.json": "./package.json"
+  },
+  "description": "Isometric styling library made in Svelte with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/JaViLuMa/isometric/tree/main/packages/svelte#readme",
+  "bugs": {
+    "url": "https://github.com/JaViLuMa/isometric/issues"
+  },
+  "keywords": [
+    "isometric",
+    "svelte",
+    "components"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "svelte-package && node scripts/copy-styles.js && publint --strict",
+    "play": "vite",
+    "lint": "eslint .",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "prepublishOnly": "pnpm run build"
+  },
+  "type": "module"
+}
