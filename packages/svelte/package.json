@@ -41,9 +41,33 @@
       "types": "./dist/types/isometric/index.d.ts",
       "svelte": "./dist/src/isometric/index.js"
     },
+    "./isometric-plane": {
+      "types": "./dist/types/isometric-plane/index.d.ts",
+      "svelte": "./dist/src/isometric-plane/index.js"
+    },
+    "./isometric-polygon": {
+      "types": "./dist/types/isometric-polygon/index.d.ts",
+      "svelte": "./dist/src/isometric-polygon/index.js"
+    },
     "./isometric-cube": {
       "types": "./dist/types/isometric-cube/index.d.ts",
       "svelte": "./dist/src/isometric-cube/index.js"
+    },
+    "./isometric-grid": {
+      "types": "./dist/types/isometric-grid/index.d.ts",
+      "svelte": "./dist/src/isometric-grid/index.js"
+    },
+    "./isometric-ball": {
+      "types": "./dist/types/isometric-ball/index.d.ts",
+      "svelte": "./dist/src/isometric-ball/index.js"
+    },
+    "./isometric-cylinder": {
+      "types": "./dist/types/isometric-cylinder/index.d.ts",
+      "svelte": "./dist/src/isometric-cylinder/index.js"
+    },
+    "./isometric-cell": {
+      "types": "./dist/types/isometric-cell/index.d.ts",
+      "default": "./dist/src/isometric-cell/index.js"
     },
     "./isometric.css": "./dist/isometric.css",
     "./package.json": "./package.json"
