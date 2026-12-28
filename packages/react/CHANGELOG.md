@@ -1,5 +1,17 @@
 # isometric-react
 
+## 2.10.0
+
+### Minor Changes
+
+- 2044c03: Fix a bug where sides wouldn't get rendered if children were omitted
+
+### Patch Changes
+
+- f3a3d0e: "Prettify" README files
+- Updated dependencies [f3a3d0e]
+  - isometric-core@1.9.2
+
 ## 2.9.1
 
 ### Patch Changes

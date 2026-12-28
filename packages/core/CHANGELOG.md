@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.9.2
+
+### Patch Changes
+
+- f3a3d0e: "Prettify" README files
+
 ## 1.9.1
 
 ### Patch Changes
