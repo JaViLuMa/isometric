@@ -6,7 +6,7 @@ Documentation: https://isometric-docs.vercel.app
 
 Apps normally don't install it directly, since every framework package depends on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
 
-If you do need it directly: `pnpm add isometric-core`.
+To install it directly, run `pnpm add isometric-core`.
 
 ## How it works
 
@@ -58,8 +58,6 @@ import "isometric-core/isometric.css";
 | `isometric-core/styles/prism.css` | `isometric-prism`, `isometric-prism-tapered`, `isometric-prism-wall`, `isometric-prism-top`, `isometric-prism-bottom`, `isometric-prism-line` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
 
-The React and Svelte packages ship a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
-
 A scene is an `isometric-container` element with an `isometric` element inside it, and the shapes go inside that. The `isometric` element is centered with absolute positioning, so give the container a size and `position: relative`.
 
 ## Variable helpers
@@ -76,7 +74,7 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 | `getShadowAnimationVariables(shadowAnimation)` | the shadow variables plus `--isometric-shadow-animation-*` | rem for distances, s for timing |
 | `getRotationVariables(rotation)` | `--isometric-rotation-from`, `-to`, `-delay`, `-duration` | deg for angles, s for timing |
 
-`getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"`, `"pyramid"`, `"ramp"` or `"roof"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts rather than lengths, so the grid components set those variables themselves.
+`getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"`, `"pyramid"`, `"ramp"` or `"roof"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts, which have no unit, so set those two variables yourself.
 
 `getPrismVariables` takes `{ sides, size, depth, topSize? }`, and `topSize` is the same as `size` by default. It throws a `RangeError` if `sides` isn't a whole number of 3 or more. `--isometric-prism-outline` is the list of the base's corners that `clip-path` needs. `getPolygonVariables` takes `{ sides, size }`, checks `sides` the same way and gives a polygon the same outline.
 
@@ -98,9 +96,9 @@ getCellPosition({ x: 2, y: 1, z: 1 }, "40px");
 // { top: "calc(40px * 1)", left: "calc(40px * 2)", elevation: "calc(40px * 2)" }
 ```
 
-A few variables have no helper because the components set them directly: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth`, `--isometric-roof-depth`, `--isometric-polygon-side` and `--isometric-prism-side`.
+These variables have no helper, so set them yourself: `--isometric-cube-depth`, `--isometric-plane-color`, `--isometric-grid-size`, `--isometric-grid-color`, `--isometric-grid-lineweight`, `--isometric-grid-width`, `--isometric-grid-height`, `--isometric-ball-size`, `--isometric-ball-color`, `--isometric-cylinder-size`, `--isometric-cylinder-depth`, `--isometric-cylinder-color`, `--isometric-pyramid-depth`, `--isometric-ramp-depth`, `--isometric-roof-depth`, `--isometric-polygon-side` and `--isometric-prism-side`.
 
-`--isometric-plane-radius` isn't set by a helper or a component. It's the corner radius of rounded planes, `1rem` by default, and it's there for users to override.
+`--isometric-plane-radius` is the corner radius of rounded planes. You only need to set it if you want something other than the default `1rem`.
 
 `CUBE_SIDE_CLASSES` maps each side name (`top`, `front-left`, `front-right`, `bottom`, `back-left`, `back-right`) to its class, for example `"front-left"` to `"isometric-cube-front-left"`. `PYRAMID_SIDE_CLASSES`, `RAMP_SIDE_CLASSES` and `ROOF_SIDE_CLASSES` do the same for pyramids, ramps and roofs, which have every side except `top`. `PRISM_SIDE_CLASSES` has the keys `wall`, `top` and `bottom`: every wall of a prism has the same class, and `--isometric-prism-side` is its number, starting at 1.
 
@@ -121,11 +119,11 @@ A few variables have no helper because the components set them directly: `--isom
 </div>
 ```
 
-Only the face, the edge and the shadow are cut out with a `clip-path`. On the polygon itself it would flatten everything inside, so raised children would lose their elevation. To give a polygon a border, set the variables from `getBorderVariables(border, "-polygon")` instead of adding `isometric-border`, and put a child with the class `isometric-polygon-line` in the face for every side, numbered from 1 with `--isometric-polygon-side`. The orientation classes, `isometric-edge`, `isometric-shadow` and `isometric-rotation` work like on a plane, but the shadow has a sharp edge.
+Only the face, the edge and the shadow are cut out with a `clip-path`, so raised children of the polygon keep their elevation. To give a polygon a border, set the variables from `getBorderVariables(border, "-polygon")` instead of adding `isometric-border`, and put a child with the class `isometric-polygon-line` in the face for every side, numbered from 1 with `--isometric-polygon-side`. The orientation classes, `isometric-edge`, `isometric-shadow` and `isometric-rotation` work like on a plane, but the shadow has a sharp edge.
 
 The polygon itself has `pointer-events: none`, so its empty corners don't catch clicks. Clicks on the face still reach handlers on the polygon.
 
-`isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the angles that `container.css` sets on `isometric`, so if you change one, change the other. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
+`isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the angles that `container.css` sets on `isometric`, so if you override those angles, override its `transform` too. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
 
 `isometric-cylinder` lies on the floor and holds the cylinder's position and shadow. It needs one child with the class `isometric-cylinder-cap`, which is the top cap. Anything inside that child sits on top of the cylinder:
 
@@ -138,7 +136,7 @@ The polygon itself has `pointer-events: none`, so its empty corners don't catch 
 </div>
 ```
 
-`--isometric-cylinder-size` is the diameter and `--isometric-cylinder-depth` is the height. Give both a length, because percentages don't work there. The `::before` of `isometric-cylinder` is the bottom cap, and the `::before` of `isometric-cylinder-cap` is the wall: a flat rectangle through the middle that faces the viewer, with a gradient that makes it look round. Both undo the Z angle that `container.css` sets on `isometric`, so if you change one, change the other. The wall has to come after both caps in the document, or browsers can show a thin line across the top cap.
+`--isometric-cylinder-size` is the diameter and `--isometric-cylinder-depth` is the height. Give both a length, because percentages don't work there. The `::before` of `isometric-cylinder` is the bottom cap, and the `::before` of `isometric-cylinder-cap` is the wall: a flat rectangle through the middle that faces the viewer, with a gradient that makes it look round. Both undo the Z angle that `container.css` sets on `isometric`, so if you override that angle, override their `transform` too.
 
 Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a cylinder. The border would be drawn around the bottom cap, the edge needs the same `::before`, and rotation would turn the wall away from the viewer.
 
@@ -154,7 +152,7 @@ Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a cyli
 </div>
 ```
 
-`--isometric-pyramid-width` and `--isometric-pyramid-height` are the base, and `--isometric-pyramid-depth` is how high the tip is. Give all three a length, because percentages don't work there. Every slope stands on its bottom edge and leans in to the tip: `hypot()` gives its length and `atan2()` its angle. A `clip-path` cuts it into a triangle, which also makes everything inside it flat, so raised children lose their elevation.
+`--isometric-pyramid-width` and `--isometric-pyramid-height` are the base, and `--isometric-pyramid-depth` is how high the tip is. Give all three a length, because percentages don't work there. Every slope stands on its bottom edge and leans in to the tip. A `clip-path` cuts it into a triangle, which also makes everything inside it flat, so raised children lose their elevation.
 
 A CSS border can't follow the slanted edges, so the `::before` and `::after` of each slope draw them as two lines from the tip to the bottom corners. They read the same border variables as the side, so every border style works.
 
@@ -184,7 +182,7 @@ A CSS border can't follow the slanted edges, so the `::before` and `::after` of 
 </div>
 ```
 
-`--isometric-roof-width` and `--isometric-roof-height` are the base, and `--isometric-roof-depth` is the height of the ridge. Give all three a length. The direction class sets `--isometric-roof-half-span`, the distance from the ridge to the bottom edge of a slope seen from above, and the length and the angle of the slopes follow from that. It leans the side it names and the opposite one in to the ridge, and cuts the other two into triangles, the gables. It only reaches direct children of the roof. Only the gables have a `clip-path`, so raised children on a slope keep their elevation. The `::before` and `::after` of each gable draw its slanted borders.
+`--isometric-roof-width` and `--isometric-roof-height` are the base, and `--isometric-roof-depth` is the height of the ridge. Give all three a length. The direction class leans the side it names and the opposite one in to the ridge, and cuts the other two into triangles, the gables. It only reaches direct children of the roof. Only the gables have a `clip-path`, so raised children on a slope keep their elevation. The `::before` and `::after` of each gable draw its slanted borders.
 
 `isometric-prism` lies on the floor and holds the prism's position, shadow and rotation. Take its variables from `getPrismVariables`, because the outline has to match the number of sides. With 3 sides, they look like this:
 
@@ -210,16 +208,3 @@ The `::before` and `::after` of a tapered wall draw its slanted borders. The top
 The option types are `Border`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation`, `PlaneShape` and `Polygon`.
 
 The wrappers build their props from three groups. `IsometricOptionals` has every option (planes and polygons), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps, roofs and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane, ramp and roof wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.
-
-## Development
-
-Run these in `packages/core`:
-
-| Command | What it does |
-| --- | --- |
-| `pnpm build` | Builds `dist` with tsdown and compiles the stylesheets into `dist/isometric.css` |
-| `pnpm dev` | The same build in watch mode |
-| `pnpm test` | Runs the tests with Vitest |
-| `pnpm typecheck` | Runs `tsc --noEmit` |
-
-Each helper has its own unit tests. `tests/styles.test.ts` also checks that the CSS and the helpers agree: every variable a stylesheet reads has to be set by a helper or a component, or be listed in the test as set by users and have a default in the CSS, and every variable a helper sets has to be read by a stylesheet. Renaming a variable on one side fails that test until the other side matches. Two more tests there check that the ball and the cylinder's wall undo the angles that `container.css` sets.
