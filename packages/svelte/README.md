@@ -67,7 +67,7 @@ On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }` or a 
 
 Percentages don't work for the `size`, `depth` or `topSize` of a ball, cylinder, pyramid, ramp, roof or prism, or for the `size` of a plane or polygon that stands up as a wall. Use lengths there.
 
-`side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `class` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need. An `{#if}` inside a side counts as children even while it shows nothing, so to hide a side, put the `{#if}` around it.
+`side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `class` or `style`. Children are optional, so a side can be just a color. Leave out the sides you don't need. An `{#if}` inside a side only hides its content, so to hide the whole side, put the `{#if}` around it.
 
 `IsometricPolygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has, a whole number of 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
 
@@ -124,7 +124,7 @@ Children are laid out in the square around the polygon, and nothing is cut off a
 </IsometricCylinder>
 ```
 
-`IsometricPyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Its sides have the same names as a cube's, without `top`, and they have no background of their own either. Unlike a cube's sides, they also render without children. This pyramid is the roof of a house:
+`IsometricPyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Its sides have the same names as a cube's, without `top`, and they have no background of their own either. This pyramid is the roof of a house:
 
 ```svelte
 <IsometricCube depth={4} position={{ top: 4, left: 4 }} size={6}>
