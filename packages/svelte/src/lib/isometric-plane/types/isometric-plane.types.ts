@@ -2,7 +2,7 @@ import type {
   IsometricOptionals,
   PlaneOrientation,
   PlaneShape,
-  SizeAsObject,
+  SizeProps,
 } from "isometric-core";
 import type {
   ElementTag,
@@ -10,7 +10,7 @@ import type {
 } from "../../types/polymorphic.types.ts";
 
 export interface IsometricPlaneBaseProps extends IsometricOptionals {
-  size: SizeAsObject;
+  size: SizeProps;
   color?: string;
   orientation?: PlaneOrientation;
   shape?: PlaneShape;
