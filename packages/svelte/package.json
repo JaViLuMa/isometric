@@ -69,7 +69,7 @@
       "types": "./dist/types/isometric-cell/index.d.ts",
       "default": "./dist/src/isometric-cell/index.js"
     },
-    "./isometric.css": "./dist/isometric.css",
+    "./isometric.css": "./dist/src/isometric.css",
     "./package.json": "./package.json"
   },
   "description": "Isometric styling library made in Svelte with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
@@ -91,7 +91,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "svelte-kit sync && svelte-package && node scripts/copy-styles.ts && publint --strict",
+    "build": "svelte-kit sync && node scripts/copy-styles.ts && svelte-package && publint --strict",
     "dev": "vite dev",
     "lint": "eslint .",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
