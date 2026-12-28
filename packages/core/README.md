@@ -1,10 +1,10 @@
 # isometric-core
 
-The framework-free part of `isometric-react` and `isometric-angular`: the stylesheets, the TypeScript types for every option, and small functions that turn those options into CSS custom properties.
+The framework-free part of `isometric-react`, `isometric-angular` and `isometric-svelte`: the stylesheets, the TypeScript types for every option, and small functions that turn those options into CSS custom properties.
 
 Documentation: https://isometric-docs.vercel.app
 
-Apps normally don't install it directly, since both framework packages depend on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
+Apps normally don't install it directly, since every framework package depends on it. Use it when you're writing a wrapper for another framework or want to set the classes and variables by hand.
 
 If you do need it directly: `pnpm add isometric-core`.
 
@@ -58,7 +58,7 @@ import "isometric-core/isometric.css";
 | `isometric-core/styles/prism.css` | `isometric-prism`, `isometric-prism-tapered`, `isometric-prism-wall`, `isometric-prism-top`, `isometric-prism-bottom`, `isometric-prism-line` |
 | `isometric-core/styles/utilities.css` | `isometric-border`, `isometric-edge`, `isometric-position`, `isometric-rotation`, `isometric-shadow`, `isometric-shadow-animation` |
 
-The React package ships a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
+The React and Svelte packages ship a copy of `isometric.css`. The Angular components `@import` the separate files from their own stylesheets.
 
 A scene is an `isometric-container` element with an `isometric` element inside it, and the shapes go inside that. The `isometric` element is centered with absolute positioning, so give the container a size and `position: relative`.
 

@@ -1,0 +1,118 @@
+{
+  "name": "isometric-svelte",
+  "version": "0.0.0",
+  "author": "Matej Ružić da Silva Pereira <matej.ruzic011@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaViLuMa/isometric.git",
+    "directory": "packages/svelte"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "svelte": "^5.40.0"
+  },
+  "dependencies": {
+    "isometric-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/kit": "^3.2.0",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tsconfig/strictest": "^2.0.8",
+    "@types/node": "^25.9.13",
+    "eslint": "^10.3.0",
+    "eslint-plugin-sonarjs": "^4.2.2",
+    "eslint-plugin-svelte": "^3.24.1",
+    "eslint-plugin-unicorn": "^79.0.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-svelte": "^4.2.0",
+    "publint": "^0.3.25",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.59.2",
+    "vite": "^8.3.8"
+  },
+  "exports": {
+    "./isometric": {
+      "types": "./dist/types/isometric/index.d.ts",
+      "svelte": "./dist/src/isometric/index.js"
+    },
+    "./isometric-plane": {
+      "types": "./dist/types/isometric-plane/index.d.ts",
+      "svelte": "./dist/src/isometric-plane/index.js"
+    },
+    "./isometric-polygon": {
+      "types": "./dist/types/isometric-polygon/index.d.ts",
+      "svelte": "./dist/src/isometric-polygon/index.js"
+    },
+    "./isometric-cube": {
+      "types": "./dist/types/isometric-cube/index.d.ts",
+      "svelte": "./dist/src/isometric-cube/index.js"
+    },
+    "./isometric-grid": {
+      "types": "./dist/types/isometric-grid/index.d.ts",
+      "svelte": "./dist/src/isometric-grid/index.js"
+    },
+    "./isometric-ball": {
+      "types": "./dist/types/isometric-ball/index.d.ts",
+      "svelte": "./dist/src/isometric-ball/index.js"
+    },
+    "./isometric-cylinder": {
+      "types": "./dist/types/isometric-cylinder/index.d.ts",
+      "svelte": "./dist/src/isometric-cylinder/index.js"
+    },
+    "./isometric-cell": {
+      "types": "./dist/types/isometric-cell/index.d.ts",
+      "default": "./dist/src/isometric-cell/index.js"
+    },
+    "./isometric-pyramid": {
+      "types": "./dist/types/isometric-pyramid/index.d.ts",
+      "svelte": "./dist/src/isometric-pyramid/index.js"
+    },
+    "./isometric-ramp": {
+      "types": "./dist/types/isometric-ramp/index.d.ts",
+      "svelte": "./dist/src/isometric-ramp/index.js"
+    },
+    "./isometric-roof": {
+      "types": "./dist/types/isometric-roof/index.d.ts",
+      "svelte": "./dist/src/isometric-roof/index.js"
+    },
+    "./isometric-prism": {
+      "types": "./dist/types/isometric-prism/index.d.ts",
+      "svelte": "./dist/src/isometric-prism/index.js"
+    },
+    "./isometric.css": "./dist/src/isometric.css",
+    "./package.json": "./package.json"
+  },
+  "description": "Isometric styling library made in Svelte with as much flexibility over customization as possible. Rewrite of https://morgancaron.github.io/IsometricSass/ .",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/JaViLuMa/isometric/tree/main/packages/svelte#readme",
+  "bugs": {
+    "url": "https://github.com/JaViLuMa/isometric/issues"
+  },
+  "keywords": [
+    "isometric",
+    "svelte",
+    "components"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "svelte-kit sync && node scripts/copy-styles.ts && svelte-package && publint --strict",
+    "dev": "vite dev",
+    "lint": "eslint .",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "prepare": "svelte-kit sync",
+    "prepublishOnly": "pnpm run build"
+  },
+  "type": "module"
+}
