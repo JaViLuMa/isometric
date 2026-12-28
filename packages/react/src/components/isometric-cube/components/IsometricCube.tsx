@@ -92,10 +92,6 @@ const IsometricCubeSideImplementation = (
 ) => {
   const { as, className, children, side, ...rest } = props;
 
-  if (children === undefined || children === null || children === false) {
-    return null;
-  }
-
   const Component = as ?? "div";
 
   return (

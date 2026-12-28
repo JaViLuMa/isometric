@@ -16,13 +16,11 @@
   }: PolymorphicProps<ElementTag, IsometricCubeSideBaseProps> = $props();
 </script>
 
-{#if children}
-  <svelte:element
-    this={as}
-    bind:this={ref}
-    {...rest}
-    class={[CUBE_SIDE_CLASSES[side], className]}
-  >
-    {@render children()}
-  </svelte:element>
-{/if}
+<svelte:element
+  this={as}
+  bind:this={ref}
+  {...rest}
+  class={[CUBE_SIDE_CLASSES[side], className]}
+>
+  {@render children?.()}
+</svelte:element>
