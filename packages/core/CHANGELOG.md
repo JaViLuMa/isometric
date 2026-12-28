@@ -1,5 +1,11 @@
 # isometric-core
 
+## 1.9.1
+
+### Patch Changes
+
+- a504888: Implement Svelte version of the isometric components and update README file in core
+
 ## 1.9.0
 
 ### Minor Changes
