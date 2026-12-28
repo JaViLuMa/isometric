@@ -38,5 +38,3 @@ Run these in `packages/angular` after `pnpm install` at the repo root:
 | `pnpm lint`  | Runs ESLint on the library source                             |
 
 The library imports `isometric-core` from its `dist` folder, so build core first with `pnpm --filter isometric-core build`, or run `pnpm build` at the repo root to build everything in order.
-
-Code here is formatted with Prettier (see `.prettierrc.json`). The Biome config at the repo root skips this folder.

@@ -49,9 +49,13 @@ pnpm --filter isometric-react play
 pnpm --filter isometric-svelte dev
 ```
 
-Each package README lists its scripts: [core](packages/core/README.md), [react](packages/react/README.md), [angular](packages/angular/README.md) and [svelte](packages/svelte/README.md).
+The other scripts are in each package's `package.json`, and the Angular workspace has [its own README](packages/angular/README.md).
+
+The React playground imports the components from `dist`, so keep `pnpm --filter isometric-react dev` running while you use it. The Svelte playground imports them from `src/lib`, so your changes show up right away.
 
 `core` and `react` are linted and formatted with Biome. The root `biome.json` skips `packages/angular` and `packages/svelte`, which have their own ESLint and Prettier setups.
+
+Releases use [Changesets](https://github.com/changesets/changesets) and run from the repo root. Add a changeset with `pnpm changeset`, apply the version bumps with `pnpm changeset version`, then `pnpm release` builds every package and publishes to npm.
 
 ## License
 

@@ -14,7 +14,7 @@ npm install isometric-angular
 
 ## Usage
 
-The components are standalone and use attribute selectors, so you add them to your own elements. Their styles come with the components, and there is no stylesheet to import.
+The components are standalone and use attribute selectors, so you add them to your own elements. Their styles come with them, so there is no stylesheet to import.
 
 ```ts
 import { Component } from "@angular/core";
@@ -75,9 +75,11 @@ The root component also loads the shared utility styles (position, shadow, rotat
 
 `isometricCubeSide` is a directive that turns an element inside a cube into one of its sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. Sides have no background of their own, so style them yourself, and leave out the ones you don't need.
 
-On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`.
+On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }` or a single value for both, so `[size]="3"` is the same as `[size]="{ width: 3, height: 3 }"`. A shape's `depth` is always a single value.
 
-`isometric-polygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has: a whole number, 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
+Percentages don't work for the `size`, `depth` or `topSize` of a ball, cylinder, pyramid, ramp, roof or prism, or for the `size` of a plane or polygon that stands up as a wall. Use lengths there.
+
+`isometric-polygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has, a whole number of 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
 
 ```ts
 import { Component } from "@angular/core";
@@ -125,13 +127,13 @@ export class Hexagons {
 
 Columns are 0.75 times the `size` apart and rows 0.866 times, and every second column starts half a row lower. Only the visible shape reacts to clicks, not the empty corners around it.
 
-What you put inside is laid out in the square around the polygon, and nothing is cut off at its sides. Use the `border` input and not a CSS `border`, which would draw that square. A polygon's shadow has a sharp edge.
+What you put inside is laid out in the square around the polygon, and nothing is cut off at its sides. For an outline, use the `border` input, because a CSS `border` would draw that square. A polygon's shadow has a sharp edge.
 
 `isometric-grid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier` (`{ width, height }`) is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
-`isometric-ball` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
+`isometric-ball` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`.
 
-`isometric-cylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. Use lengths for both, not percentages. What you put inside it goes on the top cap, positioned from the top left corner of the square around it:
+`isometric-cylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. What you put inside it goes on the top cap, positioned from the top left corner of the square around it:
 
 ```html
 <div isometric-cylinder color="#e4572e" [depth]="5" [position]="{ top: 4, left: 4 }" [size]="4">
@@ -139,7 +141,7 @@ What you put inside is laid out in the square around the polygon, and nothing is
 </div>
 ```
 
-`isometric-pyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Use lengths for both, not percentages. `isometricPyramidSide` turns an element inside it into one of its sides. The names are the same as a cube's, without `top`, and the sides have no background of their own either. This pyramid is the roof of a house:
+`isometric-pyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. `isometricPyramidSide` turns an element inside it into one of its sides. The names are the same as a cube's, without `top`, and the sides have no background of their own either. This pyramid is the roof of a house:
 
 ```html
 <div isometric-cube [depth]="4" [position]="{ top: 4, left: 4 }" [size]="6">
@@ -154,7 +156,7 @@ What you put inside is laid out in the square around the polygon, and nothing is
 
 A pyramid's slopes are triangles, and whatever you put outside the triangle is cut off. Content starts in the top left corner, which is outside it, so move it down with `display: grid` and `place-items: end center`. Shapes inside a slope are drawn flat on it, so their `elevation` does nothing. When a pyramid's `depth` is less than about 0.4 times its size, you can see its back sides too, so add them.
 
-`isometric-ramp` draws a ramp that rests on the floor. `size` is its base and `depth` is the height of its tall end. Use lengths for both, not percentages. `direction` is the way the slope faces, so it points at the low end. `isometricRampSide` turns an element inside the ramp into one of its sides. This ramp leads up to a cube:
+`isometric-ramp` draws a ramp that rests on the floor. `size` is its base and `depth` is the height of its tall end. `direction` is the way the slope faces, so it points at the low end. `isometricRampSide` turns an element inside the ramp into one of its sides. This ramp leads up to a cube:
 
 ```html
 <div isometric-cube [depth]="3" [position]="{ top: 2, left: 4 }" [size]="{ width: 5, height: 4 }">
@@ -171,7 +173,7 @@ A ramp has the same sides as a pyramid. Their names don't change with the direct
 
 The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
 
-`isometric-roof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. `size` is its base and `depth` is the height of the ridge. Use lengths for both, not percentages. `isometricRoofSide` turns an element inside the roof into one of its sides. This roof is on a house:
+`isometric-roof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. `size` is its base and `depth` is the height of the ridge. `isometricRoofSide` turns an element inside the roof into one of its sides. This roof is on a house:
 
 ```html
 <div isometric-cube [depth]="4" [position]="{ top: 4, left: 4 }" [size]="{ width: 7, height: 6 }">
@@ -196,7 +198,7 @@ A roof has the same sides as a ramp. `direction` is the way a slope faces, `fron
 
 The gables have the same limits as a pyramid's slopes. The slopes are rectangles like a ramp's, so nothing is cut off there, and cubes and planes can stand on them. When `depth` is less than about 0.4 times the base, measured across the ridge, you can see the back slope too, so add it.
 
-A roof on the floor is a tent. To see inside, leave out the gable in front and add the bottom and the back sides:
+Placed on the floor, a roof makes a tent. To see inside it, leave out the gable in front and add the bottom and the back sides:
 
 ```html
 <div isometric-roof [depth]="4.5" [position]="{ top: 4, left: 4 }" [size]="{ width: 7, height: 6 }">
@@ -207,7 +209,7 @@ A roof on the floor is a tent. To see inside, leave out the gable in front and a
 </div>
 ```
 
-`isometric-prism` draws an upright prism that rests on the floor. `sides` is how many walls it has: a whole number, 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way. It's the same as `size` by default, a smaller value makes the prism narrower towards the top, and 0 closes it to a point. Use lengths for all three, not percentages, and don't make `topSize` larger than `size`. `isometricPrismSide` turns an element inside the prism into one of its sides. This tower is two prisms:
+`isometric-prism` draws an upright prism that rests on the floor. `sides` is how many walls it has, a whole number of 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way and is equal to `size` by default. A smaller value narrows the prism towards the top, and 0 closes it to a point. Don't make `topSize` larger than `size`. `isometricPrismSide` turns an element inside the prism into one of its sides. This tower is two prisms:
 
 ```html
 <div isometric-prism [depth]="5" [position]="{ top: 4, left: 4 }" [sides]="6" [size]="6">
@@ -229,7 +231,7 @@ A roof on the floor is a tent. To see inside, leave out the gable in front and a
 </div>
 ```
 
-A side is the number of a wall, `top` or `bottom`. Wall 1 faces front-left, and the numbers continue to the right around the prism. `sides` and wall numbers have to be numbers, so write them with brackets, as in `[isometricPrismSide]="1"`. The names don't need them: `isometricPrismSide="top"`. The compiler can't check a wall's number against `sides`, so wall 7 of a prism with 6 walls ends up on wall 1.
+A side is the number of a wall, `top` or `bottom`. Wall 1 faces front-left, and the numbers continue to the right around the prism. The sides have no background of their own. `sides` and wall numbers have to be numbers, so write them with brackets, as in `[isometricPrismSide]="1"`. The names don't need them: `isometricPrismSide="top"`. The compiler can't check a wall's number against `sides`, so wall 7 of a prism with 6 walls ends up on wall 1.
 
 Whatever you put outside the outline of the top or the bottom is cut off, and shapes inside them are drawn flat, so their `elevation` does nothing. To stand something on a prism, put it directly inside the prism with an `elevation` of twice the prism's `depth`.
 
@@ -259,7 +261,7 @@ The optional inputs:
 <div isometric-plane color="#ffc9a3" orientation="wall-right" [size]="{ width: 12, height: 6 }"></div>
 ```
 
-Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor. Use lengths for a wall's `size`, not percentages.
+Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor.
 
 `elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
 
@@ -306,7 +308,7 @@ export class Columns {
 
 `x` counts tiles along `left`, `y` counts tiles along `top`, and `z` counts levels up from the floor (0 by default). The second argument is the length of a tile, and a level is as high as a tile is long. Fractions and negative numbers work too. The tile can also be a CSS length such as `"40px"`, but not a percentage.
 
-Call it in the class like this, or in a `computed()` if the cells are a signal. A call in the template makes a new object on every change detection.
+Call `getCellPosition` in the class like this, or in a `computed()` if the cells are a signal. A call in the template makes a new object on every change detection.
 
 To center a shape that is smaller than its tile, add `(tile - size) / 2 / tile` to `x` and `y`: `0.25` for a size of 2 on a tile of 4. If your levels aren't as high as a tile, use fractions for `z`: a second level on shapes 3 high is `z: 0.75`.
 
@@ -332,11 +334,11 @@ To lift a ball and keep its shadow on the floor:
 ></div>
 ```
 
-`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
+The `elevation` of 6 lifts this ball 3rem, so a shadow `distance` of 3 puts its shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
+Balls and cylinders have no `rotation`, because a ball is a flat circle and a cylinder's wall a flat rectangle, and both have to face the viewer. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `isometric-root`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
 
-The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sides, not on other elements inside it.
+On cubes, pyramids, ramps, roofs and prisms, `border` only applies to the sides, so other elements inside don't get one. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of sides are drawn 20% darker than the color you give.
 
 `isometricPyramidSide`, `isometricRampSide`, `isometricRoofSide` and `isometricPrismSide` also take a `border`, which replaces the shape's border on that side:
 
@@ -349,10 +351,10 @@ The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sid
 
 Fields you leave out get their defaults, not the shape's values, so always give a `size`. A `size` of 0 removes the border from that side. A CSS `border` doesn't follow slanted edges or the outline of a prism's top and bottom, so use the input instead. Slanted edges are drawn with the side's `::before` and `::after`, so don't style these yourself. The top and the bottom of a prism draw their border with one extra element per wall, after your content.
 
+`spacingX` and `spacingY` shift the shadow by a multiple of its distance, so a `distance` of 2 with a `spacingX` of 0.5 moves it 1rem.
+
+`rotation` repeats forever. `shadowAnimation` plays once unless you change that with `options`, a string added to the CSS `animation` shorthand, such as `"infinite alternate"`. Both take 1 second and start without a delay by default.
+
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
 The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `Cell`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
-
-## Source
-
-The library is developed in the [isometric monorepo](https://github.com/JaViLuMa/isometric/tree/main/packages/angular) together with `isometric-react`, and both share their CSS through `isometric-core`.

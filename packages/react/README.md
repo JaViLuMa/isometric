@@ -65,11 +65,13 @@ export function Scene() {
 | `IsometricRoof`, `IsometricRoof.Side` | `isometric-react/isometric-roof` | `size` and `depth` on the roof, `side` on each side |
 | `IsometricPrism`, `IsometricPrism.Side` | `isometric-react/isometric-prism` | `sides`, `size` and `depth` on the prism, `side` on each side |
 
-On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }`. The `depth` of a cube, a pyramid, a ramp or a roof is a single value.
+On planes, cubes, pyramids, ramps and roofs, `size` is `{ width, height }`. A shape's `depth` is always a single value.
+
+Percentages don't work for the `size`, `depth` or `topSize` of a ball, cylinder, pyramid, ramp, roof or prism, or for the `size` of a plane or polygon that stands up as a wall. Use lengths there.
 
 `side` is `top`, `front-left`, `front-right`, `bottom`, `back-left` or `back-right`. A cube's sides have no background of their own, so style them with `className` or `style`. `IsometricCube.Side` renders nothing without children; leave out the sides you don't need.
 
-`IsometricPolygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has: a whole number, 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
+`IsometricPolygon` draws a flat polygon with equal sides, such as a hexagon. `sides` is how many it has, a whole number of 3 or more. `size` is the diameter of the circle through its corners. A prism is measured the same way, so a polygon fits on a prism with the same `sides` and `size`. This is a grid of hexagons:
 
 ```tsx
 import { Isometric } from "isometric-react/isometric";
@@ -108,13 +110,13 @@ export function Hexagons() {
 
 Columns are 0.75 times the `size` apart and rows 0.866 times, and every second column starts half a row lower. Only the visible shape reacts to clicks, not the empty corners around it.
 
-Children are laid out in the square around the polygon, and nothing is cut off at its sides. Use the `border` prop and not a CSS `border`, which would draw that square. A polygon's shadow has a sharp edge.
+Children are laid out in the square around the polygon, and nothing is cut off at its sides. For an outline, use the `border` prop, because a CSS `border` would draw that square. A polygon's shadow has a sharp edge.
 
 `IsometricGrid` draws a grid of square cells. `size` is the length of one cell, `sizeMultiplier={{ width, height }}` is the number of cells in each direction (1 by default), and `lineweight` is the line thickness (`1px` by default). A plain number for `lineweight` is a percentage of a cell.
 
-`IsometricBall` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`. Use a length for `size`, not a percentage.
+`IsometricBall` draws a ball that rests on the floor. `size` is its diameter, and the highlight and the darker side are mixed from its `color`.
 
-`IsometricCylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. Use lengths for both, not percentages. Its children go on the top cap, positioned from the top left corner of the square around it:
+`IsometricCylinder` draws an upright cylinder that rests on the floor. `size` is its diameter and `depth` is its height, and the lighter top and the darker sides are mixed from its `color`. Its children go on the top cap, positioned from the top left corner of the square around it:
 
 ```tsx
 <IsometricCylinder color="#e4572e" depth={5} position={{ top: 4, left: 4 }} size={4}>
@@ -122,7 +124,7 @@ Children are laid out in the square around the polygon, and nothing is cut off a
 </IsometricCylinder>
 ```
 
-`IsometricPyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Use lengths for both, not percentages. Its sides have the same names as a cube's, without `top`, and they have no background of their own either. Unlike a cube's sides, they also render without children. This pyramid is the roof of a house:
+`IsometricPyramid` draws a pyramid that rests on the floor. `size` is its base and `depth` is its height. Its sides have the same names as a cube's, without `top`, and they have no background of their own either. Unlike a cube's sides, they also render without children. This pyramid is the roof of a house:
 
 ```tsx
 <IsometricCube depth={4} position={{ top: 4, left: 4 }} size={{ width: 6, height: 6 }}>
@@ -145,7 +147,7 @@ Children are laid out in the square around the polygon, and nothing is cut off a
 
 A pyramid's slopes are triangles, and whatever you put outside the triangle is cut off. Content starts in the top left corner, which is outside it, so move it down with `display: "grid"` and `placeItems: "end center"`. Shapes inside a slope are drawn flat on it, so their `elevation` does nothing. When a pyramid's `depth` is less than about 0.4 times its size, you can see its back sides too, so add them.
 
-`IsometricRamp` draws a ramp that rests on the floor. `size` is its base and `depth` is the height of its tall end. Use lengths for both, not percentages. `direction` is the way the slope faces, so it points at the low end. This ramp leads up to a cube:
+`IsometricRamp` draws a ramp that rests on the floor. `size` is its base and `depth` is the height of its tall end. `direction` is the way the slope faces, so it points at the low end. This ramp leads up to a cube:
 
 ```tsx
 <IsometricCube depth={3} position={{ top: 2, left: 4 }} size={{ width: 5, height: 4 }}>
@@ -171,7 +173,7 @@ A ramp has the same sides as a pyramid. Their names don't change with the direct
 
 The triangles have the same limits as a pyramid's slopes. The slope of a ramp is a rectangle, so nothing is cut off there, and cubes and planes can stand on it and tilt with it. When a ramp faces `back-left` or `back-right`, you can only see its slope if `depth` is less than about 0.8 times the ramp's length.
 
-`IsometricRoof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. `size` is its base and `depth` is the height of the ridge. Use lengths for both, not percentages. This roof is on a house:
+`IsometricRoof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. `size` is its base and `depth` is the height of the ridge. This roof is on a house:
 
 ```tsx
 <IsometricCube depth={4} position={{ top: 4, left: 4 }} size={{ width: 7, height: 6 }}>
@@ -199,7 +201,7 @@ A roof has the same sides as a ramp. `direction` is the way a slope faces, `fron
 
 The gables have the same limits as a pyramid's slopes. The slopes are rectangles like a ramp's, so nothing is cut off there, and cubes and planes can stand on them. When `depth` is less than about 0.4 times the base, measured across the ridge, you can see the back slope too, so add it.
 
-A roof on the floor is a tent. To see inside, leave out the gable in front and add the bottom and the back sides:
+Placed on the floor, a roof makes a tent. To see inside it, leave out the gable in front and add the bottom and the back sides:
 
 ```tsx
 <IsometricRoof depth={4.5} position={{ top: 4, left: 4 }} size={{ width: 7, height: 6 }}>
@@ -210,7 +212,7 @@ A roof on the floor is a tent. To see inside, leave out the gable in front and a
 </IsometricRoof>
 ```
 
-`IsometricPrism` draws an upright prism that rests on the floor. `sides` is how many walls it has: a whole number, 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way. It's the same as `size` by default, a smaller value makes the prism narrower towards the top, and 0 closes it to a point. Use lengths for all three, not percentages, and don't make `topSize` larger than `size`. This tower is two prisms:
+`IsometricPrism` draws an upright prism that rests on the floor. `sides` is how many walls it has, a whole number of 3 or more. `size` is the diameter of the circle through the corners of its base, and `depth` is its height. `topSize` measures the top the same way and is equal to `size` by default. A smaller value narrows the prism towards the top, and 0 closes it to a point. Don't make `topSize` larger than `size`. This tower is two prisms:
 
 ```tsx
 <IsometricPrism depth={5} position={{ top: 4, left: 4 }} sides={6} size={6}>
@@ -261,7 +263,7 @@ The optional props:
 <IsometricPlane color="#ffc9a3" orientation="wall-right" size={{ width: 12, height: 6 }} />
 ```
 
-Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor. Use lengths for a wall's `size`, not percentages.
+Shapes inside a wall are placed on its surface, and their `elevation` moves them out from it. A wall's shadow and edge go behind it, not onto the floor.
 
 `elevation` lifts a shape by half its value, so a ceiling on walls with a `height` of 6 needs an `elevation` of 12.
 
@@ -327,11 +329,11 @@ To lift a ball and keep its shadow on the floor:
 />
 ```
 
-`elevation` lifts a ball by half its value like any other shape, so this one is 3rem above the floor and a shadow `distance` of 3 puts the shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
+The `elevation` of 6 lifts this ball 3rem, so a shadow `distance` of 3 puts its shadow on the floor. For a ball that rests on the floor, use a `distance` of 0. Cylinders work the same way.
 
-A ball is drawn as a circle that faces the viewer, and a cylinder's wall is a flat rectangle that does the same, so neither has `rotation`. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
+Balls and cylinders have no `rotation`, because a ball is a flat circle and a cylinder's wall a flat rectangle, and both have to face the viewer. Walls, slopes and rotating shapes turn everything inside them, which makes a ball look squashed and pulls a cylinder's wall out of line with its caps. Put balls and cylinders directly in `Isometric`, on a flat plane or polygon that doesn't rotate, or on top of a cylinder or a prism.
 
-The `border` of a cube, a pyramid, a ramp, a roof or a prism is drawn on its sides, not on other elements inside it. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of cubes, pyramids, ramps, roofs and prisms are drawn 20% darker than the color you give.
+On cubes, pyramids, ramps, roofs and prisms, `border` only applies to the sides, so other elements inside don't get one. A border needs a `size` and an edge needs a `depth` to show up. The default `color` is `#000` for borders and `#fff` for edges. Edges and the borders of sides are drawn 20% darker than the color you give.
 
 `IsometricPyramid.Side`, `IsometricRamp.Side`, `IsometricRoof.Side` and `IsometricPrism.Side` also take a `border`, which replaces the shape's border on that side:
 
@@ -350,19 +352,4 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. On planes, polygons, cubes, grids, balls, cylinders, pyramids, ramps, roofs, prisms and the sides of pyramids, ramps, roofs and prisms, your `style` is merged with the CSS variables the component sets.
-
-## Development
-
-Run these in `packages/react` after `pnpm install` at the repo root:
-
-| Command | What it does |
-| --- | --- |
-| `pnpm build` | Builds `dist` with tsdown and copies `isometric.css` from `isometric-core` |
-| `pnpm dev` | The same build in watch mode |
-| `pnpm play` | Starts the Vite playground in `playground/` |
-| `pnpm typecheck` | Runs `tsc --noEmit` |
-
-The build copies the stylesheet out of `isometric-core/dist`, so build `isometric-core` first (`pnpm build` at the repo root does both in order). The playground imports the components from `dist`, so keep `pnpm dev` running while you use `pnpm play`.
-
-Releases use [Changesets](https://github.com/changesets/changesets) and run from the repo root. Add a changeset with `pnpm changeset`, apply the version bumps with `pnpm changeset version`, then `pnpm release` builds every package and publishes to npm.
+Every component accepts an `as` prop to change the element it renders, forwards its `ref`, and passes other props through to the element. Your `style` is merged with the CSS variables that a component sets.
