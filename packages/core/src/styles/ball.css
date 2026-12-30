@@ -17,5 +17,6 @@
     color-mix(in srgb, var(--isometric-ball-color, #000), #000 35%)
   );
   transform: translateZ(calc(var(--isometric-ball-size, 0rem) / 2))
-    rotateZ(-45deg) rotateX(-60deg);
+    rotateZ(calc(-1 * var(--isometric-camera-turn, 45deg)))
+    rotateX(calc(-1 * var(--isometric-camera-tilt, 60deg)));
 }
