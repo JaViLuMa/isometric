@@ -1,3 +1,27 @@
+@property --isometric-camera-tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 60deg;
+}
+
+@property --isometric-camera-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 45deg;
+}
+
+@property --isometric-camera-target-top {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --isometric-camera-target-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .isometric-container,
 .isometric-container *,
 .isometric-container *::before,
@@ -16,7 +40,10 @@
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: rotateX(60deg) rotateY(0deg) rotateZ(45deg);
+  transform: rotateX(var(--isometric-camera-tilt, 60deg))
+    rotateZ(var(--isometric-camera-turn, 45deg))
+    translateX(calc(-1 * var(--isometric-camera-target-left, 0rem)))
+    translateY(calc(-1 * var(--isometric-camera-target-top, 0rem)));
 }
 
 .isometric * {
