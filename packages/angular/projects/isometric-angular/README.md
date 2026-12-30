@@ -355,6 +355,48 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 `rotation` repeats forever. `shadowAnimation` plays once unless you change that with `options`, a string added to the CSS `animation` shorthand, such as `"infinite alternate"`. Both take 1 second and start without a delay by default.
 
-Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
+Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation and camera angles, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `size="2"` and `[size]="2"` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
-The option types (`Border`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `Cell`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+The option types (`Border`, `Camera`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `Cell`) are exported from `isometric-angular`, `CubeSides` from `isometric-angular/isometric-cube`, `PyramidSides` from `isometric-angular/isometric-pyramid`, `RampSides` and `RampDirection` from `isometric-angular/isometric-ramp`, `RoofSides` and `RoofDirection` from `isometric-angular/isometric-roof`, `PrismSides` from `isometric-angular/isometric-prism`, and `PlaneOrientation` and `PlaneShape` from `isometric-angular/isometric-plane`.
+
+## Camera
+
+The `camera` input of `isometric-root` sets the angle you see the scene from:
+
+```html
+<div
+  isometric-root
+  style="position: relative; width: 400px; height: 400px"
+  [camera]="{ tilt: 50, turn: 135, target: { top: 6, left: 6 } }"
+>
+  <div isometric-plane color="#d9d9d9" [size]="{ width: 12, height: 12 }"></div>
+</div>
+```
+
+Every field is optional. `tilt` is 60 by default: at 0 you look straight down at the floor, at 90 you look at the scene from the side, and above 90 you see the floor from below. `turn` is 45 by default, and a higher number turns the scene clockwise.
+
+`target` is the point on the floor that sits in the middle of the container, and the scene turns around it. Its `top` and `left` are measured like those of a `position`, but percentages don't work there. Both are 0 by default, which is the back corner of a plane without a `position`. The plane above is 12 by 12, so its center is at 6 and 6.
+
+Sides keep their names when the scene turns. At a `turn` of 45 you see `front-left` and `front-right`, at 135 `front-right` and `back-right`, at 225 `back-right` and `back-left`, and at 315 `back-left` and `front-left`. Add every side that comes into view, or the shape looks hollow. Anything else this README says about which sides you can see assumes the default camera.
+
+The back sides of a cube are made to be seen from inside it, so their content is mirrored when you look from outside. To make it readable, put it in an element with `scale: -1 1`.
+
+To move the camera smoothly, add a transition for its CSS variables:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    transition:
+      --isometric-camera-tilt 1s,
+      --isometric-camera-turn 1s;
+  }
+}
+```
+
+Put the class on the `isometric-root` element:
+
+```html
+<div isometric-root class="scene" [camera]="{ turn: turn() }">
+```
+
+To move the target smoothly too, add `--isometric-camera-target-top` and `--isometric-camera-target-left`. Count past 360 to keep turning the same way: from 315 to 405 is a quarter turn, but from 315 to 45 the scene goes back the long way.

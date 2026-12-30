@@ -367,7 +367,7 @@ Fields you leave out get their defaults, not the shape's values, so always give 
 
 `rotation` repeats forever. `shadowAnimation` plays once unless you change that with `options`, a string added to the CSS `animation` shorthand, such as `"infinite alternate"`. Both take 1 second and start without a delay by default.
 
-Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
+Plain numbers get a default unit: rem for sizes, positions and shadow distances, px for border size and edge depth, degrees for rotation and camera angles, seconds for delays and durations, and percent for grid line weight. Strings that only contain a number get the same unit, so `depth="2"` and `depth={2}` do the same thing. Other strings are used as written, so `"40px"` or `"2em"` work too.
 
 Every component accepts an `as` prop to change the element it renders, and passes other attributes, events and attachments through to that element. `bind:ref` gives you the element itself:
 
@@ -384,6 +384,47 @@ Every component accepts an `as` prop to change the element it renders, and passe
 ```
 
 Each entry point also exports the types of its props, such as `IsometricCubeProps` and `IsometricCubeSideProps`. They take the name of the element, which is `"div"` by default: `IsometricCubeProps<"a">`.
+
+## Camera
+
+The `camera` prop of `Isometric` sets the angle you see the scene from:
+
+```svelte
+<Isometric
+  camera={{ tilt: 50, turn: 135, target: { top: 6, left: 6 } }}
+  style="position: relative; width: 400px; height: 400px"
+>
+  <IsometricPlane color="#d9d9d9" size={{ width: 12, height: 12 }} />
+</Isometric>
+```
+
+Every field is optional. `tilt` is 60 by default: at 0 you look straight down at the floor, at 90 you look at the scene from the side, and above 90 you see the floor from below. `turn` is 45 by default, and a higher number turns the scene clockwise.
+
+`target` is the point on the floor that sits in the middle of the container, and the scene turns around it. Its `top` and `left` are measured like those of a `position`, but percentages don't work there. Both are 0 by default, which is the back corner of a plane without a `position`. The plane above is 12 by 12, so its center is at 6 and 6.
+
+Sides keep their names when the scene turns. At a `turn` of 45 you see `front-left` and `front-right`, at 135 `front-right` and `back-right`, at 225 `back-right` and `back-left`, and at 315 `back-left` and `front-left`. Add every side that comes into view, or the shape looks hollow. Anything else this README says about which sides you can see assumes the default camera.
+
+The back sides of a cube are made to be seen from inside it, so their content is mirrored when you look from outside. To make it readable, put it in an element with `scale: -1 1`.
+
+To move the camera smoothly, add a transition for its CSS variables:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    transition:
+      --isometric-camera-tilt 1s,
+      --isometric-camera-turn 1s;
+  }
+}
+```
+
+Put the class in a global stylesheet and pass it as `class`:
+
+```svelte
+<Isometric camera={{ turn }} class="scene">
+```
+
+To move the target smoothly too, add `--isometric-camera-target-top` and `--isometric-camera-target-left`. Count past 360 to keep turning the same way: from 315 to 405 is a quarter turn, but from 315 to 45 the scene goes back the long way.
 
 ## Styling
 
