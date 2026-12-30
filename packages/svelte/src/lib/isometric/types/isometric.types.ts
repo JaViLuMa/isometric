@@ -1,4 +1,5 @@
 import type { ClassValue } from "svelte/elements";
+import type { Camera } from "isometric-core";
 import type {
   ElementTag,
   PolymorphicProps,
@@ -6,6 +7,7 @@ import type {
 
 export interface IsometricBaseProps {
   isometricClass?: ClassValue;
+  camera?: Camera;
 }
 
 export type IsometricProps<Tag extends ElementTag = "div"> = PolymorphicProps<
