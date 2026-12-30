@@ -12,6 +12,7 @@ export { isometricSize as ɵisometricSize } from "./utils/isometric-size";
 // public types
 export type {
   Border,
+  Camera,
   Edge,
   Position,
   Rotation,
