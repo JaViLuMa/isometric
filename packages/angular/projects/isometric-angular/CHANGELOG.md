@@ -1,5 +1,16 @@
 # isometric-angular
 
+## 1.9.0
+
+### Minor Changes
+
+- 683ebb8: Add a new `camera` option to the root component. You can set camera tilt, turn and target of the view.
+
+### Patch Changes
+
+- Updated dependencies [683ebb8]
+  - isometric-core@1.10.0
+
 ## 1.8.2
 
 ### Patch Changes
