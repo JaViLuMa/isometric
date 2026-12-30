@@ -1,5 +1,16 @@
 # isometric-react
 
+## 2.11.0
+
+### Minor Changes
+
+- 683ebb8: Add a new `camera` option to the root component. You can set camera tilt, turn and target of the view.
+
+### Patch Changes
+
+- Updated dependencies [683ebb8]
+  - isometric-core@1.10.0
+
 ## 2.10.0
 
 ### Minor Changes
