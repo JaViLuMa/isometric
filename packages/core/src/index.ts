@@ -10,6 +10,7 @@ export { ROOF_SIDE_CLASSES } from "./constants/roof-side-classes";
 export { getCellPosition } from "./utils/get-cell-position";
 export { getCorrectValue } from "./utils/get-correct-value";
 export { getBorderVariables } from "./variables/get-border-variables";
+export { getCameraVariables } from "./variables/get-camera-variables";
 export { getEdgeVariables } from "./variables/get-edge-variables";
 export { getPolygonVariables } from "./variables/get-polygon-variables";
 export { getPositionVariables } from "./variables/get-position-variables";
@@ -19,6 +20,7 @@ export { getShadowAnimationVariables } from "./variables/get-shadow-animation-va
 export { getShadowVariables } from "./variables/get-shadow-variables";
 export { getSizeVariables } from "./variables/get-size-variables";
 export type { Border } from "./types/border.types";
+export type { Camera } from "./types/camera.types";
 export type { Cell } from "./types/cell.types";
 export type { CSSVariables } from "./types/common.types";
 export type { CubeSides } from "./types/cube-sides.types";

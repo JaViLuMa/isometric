@@ -4,12 +4,17 @@ import {
   input,
   ViewEncapsulation,
 } from "@angular/core";
-import type { ClassValue } from "isometric-angular/core";
+import {
+  ɵisometricCamera as isometricCamera,
+  type Camera,
+  type ClassValue,
+} from "isometric-angular/core";
 
 @Component({
   selector: "[isometric-root]",
   host: {
     class: "isometric-container",
+    "[style]": "cameraVariables()",
   },
   template: `
     <div class="isometric" [class]="isometricClass()">
@@ -22,4 +27,7 @@ import type { ClassValue } from "isometric-angular/core";
 })
 export class Isometric {
   readonly isometricClass = input<ClassValue>();
+  readonly camera = input<Camera>();
+
+  protected readonly cameraVariables = isometricCamera(this.camera);
 }

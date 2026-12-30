@@ -5,6 +5,7 @@
 export { Isometric } from "./components/isometric";
 export type {
   Border,
+  Camera,
   Edge,
   Position,
   Rotation,

@@ -72,17 +72,18 @@ A scene is an `isometric-container` element with an `isometric` element inside i
 | `getEdgeVariables(edge)` | `--isometric-edge-depth`, `--isometric-edge-color` | px |
 | `getShadowVariables(shadow)` | `--isometric-shadow-distance` and the shadow spacing variables | rem |
 | `getShadowAnimationVariables(shadowAnimation)` | the shadow variables plus `--isometric-shadow-animation-*` | rem for distances, s for timing |
+| `getCameraVariables(camera)` | `--isometric-camera-tilt`, `-turn`, `-target-top`, `-target-left` | deg for angles, rem for the target |
 | `getRotationVariables(rotation)` | `--isometric-rotation-from`, `-to`, `-delay`, `-duration` | deg for angles, s for timing |
 
 `getSizeVariables` takes one value for both sides or `{ width, height }`. Use it with `"cube"`, `"plane"`, `"pyramid"`, `"ramp"` or `"roof"`. Its type also accepts `"grid"`, but a grid's width and height are cell counts, which have no unit, so set those two variables yourself.
 
 `getPrismVariables` takes `{ sides, size, depth, topSize? }`, and `topSize` is the same as `size` by default. It throws a `RangeError` if `sides` isn't a whole number of 3 or more. `--isometric-prism-outline` is the list of the base's corners that `clip-path` needs. `getPolygonVariables` takes `{ sides, size }`, checks `sides` the same way and gives a polygon the same outline.
 
-The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off.
+The other helpers return `undefined` when you pass `undefined`, which tells a wrapper to leave the matching class off. The camera has no class, so its variables go straight on the `isometric-container` element.
 
 Cubes read `--isometric-border-size-cube` and the matching style and color variables, so pass `"-cube"` as the suffix to `getBorderVariables` for a cube. Pyramids do the same with `"-pyramid"`, ramps with `"-ramp"`, roofs with `"-roof"`, prisms with `"-prism"` and polygons with `"-polygon"`. Put the result on a single side instead to give that side its own border.
 
-Missing fields fall back to these defaults: border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
+Missing fields fall back to these defaults: camera tilt `60deg` and turn `45deg`, border style `solid` and color `#000`, edge color `#fff`, rotation and shadow animation duration `1s`, delays `0s`. A shadow animation's `options` string is appended to the CSS `animation` shorthand, so it accepts values like `infinite alternate`. It defaults to `normal`.
 
 `getCorrectValue(value, unit = "rem")` is the unit helper behind all of them. It adds the unit to numbers and numeric strings, returns other strings unchanged, and turns `undefined`, `0` and `""` into `0` plus the unit.
 
@@ -123,7 +124,7 @@ Only the face, the edge and the shadow are cut out with a `clip-path`, so raised
 
 The polygon itself has `pointer-events: none`, so its empty corners don't catch clicks. Clicks on the face still reach handlers on the polygon.
 
-`isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the angles that `container.css` sets on `isometric`, so if you override those angles, override its `transform` too. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
+`isometric-ball` lies on the floor and holds the ball's position and shadow, and its `::before` is the ball: a shaded circle that faces the viewer. To face the viewer, it undoes the tilt and turn in the camera variables. If you override the `transform` of `isometric` instead of setting those variables, override the ball's too. Give `--isometric-ball-size` a length, because percentages don't work there. Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a ball. The border would be drawn on the floor, the edge needs the same `::before`, and rotation would turn the circle away from the viewer.
 
 `isometric-cylinder` lies on the floor and holds the cylinder's position and shadow. It needs one child with the class `isometric-cylinder-cap`, which is the top cap. Anything inside that child sits on top of the cylinder:
 
@@ -136,7 +137,7 @@ The polygon itself has `pointer-events: none`, so its empty corners don't catch 
 </div>
 ```
 
-`--isometric-cylinder-size` is the diameter and `--isometric-cylinder-depth` is the height. Give both a length, because percentages don't work there. The `::before` of `isometric-cylinder` is the bottom cap, and the `::before` of `isometric-cylinder-cap` is the wall: a flat rectangle through the middle that faces the viewer, with a gradient that makes it look round. Both undo the Z angle that `container.css` sets on `isometric`, so if you override that angle, override their `transform` too.
+`--isometric-cylinder-size` is the diameter and `--isometric-cylinder-depth` is the height. Give both a length, because percentages don't work there. The `::before` of `isometric-cylinder` is the bottom cap, and the `::before` of `isometric-cylinder-cap` is the wall: a flat rectangle through the middle that faces the viewer, with a gradient that makes it look round. Both undo the camera's turn, so if you override the `transform` of `isometric`, override theirs too.
 
 Don't add `isometric-border`, `isometric-edge` or `isometric-rotation` to a cylinder. The border would be drawn around the bottom cap, the edge needs the same `::before`, and rotation would turn the wall away from the viewer.
 
@@ -205,6 +206,6 @@ The `::before` and `::after` of a tapered wall draw its slanted borders. The top
 
 ## Types
 
-The option types are `Border`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation`, `PlaneShape` and `Polygon`.
+The option types are `Border`, `Camera`, `Cell`, `Edge`, `Position`, `Rotation`, `Shadow`, `ShadowAnimation`, `SizeAsObject`, `SizeProps`, `SizeMultiplier`, `CubeSides`, `PyramidSides`, `RampSides`, `RampDirection`, `RoofSides`, `RoofDirection`, `Prism`, `PrismSides`, `PlaneOrientation`, `PlaneShape` and `Polygon`.
 
 The wrappers build their props from three groups. `IsometricOptionals` has every option (planes and polygons), `IsometricOptionalsWithoutEdge` leaves out `edge` (cubes, pyramids, ramps, roofs and prisms), and `IsometricOptionalsWithoutBorderAndEdge` leaves out both (grids). Balls and cylinders use that last group without `rotation`. Orientation, shape and direction aren't in any of them, so plane, ramp and roof wrappers add those props themselves. Prism wrappers add the fields of `Prism`. `IsometricElements` and `CSSVariables` are also exported.

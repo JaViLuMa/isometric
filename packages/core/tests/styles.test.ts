@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   CUBE_SIDE_CLASSES,
   getBorderVariables,
+  getCameraVariables,
   getEdgeVariables,
   getPolygonVariables,
   getPositionVariables,
@@ -55,6 +56,7 @@ const variables = {
   "ramp size": getSizeVariables(1, "ramp"),
   prism: getPrismVariables({ sides: 6, size: 1, depth: 1 }),
   "prism border": getBorderVariables({}, "-prism"),
+  camera: getCameraVariables({}),
 };
 
 const SET_BY_COMPONENTS = [
@@ -125,8 +127,12 @@ const SHADOW_ANIMATION = /animation: isometric-shadow-animation\b/;
 const SHADOW_ANIMATION_WITH_REDUCED_MOTION =
   /^@media \(prefers-reduced-motion: reduce\) {\s+\.isometric-shadow-animation::after {\s+animation-duration: 0s;\s+animation-delay: 0s;\s+animation-iteration-count: 1;/m;
 
-const SCENE_ANGLES =
-  /transform: rotateX\((?<x>\d+)deg\) rotateY\(0deg\) rotateZ\((?<z>\d+)deg\);/;
+const CAMERA_DEFAULTS = Object.entries(variables.camera ?? {});
+
+const TILT = "var(--isometric-camera-tilt, 60deg)";
+const TURN = "var(--isometric-camera-turn, 45deg)";
+
+const stylesOnOneLine = styles.replace(/\s+/g, " ");
 
 function getRule(selector: string) {
   const [, afterSelector = ""] = styles.split(`${selector} {`);
@@ -233,28 +239,48 @@ describe("styles", () => {
     expect(reducedMotionIndex).toBeGreaterThan(animationIndex);
   });
 
-  // The ball undoes the scene's rotation, so both have to use the same angles.
-  it("turn the ball to the viewer", () => {
-    const { x, z } = getRule(".isometric").match(SCENE_ANGLES)?.groups ?? {};
-    const rule = getRule(".isometric-ball::before");
-
-    expect(x).toBeDefined();
-    expect(z).toBeDefined();
-    expect(rule).toContain(`rotateZ(-${z}deg) rotateX(-${x}deg);`);
-  });
-
   it("give the ball a round shadow", () => {
     expect(getRule(".isometric-ball")).toContain(" border-radius: 50%;");
   });
+});
 
-  it("turn the cylinder's wall to the viewer", () => {
-    const { z } = getRule(".isometric").match(SCENE_ANGLES)?.groups ?? {};
+describe("camera styles", () => {
+  it.each(CAMERA_DEFAULTS)("always give %s its default", (name, value) => {
+    const uses = styles.split(`var(${name}`).slice(1);
 
-    expect(z).toBeDefined();
-    expect(getRule(".isometric-cylinder::before")).toContain(
-      `rotateZ(-${z}deg);`,
+    expect(uses).not.toHaveLength(0);
+    expect(uses.filter((use) => !use.startsWith(`, ${value})`))).toEqual([]);
+  });
+
+  // An initial value can't be in rem, so only the number has to match.
+  it.each(CAMERA_DEFAULTS)("register %s with its default", (name, value) => {
+    const rule = getRule(`@property ${name}`);
+    const [, initialValue = ""] = rule.split(" initial-value: ");
+
+    expect(rule).toContain(" inherits: true;");
+    expect(parseFloat(initialValue)).toBe(parseFloat(value));
+  });
+
+  it("turn the scene around the target", () => {
+    expect(stylesOnOneLine).toContain(
+      `transform: rotateX(${TILT}) rotateZ(${TURN}) translateX(`,
     );
-    expect(styles).toContain(`rotateZ(-${z}deg) rotateX(-90deg);`);
+  });
+
+  // The ball undoes the scene's rotation, so both have to use the same angles.
+  it("turn the ball to the viewer", () => {
+    expect(stylesOnOneLine).toContain(
+      `rotateZ(calc(-1 * ${TURN})) rotateX(calc(-1 * ${TILT}));`,
+    );
+  });
+
+  it("turn the cylinder's bottom cap and wall to the viewer", () => {
+    expect(stylesOnOneLine).toContain(
+      `translateZ(0.5px) rotateZ(calc(-1 * ${TURN}));`,
+    );
+    expect(stylesOnOneLine).toContain(
+      `rotateZ(calc(-1 * ${TURN})) rotateX(-90deg);`,
+    );
   });
 });
 
