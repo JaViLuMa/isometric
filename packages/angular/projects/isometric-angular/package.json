@@ -24,8 +24,8 @@
     "3d"
   ],
   "peerDependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0"
+    "@angular/common": "^21.2.0 || ^22.0.0",
+    "@angular/core": "^21.2.0 || ^22.0.0"
   },
   "dependencies": {
     "isometric-core": "workspace:*",
