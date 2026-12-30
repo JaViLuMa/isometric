@@ -1,5 +1,11 @@
 # isometric-angular
 
+## 1.10.0
+
+### Minor Changes
+
+- 7c258b7: Add support for Angular 22
+
 ## 1.9.0
 
 ### Minor Changes
